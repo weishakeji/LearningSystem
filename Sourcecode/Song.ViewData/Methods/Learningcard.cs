@@ -436,7 +436,7 @@ namespace Song.ViewData.Methods
             if (set == null) throw new Exception("学习卡不存在");
 
             DateTime date = DateTime.Now;
-            string filename = string.Format("{0}.{1}.({2}).xls", lcsid, set.Lcs_Theme, date.ToString("yyyy-MM-dd hh-mm-ss"));
+            string filename = string.Format("{0}.{1}.({2}).xlsx", lcsid, set.Lcs_Theme, date.ToString("yyyy-MM-dd hh-mm-ss"));
             if (File.Exists(rootpath + filename))
             {
                 throw new Exception("当前文档已经存在，请删除或稍后再操作");
@@ -468,9 +468,14 @@ namespace Song.ViewData.Methods
         {
             string rootpath = WeiSha.Core.Upload.Get["Temp"].Physics + outputPath_ResultScore + "\\";
             JArray jarr = new JArray();
-            if (!System.IO.Directory.Exists(rootpath)) return jarr;            
+            if (!System.IO.Directory.Exists(rootpath)) return jarr;
             System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(rootpath);
-            FileInfo[] files = dir.GetFiles("*.xls").OrderByDescending(f => f.CreationTime).ToArray();
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             foreach (System.IO.FileInfo f in files)
             {
                 if (f.Name.IndexOf(".") < 0) continue;
@@ -503,7 +508,7 @@ namespace Song.ViewData.Methods
         {
             Song.Entities.LearningCardSet set = Business.Do<ILearningCard>().SetSingle(id);
             DateTime date = DateTime.Now;
-            string filename = string.Format("{0}_{1}.xls", set.Lcs_ID.ToString(), date.ToString("yyyy-MM-dd hh-mm-ss"));
+            string filename = string.Format("{0}_{1}.xlsx", set.Lcs_ID.ToString(), date.ToString("yyyy-MM-dd hh-mm-ss"));
             string filePath = WeiSha.Core.Upload.Get[_output_item].Physics + filename;
             filePath = Business.Do<ILearningCard>().Card4Excel(filePath, set.Org_ID, id);
             JObject jo = new JObject();
@@ -537,8 +542,14 @@ namespace Song.ViewData.Methods
             if (!System.IO.Directory.Exists(path)) return 0;
 
             System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(path);
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             int i = 0;
-            foreach (System.IO.FileInfo f in dir.GetFiles("*.xls"))
+            foreach (System.IO.FileInfo f in files)
             {
                 if (f.Name.IndexOf("_") < 0) continue;
                 string pre = f.Name.Substring(0, f.Name.IndexOf("_"));
@@ -560,7 +571,12 @@ namespace Song.ViewData.Methods
             Song.Entities.LearningCardSet set = Business.Do<ILearningCard>().SetSingle(id);
             List<System.IO.FileInfo> list = new List<System.IO.FileInfo>();
             System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(WeiSha.Core.Upload.Get[_output_item].Physics);
-            FileInfo[] files = dir.GetFiles("*.xls").OrderByDescending(f => f.CreationTime).ToArray();
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             foreach (System.IO.FileInfo f in files)
             {
                 if (f.Name.IndexOf("_") < 0) continue;

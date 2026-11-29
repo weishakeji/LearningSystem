@@ -2231,21 +2231,21 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string MoneyRecords4Excel(string path, int orgid, int[] acid, int type, int from, DateTime? start, DateTime? end)
         {
-            IWorkbook hssfworkbook = new XSSFWorkbook();   // 生成 xlsx
-                                                           //xml配置文件
+            IWorkbook workbook = new XSSFWorkbook();   // 生成 xlsx
+                                                       //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "资金流水.xml";
             xmldoc.Load(WeiSha.Core.Server.MapPath(confing));
             XmlNodeList nodes = xmldoc.GetElementsByTagName("item");
             //创建工作簿对象          
-            ISheet sheet = hssfworkbook.CreateSheet("资金流水");
+            ISheet sheet = workbook.CreateSheet("资金流水");
             //sheet.DefaultColumnWidth = 30;
             //创建数据行对象
             IRow rowHead = sheet.CreateRow(0);
             for (int i = 0; i < nodes.Count; i++)
                 rowHead.CreateCell(i).SetCellValue(nodes[i].Attributes["Column"].Value);
             //生成数据行
-            ICellStyle style_size = hssfworkbook.CreateCellStyle();
+            ICellStyle style_size = workbook.CreateCellStyle();
             style_size.WrapText = true;
             WhereClip wc = new WhereClip();
             if (orgid > 0) wc &= MoneyAccount._.Org_ID == orgid;
@@ -2307,7 +2307,7 @@ namespace Song.ServiceImpls
 
             using (FileStream file = new FileStream(path, FileMode.Create, FileAccess.Write))
             {
-                hssfworkbook.Write(file);
+                workbook.Write(file);
             }
             return path;
         }

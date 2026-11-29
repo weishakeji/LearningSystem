@@ -424,8 +424,15 @@ namespace Song.ViewData.Methods
                     //解压文件
                     WeiSha.Core.Compress.UnZipFile(phyPath + filename, true);
                     string undir = Path.Combine(phyPath, Path.GetFileNameWithoutExtension(filename));
-                    string[] files = Directory.GetFiles(undir, "*.xls");
-                    if (files.Length > 0) excelname = Path.GetFileName(files[0]);
+
+                    DirectoryInfo dir = new DirectoryInfo(undir);
+                    string[] patterns = new[] { "*.xlsx", "*.xls" };
+                    List<FileInfo> files = new List<FileInfo>();
+                    foreach (var pattern in patterns)
+                        files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+                    files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                        .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
+                    if (files.Count > 0) excelname = Path.GetFileName(files[0].FullName);
                     else throw new Exception("没有Excel文档");
                     excelurl = WeiSha.Core.Upload.Get[pathKey].Virtual + Path.GetFileNameWithoutExtension(filename) + "/" + excelname;
                     excelpath = Path.Combine(phyPath, Path.GetFileNameWithoutExtension(filename), excelname);

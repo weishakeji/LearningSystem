@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System.IO;
+using NPOI.XSSF.UserModel;
 
 namespace Song.ServiceImpls
 {
@@ -1094,7 +1095,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string ResultsOutput(string filePath, long tpid)
         {
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "测试成绩.xml";
@@ -1102,7 +1103,7 @@ namespace Song.ServiceImpls
             XmlNodeList nodes = xmldoc.GetElementsByTagName("item");
             //创建工作簿对象
             TestPaper paper = Gateway.Default.From<TestPaper>().Where(TestPaper._.Tp_Id == tpid).ToFirst<TestPaper>();
-            ISheet sheet = hssfworkbook.CreateSheet(paper.Tp_Name);
+            ISheet sheet = xssfworkbook.CreateSheet(paper.Tp_Name);
 
             WhereClip wc = new WhereClip();
             wc.And(TestResults._.Tp_Id == tpid);
@@ -1112,7 +1113,7 @@ namespace Song.ServiceImpls
             setSheet(exr, sheet, nodes);
 
             FileStream file = new FileStream(filePath, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return filePath;
         }
@@ -1133,7 +1134,7 @@ namespace Song.ServiceImpls
             {
                 IRow row = sheet.CreateRow(i + 1);
                 Type exrRef = exr[i].GetType();           //对象的反射对象
-                //当前学员对象
+                                                          //当前学员对象
                 Accounts account = accountCom.AccountsSingle(exr[i].Ac_ID);
                 Type accRef = account == null ? null : account.GetType();        //学员对象的反射对象
                 for (int j = 0; j < nodes.Count; j++)

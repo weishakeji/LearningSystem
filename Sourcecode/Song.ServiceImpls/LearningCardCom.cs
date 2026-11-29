@@ -15,6 +15,7 @@ using System.Xml;
 using NPOI.SS.UserModel;
 using System.IO;
 using System.Threading.Tasks;
+using NPOI.XSSF.UserModel;
 
 namespace Song.ServiceImpls
 {
@@ -958,7 +959,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string Card4Excel(string path, int orgid, int lcsid)
         {
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "学习卡.xml";
@@ -966,14 +967,14 @@ namespace Song.ServiceImpls
             XmlNodeList nodes = xmldoc.GetElementsByTagName("item");
             //创建工作簿对象
             LearningCardSet rs = Gateway.Default.From<LearningCardSet>().Where(LearningCardSet._.Lcs_ID == lcsid).ToFirst<LearningCardSet>();
-            ISheet sheet = hssfworkbook.CreateSheet(rs.Lcs_Theme);
+            ISheet sheet = xssfworkbook.CreateSheet(rs.Lcs_Theme);
             //sheet.DefaultColumnWidth = 30;
             //创建数据行对象
             IRow rowHead = sheet.CreateRow(0);
             for (int i = 0; i < nodes.Count; i++)
                 rowHead.CreateCell(i).SetCellValue(nodes[i].Attributes["Column"].Value);
             //生成数据行
-            ICellStyle style_size = hssfworkbook.CreateCellStyle();
+            ICellStyle style_size = xssfworkbook.CreateCellStyle();
             style_size.WrapText = true;
             WhereClip wc = LearningCard._.Org_ID == orgid;
             if (lcsid >= 0) wc.And(LearningCard._.Lcs_ID == lcsid);
@@ -1016,7 +1017,7 @@ namespace Song.ServiceImpls
                 }
             }
             FileStream file = new FileStream(path, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return path;
         }
@@ -1269,7 +1270,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string ResultScoreToExcel(string path, int lcsid)
         {
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "学习卡的学习记录.xml";
@@ -1280,7 +1281,7 @@ namespace Song.ServiceImpls
             int size = int.MaxValue, index = 1;
 
             //生成数据行
-            ICellStyle style_size = hssfworkbook.CreateCellStyle();
+            ICellStyle style_size = xssfworkbook.CreateCellStyle();
             style_size.WrapText = true;
 
             int total = 0, totalPage = 0;
@@ -1291,7 +1292,7 @@ namespace Song.ServiceImpls
                 if (total < 1)
                     throw new Exception("未获取到选修该课程的学员信息");
                 totalPage = (total + size - 1) / size;
-                ISheet sheet = _studentToExcel_CreateSheet(hssfworkbook, nodes, index);
+                ISheet sheet = _studentToExcel_CreateSheet(xssfworkbook, nodes, index);
                 //遍历行               
                 for (int r = 0; r < dt.Rows.Count; r++)
                 {
@@ -1341,21 +1342,21 @@ namespace Song.ServiceImpls
             } while (index <= totalPage);
 
             FileStream file = new FileStream(path, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return path;
         }
         /// <summary>
         /// 生成表头
         /// </summary>
-        /// <param name="hssfworkbook"></param>
+        /// <param name="xssfworkbook"></param>
         /// <param name="nodes"></param>
         /// <param name="index"></param>
         /// <returns>当前索引起始</returns>
-        private ISheet _studentToExcel_CreateSheet(HSSFWorkbook hssfworkbook, XmlNodeList nodes, int index)
+        private ISheet _studentToExcel_CreateSheet(XSSFWorkbook xssfworkbook, XmlNodeList nodes, int index)
         {
             //创建工作簿对象       
-            ISheet sheet = hssfworkbook.CreateSheet(string.Format("{0:00}", index));
+            ISheet sheet = xssfworkbook.CreateSheet(string.Format("{0:00}", index));
             //创建数据行对象，第一行
             IRow rowHead = sheet.CreateRow(0);
             for (int i = 0; i < nodes.Count; i++)

@@ -14,8 +14,7 @@ using NPOI.HSSF.UserModel;
 using System.Xml;
 using NPOI.SS.UserModel;
 using System.IO;
-
-
+using NPOI.XSSF.UserModel;
 
 namespace Song.ServiceImpls
 {
@@ -593,7 +592,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string RechargeCode4Excel(string path, int orgid, int rsid)
         {
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "充值码.xml";
@@ -601,14 +600,14 @@ namespace Song.ServiceImpls
             XmlNodeList nodes = xmldoc.GetElementsByTagName("item");
             //创建工作簿对象
             Song.Entities.RechargeSet rs = Gateway.Default.From<RechargeSet>().Where(RechargeSet._.Rs_ID == rsid).ToFirst<RechargeSet>();
-            ISheet sheet = hssfworkbook.CreateSheet(rs.Rs_Theme);
+            ISheet sheet = xssfworkbook.CreateSheet(rs.Rs_Theme);
             //sheet.DefaultColumnWidth = 30;
             //创建数据行对象
             IRow rowHead = sheet.CreateRow(0);
             for (int i = 0; i < nodes.Count; i++)
                 rowHead.CreateCell(i).SetCellValue(nodes[i].Attributes["Column"].Value);
             //生成数据行
-            ICellStyle style_size = hssfworkbook.CreateCellStyle();
+            ICellStyle style_size = xssfworkbook.CreateCellStyle();
             style_size.WrapText = true;
             WhereClip wc = new WhereClip();
             if (orgid > 0) wc.And(RechargeCode._.Org_ID == orgid);
@@ -652,7 +651,7 @@ namespace Song.ServiceImpls
                 }
             }
             FileStream file = new FileStream(path, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return path;
         }

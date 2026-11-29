@@ -1439,7 +1439,7 @@ namespace Song.ViewData.Methods
             Song.Entities.Course course = Business.Do<ICourse>().CourseSingle(couid);
             if (course == null) throw new Exception("当前课程不存在");
             DateTime date = DateTime.Now;
-            string filename = string.Format("{0}.{1}.({2}).xls", course.Cou_ID, WeiSha.Core.Upload.NameFilter(course.Cou_Name), date.ToString("yyyy-MM-dd hh-mm-ss"));
+            string filename = string.Format("{0}.{1}.({2}).xlsx", course.Cou_ID, WeiSha.Core.Upload.NameFilter(course.Cou_Name), date.ToString("yyyy-MM-dd hh-mm-ss"));
             if(File.Exists(rootpath + filename))
             {
                 throw new Exception("当前课程的记录文件已经存在，请删除或稍后再操作");
@@ -1471,9 +1471,14 @@ namespace Song.ViewData.Methods
         {
             string rootpath = WeiSha.Core.Upload.Get["Temp"].Physics + outputPath_StudentsLog + "\\";
             JArray jarr = new JArray();
-            if (!System.IO.Directory.Exists(rootpath)) return jarr;          
+            if (!System.IO.Directory.Exists(rootpath)) return jarr;
             System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(rootpath);
-            FileInfo[] files = dir.GetFiles("*.xls").OrderByDescending(f => f.CreationTime).ToArray();
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             foreach (System.IO.FileInfo f in files)
             {
                 if (f.Name.IndexOf(".") < 0) continue;
@@ -1691,7 +1696,7 @@ namespace Song.ViewData.Methods
         private string _outputExcel(Song.Entities.Course course, DateTime? start, DateTime? end, string rootpath, string outpath)
         {
             DateTime date = DateTime.Now;
-            string filename = string.Format("{0}.{1}.{2}.({3}).xls",
+            string filename = string.Format("{0}.{1}.{2}.({3}).xlsx",
                 course.Org_ID,
                 course.Cou_ID,
                 WeiSha.Core.Upload.NameFilter(course.Cou_Name),
@@ -1777,10 +1782,17 @@ namespace Song.ViewData.Methods
             //导出文件的位置
             string rootpath = WeiSha.Core.Upload.Get["Temp"].Physics + this.Path + "\\";
             if (!System.IO.Directory.Exists(rootpath)) return;
+            //获取文件列表
+            System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(rootpath);
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             //删除冗余
-            foreach (string f in System.IO.Directory.GetFiles(rootpath,"*.xls"))
-            {
-                FileInfo file = new FileInfo(f);           
+            foreach (FileInfo file in files)
+            {                   
                 //前缀是机构id的，全部删除
                 if (file.Name.IndexOf(".") > -1)
                 {

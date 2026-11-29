@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Xml;
-using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using Song.Entities;
 using Song.ServiceInterfaces;
@@ -12,6 +11,7 @@ using WeiSha.Data;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.Threading.Tasks;
+using NPOI.XSSF.UserModel;
 
 namespace Song.ServiceImpls
 {
@@ -2024,10 +2024,10 @@ namespace Song.ServiceImpls
         /// <param name="path"></param>
         /// <param name="course"></param>
         /// <returns></returns>
-        public string StudentLogToExcel(string path, Course course,DateTime? start, DateTime? end)
+        public string StudentLogToExcel(string path, Course course, DateTime? start, DateTime? end)
         {
 
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "课程的学习成果.xml";
@@ -2038,17 +2038,17 @@ namespace Song.ServiceImpls
             int size = 100000, index = 1;
 
             //生成数据行
-            ICellStyle style_size = hssfworkbook.CreateCellStyle();
+            ICellStyle style_size = xssfworkbook.CreateCellStyle();
             style_size.WrapText = true;
 
             int total = 0, totalPage = 0;
             do
             {
-                DataTable dt = this.StudentLogPager(course.Cou_ID, -1,null, null, null, null, start, end, size, index, out total);
-                if (total < 1)               
-                    throw new Exception("未获取到选修该课程的学员信息"); 
+                DataTable dt = this.StudentLogPager(course.Cou_ID, -1, null, null, null, null, start, end, size, index, out total);
+                if (total < 1)
+                    throw new Exception("未获取到选修该课程的学员信息");
                 totalPage = (total + size - 1) / size;
-                ISheet sheet = _studentToExcel_CreateSheet(hssfworkbook, nodes, index);
+                ISheet sheet = _studentToExcel_CreateSheet(xssfworkbook, nodes, index);
                 //遍历行               
                 for (int r = 0; r < dt.Rows.Count; r++)
                 {
@@ -2093,13 +2093,13 @@ namespace Song.ServiceImpls
 
                             }
                         }
-                    }                                   
+                    }
                 }
                 index++;
             } while (index <= totalPage);
 
             FileStream file = new FileStream(path, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return path;
         }
@@ -2110,7 +2110,7 @@ namespace Song.ServiceImpls
             string cachekey = "Temporary_Examination_List";
             List<Song.Entities.Examination> list = null;
             System.Web.Caching.Cache cache = System.Web.HttpRuntime.Cache;
-            
+
             object cachevalue = cache.Get(cachekey);
             if (cachevalue != null)
             {
@@ -2137,18 +2137,18 @@ namespace Song.ServiceImpls
         /// <summary>
         /// 生成表头
         /// </summary>
-        /// <param name="hssfworkbook"></param>
+        /// <param name="xssfworkbook"></param>
         /// <param name="nodes"></param>
         /// <param name="index"></param>
         /// <returns>当前索引起始</returns>
-        private ISheet _studentToExcel_CreateSheet(HSSFWorkbook hssfworkbook, XmlNodeList nodes,int index)
+        private ISheet _studentToExcel_CreateSheet(XSSFWorkbook xssfworkbook, XmlNodeList nodes, int index)
         {
             //创建工作簿对象       
-            ISheet sheet = hssfworkbook.CreateSheet(string.Format("{0:00}",index));
+            ISheet sheet = xssfworkbook.CreateSheet(string.Format("{0:00}", index));
             //创建数据行对象，第一行
             IRow rowHead = sheet.CreateRow(0);
             for (int i = 0; i < nodes.Count; i++)
-                rowHead.CreateCell(i).SetCellValue(nodes[i].Attributes["Column"].Value);          
+                rowHead.CreateCell(i).SetCellValue(nodes[i].Attributes["Column"].Value);
             return sheet;
         }
         #endregion

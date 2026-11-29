@@ -14,6 +14,7 @@ using System.IO;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System.Threading.Tasks;
+using NPOI.XSSF.UserModel;
 
 namespace Song.ServiceImpls
 {
@@ -621,7 +622,7 @@ namespace Song.ServiceImpls
             StudentSort sort = this.SortSingle(stsid);
             if (sort == null) throw new Exception("StudentSort non-existent");
 
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            HSSFWorkbook xssfworkbook = new HSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "学生组学习记录.xml";
@@ -632,14 +633,14 @@ namespace Song.ServiceImpls
             int size = 10000, index = 1;
 
             //生成数据行
-            ICellStyle style_size = hssfworkbook.CreateCellStyle();
+            ICellStyle style_size = xssfworkbook.CreateCellStyle();
             style_size.WrapText = true;
 
             DataTable dt = this.Outcomes4Sort(stsid, islearned, isall, true);
-            if (dt.Rows.Count < 1)           
-                throw new Exception("未获取到学员组的学员信息");          
+            if (dt.Rows.Count < 1)
+                throw new Exception("未获取到学员组的学员信息");
 
-            ISheet sheet = _studentToExcel_CreateSheet(hssfworkbook, nodes, index);
+            ISheet sheet = _studentToExcel_CreateSheet(xssfworkbook, nodes, index);
             //遍历行               
             for (int r = 0; r < dt.Rows.Count; r++)
             {
@@ -691,21 +692,21 @@ namespace Song.ServiceImpls
             }
 
             FileStream file = new FileStream(path, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return path;
         }
         /// <summary>
         /// 生成表头
         /// </summary>
-        /// <param name="hssfworkbook"></param>
+        /// <param name="xssfworkbook"></param>
         /// <param name="nodes"></param>
         /// <param name="index"></param>
         /// <returns>当前索引起始</returns>
-        private ISheet _studentToExcel_CreateSheet(HSSFWorkbook hssfworkbook, XmlNodeList nodes, int index)
+        private ISheet _studentToExcel_CreateSheet(HSSFWorkbook xssfworkbook, XmlNodeList nodes, int index)
         {
             //创建工作簿对象       
-            ISheet sheet = hssfworkbook.CreateSheet(string.Format("{0:00}", index));
+            ISheet sheet = xssfworkbook.CreateSheet(string.Format("{0:00}", index));
             //创建数据行对象，第一行
             IRow rowHead = sheet.CreateRow(0);
             for (int i = 0; i < nodes.Count; i++)

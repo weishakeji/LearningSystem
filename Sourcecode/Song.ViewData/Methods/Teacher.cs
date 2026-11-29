@@ -744,7 +744,7 @@ namespace Song.ViewData.Methods
         }
         #endregion
 
-        #region 导出学员信息       
+        #region 导出信息       
         /// <summary>
         /// 生成excel,按机构导出
         /// </summary>
@@ -760,7 +760,7 @@ namespace Song.ViewData.Methods
                 System.IO.Directory.CreateDirectory(rootpath);
 
             DateTime date = DateTime.Now;
-            string filename = string.Format("账号导出{0}.({1}).xls", organs, date.ToString("yyyy-MM-dd hh-mm-ss"));
+            string filename = string.Format("账号导出{0}.({1}).xlsx", organs, date.ToString("yyyy-MM-dd hh-mm-ss"));
             string filePath = rootpath + filename;
             filePath = Business.Do<IAccounts>().OutputToExcel(filePath, organs);
             JObject jo = new JObject();

@@ -224,7 +224,7 @@ namespace Song.ViewData.Methods
             Song.Entities.RechargeSet set = Business.Do<IRecharge>().RechargeSetSingle(id);
             DateTime date = DateTime.Now;         
             //创建文件
-            string filename = string.Format("充值码[{0}]（{1}）.xls", set.Rs_ID, DateTime.Now.ToString("yyyy-MM-dd hh-mm-ss"));
+            string filename = string.Format("充值码[{0}]（{1}）.xlsx", set.Rs_ID, DateTime.Now.ToString("yyyy-MM-dd hh-mm-ss"));
             string filePath = rootpath + filename;
             if (System.IO.File.Exists(filePath)) throw new Exception("文件已存在，请勿频繁操作");
             filePath = Business.Do<IRecharge>().RechargeCode4Excel(filePath, -1, id);
@@ -256,9 +256,14 @@ namespace Song.ViewData.Methods
             string rootpath = WeiSha.Core.Upload.Get["Temp"].Physics + outputPath + "\\";
             JArray jarr = new JArray();
             if (!System.IO.Directory.Exists(rootpath))return jarr;
-            
+
             System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(rootpath);
-            FileInfo[] files = dir.GetFiles("*.xls").OrderByDescending(f => f.CreationTime).ToArray();
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             foreach (System.IO.FileInfo f in files)
             {
                 //if (f.Name.IndexOf("-") < 0) continue;
