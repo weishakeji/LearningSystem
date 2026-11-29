@@ -10,10 +10,10 @@ using WeiSha.Data;
 using Song.ServiceInterfaces;
 using System.Data.Common;
 using System.Xml;
-using NPOI.HSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
 using System.Linq;
+using NPOI.XSSF.UserModel;
 
 namespace Song.ServiceImpls
 {
@@ -1943,7 +1943,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string ExportResults4Exam(string filePath, long examid, long[] sorts)
         {
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "考试成绩.xml";
@@ -1954,7 +1954,7 @@ namespace Song.ServiceImpls
             {
                 //用考试名称，创建工作表对象
                 Examination exam = Gateway.Default.From<Examination>().Where(Examination._.Exam_ID == examid).ToFirst<Examination>();
-                ISheet sheet = hssfworkbook.CreateSheet(exam.Exam_Name);
+                ISheet sheet = xssfworkbook.CreateSheet(exam.Exam_Name);
                 //生成数据行
                 ExamResults[] exr = Gateway.Default.From<ExamResults>().Where(ExamResults._.Exam_ID == examid).OrderBy(ExamResults._.Exr_LastTime.Desc).ToArray<ExamResults>();
                 setSheet(exr, sheet, nodes);
@@ -1970,12 +1970,12 @@ namespace Song.ServiceImpls
                     wc.And(ExamResults._.Exam_ID == examid && ExamResults._.Sts_ID == sid);
                     ExamResults[] exr = Gateway.Default.From<ExamResults>().Where(wc).OrderBy(ExamResults._.Exr_LastTime.Desc).ToArray<ExamResults>();
                     if (exr.Length < 1) continue;
-                    ISheet sheet = hssfworkbook.CreateSheet(sts.Sts_Name);
+                    ISheet sheet = xssfworkbook.CreateSheet(sts.Sts_Name);
                     setSheet(exr, sheet, nodes);
                 }
             }
             FileStream file = new FileStream(filePath, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return filePath;
         }
@@ -1996,7 +1996,7 @@ namespace Song.ServiceImpls
             {
                 IRow row = sheet.CreateRow(i + 1);
                 Type exrRef = exr[i].GetType();           //ExamResults对象的反射对象
-                //当前学员对象
+                                                          //当前学员对象
                 Accounts account = accountsCom.AccountsSingle(exr[i].Ac_ID);
                 Type accRef = account == null ? null : account.GetType();        //学员对象的反射对象
                 for (int j = 0; j < nodes.Count; j++)
@@ -2098,10 +2098,10 @@ namespace Song.ServiceImpls
             {
                 List<StudentSort> list = this.StudentSort4Theme(examid);
                 sorts = new long[list.Count];
-                for (int i = 0; i < list.Count; i++)              
+                for (int i = 0; i < list.Count; i++)
                     sorts[i] = list[i].Sts_ID;
             }
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //考试主题下的所有参考人员（分过组的）成绩
             foreach (long sid in sorts)
             {
@@ -2109,11 +2109,11 @@ namespace Song.ServiceImpls
                 if (sts == null) continue;
                 DataTable dt = this.Result4Theme(examid, sts.Sts_ID);
                 if (dt.Rows.Count < 1) continue;
-                ISheet sheet = hssfworkbook.CreateSheet(sts.Sts_Name);   //创建工作簿对象                
+                ISheet sheet = xssfworkbook.CreateSheet(sts.Sts_Name);   //创建工作簿对象                
                 IRow rowHead = sheet.CreateRow(0);          //创建数据行对象                
                 for (int i = 0; i < dt.Columns.Count; i++)      //创建表头
                     rowHead.CreateCell(i).SetCellValue(dt.Columns[i].ColumnName);
-                ICellStyle style_size = hssfworkbook.CreateCellStyle();     //生成数据行
+                ICellStyle style_size = xssfworkbook.CreateCellStyle();     //生成数据行
                 style_size.WrapText = true;
                 for (int i = 0; i < dt.Rows.Count; i++)
                 {
@@ -2130,13 +2130,13 @@ namespace Song.ServiceImpls
                             row.CreateCell(j).SetCellValue(score);
                         }
                         else
-                            row.CreateCell(j).SetCellValue(val);                      
+                            row.CreateCell(j).SetCellValue(val);
                     }
                 }
             }
 
             FileStream file = new FileStream(filePath, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return filePath;
         }
@@ -2148,7 +2148,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string ExportAbsences4Exam(string filePath, long examid)
         {
-            HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+            XSSFWorkbook xssfworkbook = new XSSFWorkbook();
             //xml配置文件
             XmlDocument xmldoc = new XmlDocument();
             string confing = WeiSha.Core.App.Get["ExcelInputConfig"].VirtualPath + "学生信息.xml";
@@ -2167,11 +2167,11 @@ namespace Song.ServiceImpls
             //ISheet sheet = hssfworkbook.CreateSheet(exam.Exam_Name);
             //生成数据行
             int total = 0;
-            List<Accounts> accounts = this.AbsenceExamAccounts(examid, string.Empty, string.Empty, string.Empty, 0, int.MaxValue, 1, out total);           
-           AccountsCom._outputExcel_to_sheet(hssfworkbook, exam.Exam_Name, accounts, xmlnodes);
+            List<Accounts> accounts = this.AbsenceExamAccounts(examid, string.Empty, string.Empty, string.Empty, 0, int.MaxValue, 1, out total);
+            AccountsCom._outputExcel_to_sheet(xssfworkbook, exam.Exam_Name, accounts, xmlnodes);
 
             FileStream file = new FileStream(filePath, FileMode.Create);
-            hssfworkbook.Write(file);
+            xssfworkbook.Write(file);
             file.Close();
             return filePath;
         }

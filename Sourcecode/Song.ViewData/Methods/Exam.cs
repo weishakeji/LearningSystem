@@ -1398,7 +1398,7 @@ namespace Song.ViewData.Methods
                 System.IO.Directory.CreateDirectory(rootpath);
 
             DateTime date = DateTime.Now;
-            string filename = string.Format("Results.{0}.({1}).xls", examid, date.ToString("yyyy-MM-dd HH-mm-ss"));
+            string filename = string.Format("Results.{0}.({1}).xlsx", examid, date.ToString("yyyy-MM-dd HH-mm-ss"));
             string filePath = rootpath + filename;
             filePath = Business.Do<IExamination>().ExportResults4Exam(filePath, examid, sortsid.ToArray<long>());
             JObject jo = new JObject();
@@ -1423,7 +1423,7 @@ namespace Song.ViewData.Methods
                 System.IO.Directory.CreateDirectory(rootpath);
 
             DateTime date = DateTime.Now;
-            string filename = string.Format("Results.{0}.({1}).xls", examid, date.ToString("yyyy-MM-dd HH-mm-ss"));
+            string filename = string.Format("Results.{0}.({1}).xlsx", examid, date.ToString("yyyy-MM-dd HH-mm-ss"));
             string filePath = rootpath + filename;
             filePath = Business.Do<IExamination>().ExportResults4Theme(filePath, examid, sortsid.ToArray<long>());
             JObject jo = new JObject();
@@ -1446,7 +1446,7 @@ namespace Song.ViewData.Methods
                 System.IO.Directory.CreateDirectory(rootpath);
 
             DateTime date = DateTime.Now;
-            string filename = string.Format("Absences.{0}.({1}).xls", examid, date.ToString("yyyy-MM-dd HH-mm-ss"));
+            string filename = string.Format("Absences.{0}.({1}).xlsx", examid, date.ToString("yyyy-MM-dd HH-mm-ss"));
             string filePath = rootpath + filename;
             filePath = Business.Do<IExamination>().ExportAbsences4Exam(filePath, examid);
             JObject jo = new JObject();
@@ -1491,7 +1491,12 @@ namespace Song.ViewData.Methods
                 System.IO.Directory.CreateDirectory(rootpath);
             JArray jarr = new JArray();
             System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(rootpath);
-            FileInfo[] files = dir.GetFiles("*.xls").OrderByDescending(f => f.CreationTime).ToArray();
+            string[] patterns = new[] { "*.xlsx", "*.xls" };
+            List<FileInfo> files = new List<FileInfo>();
+            foreach (var pattern in patterns)
+                files = files.Concat(dir.GetFiles(pattern)).GroupBy(t => t.Name).Select(g => g.First()).ToList();
+            files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
             foreach (System.IO.FileInfo f in files)
             {
                 if (!f.Name.StartsWith(type)) continue;
