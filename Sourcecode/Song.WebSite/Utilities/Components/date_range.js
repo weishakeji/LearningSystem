@@ -159,11 +159,16 @@ Vue.component('date_range', {
     },
     methods: {
         //选择变动时触发事件
-        evt_change: function () {
+        evt_change: function () {            
             //起始时间只保留日期部分，例如 2023-10-01 00:00:00
-            let start = this.selectDate != null ? this.todate(this.selectDate[0]) : '';
+            let start = this.selectDate != null ? this.selectDate[0] : '';
             //结束时间由当前日期加一,再减一毫秒，即查询条件中包含结束那一天的当天
-            let end = this.selectDate != null ? this.todate(this.selectDate[1]) : '';
+            let end = this.selectDate != null ? this.selectDate[1] : '';
+            //如果是日期区间，则只保留日期部分
+            if(this.typestyle == 'daterange'){
+                start = this.todate(start);
+                end = this.todate(end);
+            }
             if (end != null && end != '') {
                 end.setDate(end.getDate() + 1);
                 end = new Date(end.getTime() - 1);
@@ -171,6 +176,8 @@ Vue.component('date_range', {
             this.$emit('change', start, end);
             //如果为空，则触发clear事件
             if (start == '' && end == '') this.evt_clear();
+
+            console.error('时间选择：', start, end);
         },
         //当清空时间时触发事件
         evt_clear: function () {
