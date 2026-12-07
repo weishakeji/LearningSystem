@@ -5,7 +5,7 @@
 Vue.component('quesarea', {
     //paperques:所有试题列表，按题型划分
     //state:答对记录，它不是一个记录项，而是管理记录的对象
-    props: ['paperques', 'types', 'account', 'state', 'fontsize'],
+    props: ['paperques', 'types', 'account', 'exam', 'state', 'fontsize'],
     data: function () {
         return {
             list: [],         //所有试题，与ques不同，它是一维数组，方便后续计算            
@@ -153,7 +153,7 @@ Vue.component('quesarea', {
             <dl :style="'width:'+(questotal<=1 ? 1 : questotal)*100+'%'" 
              @mouseenter="hoverState = true" @mouseleave="hoverState = false">
                 <template v-for="(group,gindex) in paperques"> 
-                    <question ref="question" v-for="(q,i) in group.ques" :ques="q" :groups="paperques" :groupindex="gindex" :quesindex="i" :currindex="index" 
+                    <question ref="question" v-for="(q,i) in group.ques" :account="account" :exam="exam" :ques="q" :groups="paperques" :groupindex="gindex" :quesindex="i" :currindex="index" 
                         :fontsize="fontsize" v-swipe="swipe" @answer="answer"  @current="q=>currques=q">
                     </question>   
                 </template>                       

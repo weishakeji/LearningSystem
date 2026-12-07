@@ -7,7 +7,10 @@
 	padding: 15px 15px 65px 15px;
 	border-left: 1px solid #e4e7f1;
 }
-
+.quesCard>div:first-child {
+	height: 100%;
+	overflow-y: auto;
+}
 .quesCard .cardTit {
 	height: 30px;
 	font-size: 18px;

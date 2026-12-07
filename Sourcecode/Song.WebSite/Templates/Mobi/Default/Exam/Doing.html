@@ -120,7 +120,7 @@
             <div class="loading_paper" v-if="loading.ques">
                 <van-loading type="spinner" size="24px">试题加载中...</van-loading>
             </div>
-            <quesarea ref='quesarea' remark="试题区域" :paperques="paperQues" :types="types" :account="account"
+            <quesarea ref='quesarea' remark="试题区域" :paperques="paperQues" :types="types" :account="account" :exam="exam"
                 :fontsize="1" @swipe="idx=>swipeIndex=idx"></quesarea>
             <!--底部按钮栏-->
             <footer v-show="examstate.record">

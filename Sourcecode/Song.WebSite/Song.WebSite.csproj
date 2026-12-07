@@ -2140,17 +2140,6 @@
     <Content Include="Utilities\DataTemplate\Config\课程章节.xml" />
     <Content Include="Utilities\DataTemplate\Config\资金流水.xml" />
     <Content Include="Utilities\DataTemplate\Config\通讯录.xml" />
-    <Content Include="Utilities\DataTemplate\判断题.xls" />
-    <Content Include="Utilities\DataTemplate\单选题.xls" />
-    <Content Include="Utilities\DataTemplate\员工信息.xls" />
-    <Content Include="Utilities\DataTemplate\培训计划.xls" />
-    <Content Include="Utilities\DataTemplate\填空题.xls" />
-    <Content Include="Utilities\DataTemplate\多选题.xls" />
-    <Content Include="Utilities\DataTemplate\学生信息.xls" />
-    <Content Include="Utilities\DataTemplate\教师信息.xls" />
-    <Content Include="Utilities\DataTemplate\简答题.xls" />
-    <Content Include="Utilities\DataTemplate\课程章节.xls" />
-    <Content Include="Utilities\DataTemplate\通讯录模板.xls" />
     <Content Include="Utilities\driver\driver.css" />
     <Content Include="Utilities\driver\driver.js.iife.js" />
     <Content Include="Utilities\echarts\echarts.min.js" />
@@ -3908,11 +3897,22 @@
     <Content Include="Templates\OrgAdmin\Default\Panel\Skins\Admin2025\intro.json" />
     <Content Include="Templates\OrgAdmin\Default\Panel\Datas\usermenu.json" />
     <Content Include="Templates\OrgAdmin\Default\Panel\Datas\vbar.json" />
-    <Content Include="Utilities\DataTemplate\判断题 - 考试试题.xls" />
-    <Content Include="Utilities\DataTemplate\单选题 - 考试试题.xls" />
-    <Content Include="Utilities\DataTemplate\填空题 - 考试试题.xls" />
-    <Content Include="Utilities\DataTemplate\多选题 - 考试试题.xls" />
-    <Content Include="Utilities\DataTemplate\简答题 - 考试试题.xls" />
+    <Content Include="Utilities\DataTemplate\判断题 - 考试试题.xlsx" />
+    <Content Include="Utilities\DataTemplate\判断题.xlsx" />
+    <Content Include="Utilities\DataTemplate\单选题 - 考试试题.xlsx" />
+    <Content Include="Utilities\DataTemplate\单选题.xlsx" />
+    <Content Include="Utilities\DataTemplate\员工信息.xlsx" />
+    <Content Include="Utilities\DataTemplate\培训计划.xlsx" />
+    <Content Include="Utilities\DataTemplate\填空题 - 考试试题.xlsx" />
+    <Content Include="Utilities\DataTemplate\填空题.xlsx" />
+    <Content Include="Utilities\DataTemplate\多选题 - 考试试题.xlsx" />
+    <Content Include="Utilities\DataTemplate\多选题.xlsx" />
+    <Content Include="Utilities\DataTemplate\学生信息.xlsx" />
+    <Content Include="Utilities\DataTemplate\教师信息.xlsx" />
+    <Content Include="Utilities\DataTemplate\简答题 - 考试试题.xlsx" />
+    <Content Include="Utilities\DataTemplate\简答题.xlsx" />
+    <Content Include="Utilities\DataTemplate\课程章节.xlsx" />
+    <Content Include="Utilities\DataTemplate\通讯录模板.xlsx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
