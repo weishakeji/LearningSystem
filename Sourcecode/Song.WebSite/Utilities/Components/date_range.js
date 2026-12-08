@@ -177,7 +177,7 @@ Vue.component('date_range', {
             //如果为空，则触发clear事件
             if (start == '' && end == '') this.evt_clear();
 
-            console.error('时间选择：', start, end);
+            //console.error('时间选择：', start, end);
         },
         //当清空时间时触发事件
         evt_clear: function () {

@@ -550,7 +550,10 @@ namespace Song.ServiceImpls
         }
         public int SortTeacherCount(int sortid)
         {
-            return Gateway.Default.Count<Teacher>(Teacher._.Ths_ID == sortid);
+            if (sortid <= 0) return 0;
+            TeacherSort sort=this.SortSingle(sortid);
+            if (sort == null) return 0;
+            return Gateway.Default.Count<Teacher>(Teacher._.Ths_ID == sortid && Teacher._.Org_ID == sort.Org_ID);
         }
 
         /// <summary>

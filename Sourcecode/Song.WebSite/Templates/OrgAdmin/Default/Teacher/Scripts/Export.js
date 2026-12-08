@@ -238,48 +238,5 @@ $ready(function () {
                     .finally(() => th.loading = false);
             },
         },
-    });
-    //当前职称下的教师数
-    Vue.component('teacher_count', {
-        props: ["sort"],
-        data: function () {
-            return {
-                count: 0,
-                loading: true
-            }
-        },
-        watch: {
-            'sort': {
-                handler: function (nv, ov) {
-                    this.getcount(nv, nv.Ths_ID);
-                }, immediate: true
-            }
-        },
-        computed: {},
-        mounted: function () { },
-        methods: {
-            getcount: function (item, sortid) {
-                var th = this;
-                th.loading = true;
-                $api.cache('Teacher/TitleOfNumber', { 'id': sortid }).then(function (req) {
-                    th.loading = false;
-                    if (req.data.success) {
-                        th.count = req.data.result;
-                        item.count = th.count;
-                    } else {
-                        console.error(req.data.exception);
-                        throw req.data.message;
-                    }
-                }).catch(function (err) {
-                    console.error(err);
-                });
-            }
-        },
-        template: `<span title="当前职称的教师数"  :class="{'count':true,'zero':count<=0}">
-                <span class="el-icon-loading" v-if="loading"></span>
-                <el-tooltip v-else effect="light" content="当前职称的教师数" placement="right">
-                    <span>( {{count}} )</span>
-                </el-tooltip>      
-             </span> `
-    });
+    });    
 });
