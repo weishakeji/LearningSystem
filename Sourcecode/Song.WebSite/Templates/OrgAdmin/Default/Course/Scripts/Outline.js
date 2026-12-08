@@ -120,7 +120,9 @@ window.vapp = new Vue({
             },
             //修改状态
             changeState: function (data, field) {
-                data[field] = !data[field];
+                console.log(data, field);
+                //data[field] = !data[field];
+                this.$set(data, field, !data[field])
                 var th = this;
                 if (th.loadingid > 0) return;
                 //let entity = $api.clone(data);

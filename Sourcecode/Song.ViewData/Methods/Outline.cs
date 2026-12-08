@@ -76,8 +76,8 @@ namespace Song.ViewData.Methods
             int i = 0;
             if (string.IsNullOrWhiteSpace(id)) return i;
             List<long> coulist = new List<long>();      //章节所属课程的id集体
-            List<int> list = id.ToList<int>();
-            foreach (int s in list)
+            List<long> list = id.ToList<long>();
+            foreach (long s in list)
             {
                 if (s == 0) continue;
                 i += Business.Do<IOutline>().UpdateField(0, s,
