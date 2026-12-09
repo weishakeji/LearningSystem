@@ -33,6 +33,12 @@ namespace Song.ServiceInterfaces
         /// <returns></returns>
         Subject SubjectIsExist(int orgid, long pid, string name);
         /// <summary>
+        /// 是否已经存在专业
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        Subject SubjectIsExist(Subject entity);
+        /// <summary>
         /// 修改
         /// </summary>
         /// <param name="entity">业务实体</param>

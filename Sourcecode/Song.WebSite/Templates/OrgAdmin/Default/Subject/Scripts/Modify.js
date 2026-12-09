@@ -4,7 +4,7 @@ $ready(function () {
         el: '#vapp',
         data: {
             id: $api.querystring('id'),
-            organ: {},
+            org: {},
             activeName: 'general',      //选项卡
             subjects: [],     //所有专业数据
             //当前要操作的对象
@@ -34,8 +34,12 @@ $ready(function () {
                 { validator: validate.name.danger, trigger: 'change' }
                 ]
             },
-            loading: false,
-            loading_init: true,      //初始化预载
+            loadstate: {
+                init: false,        //初始化              
+                get: false,         //加载数据
+                update: false,      //更新数据
+                def: false
+            },
             num: 0
         },
         computed: {
@@ -46,22 +50,24 @@ $ready(function () {
                 var et = this.entity;
                 var etlogo = JSON.stringify(et) != '{}' && et != null && et['Sbj_Logo'];
                 return etlogo || this.upfile != null
-            }
+            },
+            loading: function () {
+                if (!this.loadstate) return false;
+                for (let key in this.loadstate) {
+                    if (this.loadstate.hasOwnProperty(key)
+                        && this.loadstate[key])
+                        return true;
+                }
+                return false;
+            },
         },
         watch: {
         },
         created: function () {
             var th = this;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    th.organ = req.data.result;
-                    th.getTreeData(th.organ.Org_ID);
-                } else {
-                    console.error(req.data.exception);
-                    throw req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.org = window.org;
+            th.config = window.config;
+            th.getTreeData(th.org.Org_ID);
         },
         mounted: function () {
 
@@ -70,7 +76,7 @@ $ready(function () {
             //获取课程专业的数据
             getTreeData: function (orgid) {
                 var th = this;
-                this.loading = true;
+                th.loadstate.init = true;
                 $api.get('Subject/Tree', { orgid: orgid, search: '', isuse: null, delete: false })
                     .then(function (req) {
                         if (req.data.success) {
@@ -83,7 +89,7 @@ $ready(function () {
                     }).catch(function (err) {
                         console.error(err);
                     }).finally(function () {
-                        th.loading = false;
+                        th.loadstate.init = false;
                         th.getEntity();
                     });
             },
@@ -99,8 +105,8 @@ $ready(function () {
             //获取当前实体
             getEntity: function () {
                 var th = this;
-                th.loading = true;
                 if (th.id == '' || th.id == null) {
+                    th.loadstate.get = true;
                     $api.get('Snowflake/Generate').then(function (req) {
                         if (req.data.success) {
                             th.entity.Sbj_ID = req.data.result;
@@ -110,8 +116,9 @@ $ready(function () {
                             throw req.config.way + ' ' + req.data.message;
                         }
                     }).catch(err => console.error(err))
-                        .finally(() => th.loading = false);
+                        .finally(() => th.loadstate.get = false);
                 }
+                th.loadstate.def = true;
                 $api.get('Subject/ForID', { 'id': th.id }).then(function (req) {
                     if (req.data.success) {
                         var result = req.data.result;
@@ -128,23 +135,22 @@ $ready(function () {
                         throw '未查询到数据';
                     }
                 }).catch(err => console.error(err))
-                    .finally(() => th.loading = false);
+                    .finally(() => th.loadstate.def = false);
             },
             btnEnter: function (formName, isclose) {
                 if (!isclose && this.isadd) return;
                 var th = this;
                 this.$refs[formName].validate((valid, fields) => {
                     if (valid) {
-                        if (th.loading) return;
+                        if (th.loadstate.update) return;
                         let sbj = th.clone(th.entity);
-                        th.loading = true;
+                        th.loadstate.update = true;
                         //接口路径
                         let apipath = th.id == '' ? 'Subject/add' : 'Subject/Modify';
                         //接口参数，如果有上传文件，则增加file
                         let para = { 'entity': sbj };
                         if (th.upfile != null) para['file'] = th.upfile;
                         $api.post(apipath, para).then(function (req) {
-                            th.loading = false;
                             if (req.data.success) {
                                 var result = req.data.result;
                                 th.$notify({
@@ -156,7 +162,7 @@ $ready(function () {
                                 throw req.data.message;
                             }
                         }).catch(err => alert(err, '错误'))
-                            .finally(() => th.loading = false);
+                            .finally(() => th.loadstate.update = false);
                     } else {
                         //未通过验证的字段
                         let field = Object.keys(fields)[0];

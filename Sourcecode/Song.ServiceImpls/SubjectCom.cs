@@ -20,6 +20,8 @@ namespace Song.ServiceImpls
         public int SubjectAdd(Subject entity)
         {
             if (entity.Sbj_ID <= 0) entity.Sbj_ID = WeiSha.Core.Request.SnowID();
+            if (this.SubjectIsExist(entity) != null) throw new Exception("科目已存在");
+
             entity.Sbj_CrtTime = DateTime.Now;
             Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
             //如果没有排序号，则自动计算
@@ -92,10 +94,22 @@ namespace Song.ServiceImpls
             if (pid >= 0) wc &= Subject._.Sbj_PID == pid;
             return Gateway.Default.From<Subject>().Where(wc && Subject._.Sbj_Name == name.Trim()).ToFirst<Subject>();
         }
+        /// <summary>
+        /// 是否已经存在专业
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        public Subject SubjectIsExist(Subject entity)
+        {
+            WhereClip wc = Subject._.Sbj_PID == entity.Sbj_PID;
+            wc.And(Subject._.Sbj_ID != entity.Sbj_ID);
+            return Gateway.Default.From<Subject>().Where(wc && Subject._.Sbj_Name == entity.Sbj_Name.Trim()).ToFirst<Subject>();
+        }
         public void SubjectSave(Subject entity)
         {
             //专业的id与pid不能相等
             if (entity.Sbj_PID == entity.Sbj_ID) throw new Exception("Subject table PID Can not be equal to ID");
+            if (this.SubjectIsExist(entity) != null) throw new Exception("科目已存在");
             Subject old = SubjectSingle(entity.Sbj_ID);
             if (old.Sbj_PID != entity.Sbj_PID)
             {
