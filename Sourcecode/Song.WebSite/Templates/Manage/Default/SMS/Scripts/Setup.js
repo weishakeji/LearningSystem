@@ -64,9 +64,8 @@
                 if (selfissl && !urlissl) return true;
                 return false;
             },
-            //重置密码的弹窗
-            openbox: function (url, tag, title, width, height, ico) {
-                if (this.ishyperlink(url)) return;
+            //弹窗
+            openbox: function (url, tag, title, width, height, ico) {               
                 var pattern = /^(http|https|\/\/).*/gi;
                 if (!pattern.test(url)) {
                     var route = $dom('meta[view]').attr("route");

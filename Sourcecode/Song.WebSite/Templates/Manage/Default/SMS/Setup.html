@@ -32,7 +32,7 @@
                     </el-link>
                 </template>
             </el-table-column>
-            <el-table-column label="余额（条）" align="center" >
+            <el-table-column label="余额（条）" align="center">
                 <template slot-scope="scope">
                     <sms_count :mark="scope.row.Mark" :user="scope.row.User" :pw="scope.row.Password"></sms_count>
                 </template>
@@ -47,16 +47,21 @@
             </el-table-column>
             <el-table-column label="注册/充值" width="120" align="center" v-if="true">
                 <template slot-scope="scope">
-                    <el-link type="primary" :disabled="scope.row.RegisterUrl ==''"
-                        :href="ishyperlink(scope.row.RegisterUrl) ? scope.row.RegisterUrl : ''"
-                        :target="ishyperlink(scope.row.RegisterUrl) ? '_blank' : ''"
-                        @click="openbox(scope.row.RegisterUrl,'RegisterUrl','注册短信平台',800,600,'e808')">注册
-                    </el-link>
-                    <el-link type="primary" v-if="scope.row.PayUrl !=''"
-                        :href="ishyperlink(scope.row.PayUrl) ? scope.row.PayUrl : ''"
-                        :target="ishyperlink(scope.row.PayUrl) ? '_blank' : ''"
-                        @click="openbox(scope.row.PayUrl,'PayUrl','向短信平台充值',800,600,'e808')">充值
-                    </el-link>
+                    <!-- 注册-->
+                    <template v-if="scope.row.RegisterUrl!=''">
+                        <a :href="scope.row.RegisterUrl" target="_blank"
+                            v-if="ishyperlink(scope.row.RegisterUrl)">注册</a>
+                        <el-link v-else type="primary"
+                            @click="openbox(scope.row.RegisterUrl,'RegisterUrl','注册短信平台',800,600,'e808')">注册
+                        </el-link>
+                    </template>
+                    <!-- 充值-->
+                    <template v-if="scope.row.PayUrl!=''">
+                        <a :href="scope.row.PayUrl" target="_blank" v-if="ishyperlink(scope.row.PayUrl)">充值</a>
+                        <el-link type="primary" v-else
+                            @click="openbox(scope.row.PayUrl,'PayUrl','向短信平台充值',800,600,'e808')">充值
+                        </el-link>
+                    </template>
                 </template>
             </el-table-column>
             <el-table-column label="操作" width="100" align="center">
