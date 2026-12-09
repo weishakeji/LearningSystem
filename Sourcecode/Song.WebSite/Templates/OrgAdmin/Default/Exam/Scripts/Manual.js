@@ -15,8 +15,7 @@ $ready(function () {
             totalpages: 1, //总页数
             datas: [],
 
-            loadstate: {
-                init: true,        //初始化
+            loadstate: {              
                 def: false,         //默认
                 get: false,         //加载数据               
             }

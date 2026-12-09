@@ -185,7 +185,7 @@ Vue.component('date_range', {
         },
         //只保留日期部分
         todate: function (time) {
-            if (time == null) return null;
+            if (time == null || time == '') return null;
             this.selectDate[1]
             // 获取日期的年、月、日
             let year = time.getFullYear();

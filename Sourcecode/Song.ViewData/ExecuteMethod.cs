@@ -362,7 +362,7 @@ namespace Song.ViewData
                 Type nullableType = Nullable.GetUnderlyingType(pi.ParameterType);
                 if (nullableType != null)
                 {
-                    if (string.IsNullOrWhiteSpace(val))
+                    if (string.IsNullOrWhiteSpace(val) || val.Equals("null") || val.Equals("undefined"))
                         objs[i] = null;
                     else
                         objs[i] = WeiSha.Core.DataConvert.ToObject(Type.GetType(nullableType.FullName), val);
