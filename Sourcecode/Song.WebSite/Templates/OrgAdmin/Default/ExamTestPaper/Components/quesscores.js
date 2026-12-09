@@ -14,8 +14,9 @@ Vue.component('quesscores', {
     watch: {
         'item': {
             handler: function (val) {
+                console.error('试题分数更新', val);
                 let [count, number] = [val.count, val.number];
-                if (count == 0) count = val.ques == null ? 0 : val.ques.length;
+                count = val.ques == null ? 0 : val.ques.length;
                 this.list = [];
                 if (count == 0) this.list = [];
                 else {

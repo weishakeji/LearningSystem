@@ -119,7 +119,7 @@ $ready([
                             //分数占比大于零，试题不得为零
                             if (item.percent > 0 && item.ques.length <= 0) return callback(new Error("不可大于零"));
                             //
-                            let total = vapp.qtypeitems.reduce((a, b) => a + b.percent, 0);
+                            let total = th.qtypeitems.reduce((a, b) => a + b.percent, 0);
                             if (total != 100) return callback(new Error("分数占比之和必须为100"));
 
                             callback();
@@ -179,7 +179,7 @@ $ready([
                             for (let i = 0; i < questions.length; i++) {
                                 const ques = questions[i];
                                 const item = th.qtypeitems.find(el => Number(el.type) == Number(ques.type));
-                                ques.total = Number(ques.total);
+                                ques.total = ques.ques.length;
                                 ques.count = Number(ques.count);
                                 ques.number = Number(ques.number);
                                 ques.percent = Number(ques.percent);
@@ -294,7 +294,7 @@ $ready([
                 item.ques = [];
                 item.ques = ques;
                 item.count = ques.length;
-                //console.error(this.qtypeitems);
+                console.error(this.qtypeitems);
             },
             /***************************
              * 试卷保存
@@ -310,15 +310,19 @@ $ready([
                     ]);
                     this.submitData(isclose)
                 } catch (error) {
-                    console.log('表单验证失败');
+                    let message = '';
+                    for (const item in error) {
+                        let result = error[item];
+                        message += result[0].field + ': ' + result[0].message + '\n';
+                    }
+                    console.error('表单验证失败:\n' + message);
 
-                    this.$message.error('表单验证失败');
+                    this.$message.error('表单验证失败:\n' + message);
                     return false
                 }
             },
             //提交数据
-            submitData: function (isclose) {
-                console.error('录入验证通过');
+            submitData: function (isclose) {               
                 var th = this;
                 let xml = th.buildXml();
                 th.entity.Etp_FromConfig = xml;
