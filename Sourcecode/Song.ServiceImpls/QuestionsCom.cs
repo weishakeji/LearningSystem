@@ -29,6 +29,7 @@ namespace Song.ServiceImpls
         public long QuesAdd(Questions entity)
         {
             if (entity.Qus_ID <= 0) entity.Qus_ID = WeiSha.Core.Request.SnowID();
+            if (this.QuesIsExist(entity) != null) throw new Exception("试题已存在");
 
             entity.Qus_CrtTime = DateTime.Now;
             entity.Qus_LastTime = DateTime.Now;
