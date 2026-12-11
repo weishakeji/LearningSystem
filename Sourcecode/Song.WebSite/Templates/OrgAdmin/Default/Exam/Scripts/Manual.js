@@ -7,7 +7,7 @@ $ready(function () {
             form: {
                 orgid: -1,
                 start: '', end: '',
-                use: null, ismanual: null,
+                use: null, ismanual: true,
                 search: '',
                 size: 8, index: 1
             },
