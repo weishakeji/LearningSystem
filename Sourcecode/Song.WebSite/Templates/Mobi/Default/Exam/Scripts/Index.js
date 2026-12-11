@@ -208,7 +208,7 @@ $ready(['Components/exam_tabs.js'], function () {
             </span>
           </div>
           <div class="item" v-if="paper">限时：{{exam.Exam_Span}}分钟 &nbsp; 题量：{{exam.Exam_QuesCount}}道</div>
-          <div class="item">总分：{{exam.Exam_Total}}分（{{paper.Exam_PassScore}}分及格）</div>   
+          <div class="item">总分：{{exam.Exam_Total}}分（{{exam.Exam_PassScore}}分及格）</div>   
           <template v-if="exam?.Exam_Purpose==0">     
             <div class="item" v-if="subject">专业：{{subject.Sbj_Name}} </div>
             <div class="item" v-if="paper">课程：{{paper.Cou_Name}}</div>    

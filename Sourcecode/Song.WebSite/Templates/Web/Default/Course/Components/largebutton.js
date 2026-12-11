@@ -77,7 +77,7 @@ Vue.component('largebutton', {
             return urls;
         },
         //跳转
-        url: function (type) {
+        url: function (type) {          
             let item = this.urls.find(function (item) {
                 return item.type == type;
             });
