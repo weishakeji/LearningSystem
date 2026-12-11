@@ -374,7 +374,7 @@ namespace Song.ServiceImpls
                 List<Questions> queslist=new List<Questions>();
                 foreach (XmlNode qnode in quesnode.SelectNodes("q"))
                 { 
-                    long qid = qnode.GetAttr<long>("qid");
+                    long qid = qnode.GetAttr<long>("id");
                     Questions ques = Gateway.Default.From<Questions>().Where(Questions._.Qus_ID == qid).ToFirst<Questions>();
                     if (ques != null)queslist.Add(ques);
                 }

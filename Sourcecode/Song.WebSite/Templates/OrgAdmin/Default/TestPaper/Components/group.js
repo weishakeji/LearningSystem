@@ -40,7 +40,7 @@
     template: `<div> 
         <div class="type_title">{{showIndex()}}、 {{showType()}}   
             <div class="type_info">               
-                <span>{{item.count}}道题，共{{item.number}}分</span>    
+                <span>{{item.count}}道题，共{{item.number}}分</span>   
                     
             </div>
         </div>
