@@ -27,10 +27,13 @@ Vue.component('date_range', {
         return {
             //当前选择的日期
             selectDate: [this.start, this.end],
+            // 标记是否由快捷选项触发
+            isShortcutClick: false,
             pickerOptions: {
                 shortcuts: [{
                     text: '最近一周',
                     onClick: p => {
+                        this.isShortcutClick = true;
                         if (this.direction) {
                             const end = new Date();
                             end.setTime(end.getTime() + 3600 * 1000 * 24 * 6);
@@ -40,11 +43,11 @@ Vue.component('date_range', {
                             start.setTime(start.getTime() - 3600 * 1000 * 24 * 6);
                             p.$emit('pick', [start, new Date()]);
                         }
-
                     }
                 }, {
                     text: '本周',
-                    onClick(p) {
+                    onClick: p => {
+                        this.isShortcutClick = true;
                         const today = new Date();   //当前时间
                         let dayOfWeek = today.getDay(); //当前星期几                      
                         // 计算本周的起始时间
@@ -57,9 +60,13 @@ Vue.component('date_range', {
                     }
                 }, {
                     text: '最近一个月',
-                    onClick: (p) => p.$emit('pick', setTimeInterval(1, this.direction))
+                    onClick: p => {
+                        this.isShortcutClick = true;
+                        p.$emit('pick', setTimeInterval(1, this.direction));
+                    }
                 }, {
                     text: '本月', onClick(picker) {
+                        this.isShortcutClick = true;
                         const start = new Date();
                         start.setDate(1);
                         let yy = start.getFullYear();
@@ -73,9 +80,13 @@ Vue.component('date_range', {
                     }
                 }, {
                     text: '最近三个月',
-                    onClick: (p) => p.$emit('pick', setTimeInterval(3, this.direction))
+                    onClick: (p) => {
+                        this.isShortcutClick = true;
+                        p.$emit('pick', setTimeInterval(3, this.direction));
+                    }
                 }, {
                     text: '本季度', onClick(picker) {
+                        this.isShortcutClick = true;
                         const start = new Date();
                         let yy = start.getFullYear();
                         let mm = start.getMonth() + 1;
@@ -87,10 +98,14 @@ Vue.component('date_range', {
                     }
                 }, {
                     text: '最近半年',
-                    onClick: (p) => p.$emit('pick', setTimeInterval(6, this.direction))
+                    onClick: (p) => {
+                        this.isShortcutClick = true;
+                        p.$emit('pick', setTimeInterval(6, this.direction));
+                    }
                 }, {
                     text: '本学期',
                     onClick: (p) => {
+                        this.isShortcutClick = true;
                         const curr = new Date();
                         let mm = curr.getMonth() + 1;
                         let yy = curr.getFullYear();
@@ -106,9 +121,13 @@ Vue.component('date_range', {
                     }
                 }, {
                     text: '最近一年',
-                    onClick: (p) => p.$emit('pick', setTimeInterval(12, this.direction))
+                    onClick: (p) => {
+                        this.isShortcutClick = true;
+                        p.$emit('pick', setTimeInterval(12, this.direction));
+                    }
                 }, {
                     text: '本年', onClick(picker) {
+                        this.isShortcutClick = true;
                         const start = new Date();
                         start.setDate(1);
                         start.setMonth(0);
@@ -117,7 +136,10 @@ Vue.component('date_range', {
                     }
                 }, {
                     text: '最近三年',
-                    onClick: (p) => p.$emit('pick', setTimeInterval(36, this.direction))
+                    onClick: (p) => {
+                        this.isShortcutClick = true;
+                        p.$emit('pick', setTimeInterval(36, this.direction));
+                    }
                 }]
             },
         }
@@ -159,25 +181,27 @@ Vue.component('date_range', {
     },
     methods: {
         //选择变动时触发事件
-        evt_change: function () {            
+        evt_change: function () {
             //起始时间只保留日期部分，例如 2023-10-01 00:00:00
             let start = this.selectDate != null ? this.selectDate[0] : '';
             //结束时间由当前日期加一,再减一毫秒，即查询条件中包含结束那一天的当天
             let end = this.selectDate != null ? this.selectDate[1] : '';
+            console.log('选择的时间：', start, end);
             //如果是日期区间，则只保留日期部分
-            if(this.typestyle == 'daterange'){
+            if (this.typestyle == 'daterange' || this.isShortcutClick) {
                 start = this.todate(start);
                 end = this.todate(end);
+                if (end != null && end != '') {
+                    end.setDate(end.getDate() + 1);
+                    end = new Date(end.getTime() - 1);
+                }
             }
-            if (end != null && end != '') {
-                end.setDate(end.getDate() + 1);
-                end = new Date(end.getTime() - 1);
-            }
+           
             this.$emit('change', start, end);
             //如果为空，则触发clear事件
             if (start == '' && end == '') this.evt_clear();
 
-            //console.error('时间选择：', start, end);
+            this.isShortcutClick = false;
         },
         //当清空时间时触发事件
         evt_clear: function () {
