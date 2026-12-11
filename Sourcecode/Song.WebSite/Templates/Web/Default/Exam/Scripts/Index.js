@@ -419,7 +419,7 @@ $ready(["../Components/courses.js",
             },
             template: `<card shadow="hover">
         <card-title style="cursor: pointer" @click="gourl">{{index+1}}.《 {{exam.Exam_Title}} 》- {{exam.Exam_Name}}
-            <score :class="scoreStyle(result.Exr_ScoreFinal)">{{result.Exr_ScoreFinal}} 分</score>
+            <score  :result="result" :exam="exam" :paper="paper"></score>
         </card-title>
         <card-content>
             <div class="item">试卷： {{tpname}}</div>  
@@ -434,4 +434,34 @@ $ready(["../Components/courses.js",
         </card-content>
       </card>`
         });
+        //成绩得分的显示
+        Vue.component("score", {
+            //成绩，考试场次对象,试卷对象，专业
+            props: ["result", "exam", "paper", "subject"],
+            methods: {
+                //得分样式
+                scoreStyle: function (score) {
+                    if (this.exam == null) return "";
+                    if (!this.exam.Exam_IsShowScore) return "noshowscore";
+                    //总分和及格分
+                    var total = this.exam ? this.exam.Exam_Total : -1;
+                    var passscore = this.paper ? this.paper.Tp_PassScore : -1;
+                    if (score == total) return "praise";
+                    if (score < passscore) return "nopass";
+                    if (score < total * 0.8) return "general";
+                    if (score >= total * 0.8) return "fine";
+                    return "";
+                },
+                btnclick: function (result) {
+                    this.$emit('click', result, this.exam);
+                }
+            },
+            template: `<span score :class="scoreStyle(result.Exr_ScoreFinal)"
+                           @click="btnclick(result)">
+                        <template v-if="exam==null || exam?.Exam_IsShowScore">
+                            {{result.Exr_ScoreFinal}}  分
+                        </template>
+                        <alert v-else>成绩暂不显示</alert>                           
+            </span>`
+        })
     });
