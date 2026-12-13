@@ -96,7 +96,7 @@
                 const regex = /^\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{1,2}:\d{1,2}$/;
                 if (regex.test(data)) return new Date(data);
                 //另一种日期格式，"/Date(1534480914000)/"
-                const match = data.match(/\/Date\((\d+)\)\//);
+                const match = data.match(/\/Date\((-?\d+)\)\//);
                 if (match)  return new Date(parseInt(match[1]));               
                 return unescape(data);
             }
