@@ -86,7 +86,7 @@ namespace Song.ViewData
 
             //数据库类型
             DataBase = WeiSha.Core.Database.DbType;
-            Edition = WeiSha.Core.License.Value.Edition;
+            Edition = WeiSha.Core.License.Value.EditionName;
 
             Success = success;
             State = 1;
@@ -120,7 +120,7 @@ namespace Song.ViewData
             //数据库类型
             DataBase = WeiSha.Core.Database.DbType;
             //版本信息
-            Edition = WeiSha.Core.License.Value.Edition;
+            Edition = WeiSha.Core.License.Value.EditionName;
 
             Success = false;
             DateTime = DateTime.Now;

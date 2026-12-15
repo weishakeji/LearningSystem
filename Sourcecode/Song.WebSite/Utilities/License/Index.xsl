@@ -34,7 +34,7 @@
                   <span class="ver">ver <xsl:value-of select="AppDetails/item[@remark='版本号']"/></span>
                 </span>  
                 <span class="edition">
-                  <xsl:value-of select="License/Edition"/>    
+                  <xsl:value-of select="License/EditionName"/>    
                   <xsl:if test="License/EdtionLevel = '0'">
                     <span class="stage">
                       - <xsl:value-of select="AppDetails/item[@remark='发布状态']"/>
@@ -71,7 +71,7 @@
                     </xsl:if>
                      <!--商业版-->
                     <xsl:if test="$level > 0">
-                        <xsl:value-of select="License/Edition"/>
+                        <xsl:value-of select="License/EditionName"/>
                     </xsl:if>
                      <xsl:if test="License/Label != '' and $level &lt; 6">
                         <span class="label">（ <xsl:value-of select="License/Label"/> Edition ）</span>
