@@ -149,7 +149,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public ListResult OpenItems(string forpage)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             Song.Entities.Notice[] eas = Business.Do<INotice>().List(org.Org_ID, 2, forpage, DateTime.Now, true, -1);
             ListResult result = new ListResult(eas);
             result.Index = 1;
@@ -168,7 +168,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             return Business.Do<INotice>().GetCount(orgid, type, true, count);

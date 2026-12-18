@@ -23,7 +23,7 @@ namespace Song.ServiceImpls
         public int Add(Message entity)
         {
             entity.Msg_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)         
                 entity.Org_Id = org.Org_ID; 
             return Gateway.Default.Save<Message>(entity);

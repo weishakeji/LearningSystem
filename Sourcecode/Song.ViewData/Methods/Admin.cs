@@ -48,7 +48,7 @@ namespace Song.ViewData.Methods
             if (!val.Equals(vmd5, StringComparison.CurrentCultureIgnoreCase))
                 throw VExcept.Verify("验证码错误", 101);
             //当前机构等于管理员所在机构
-            Song.Entities.Organization organ = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization organ = Business.Do<IOrganization>().OrgCurrent();
             return this._login(acc, pw, organ, -1);
 
         }
@@ -77,7 +77,7 @@ namespace Song.ViewData.Methods
             if (!val.Equals(vmd5, StringComparison.CurrentCultureIgnoreCase))
                 throw VExcept.Verify("验证码错误", 101);
             //必须处于根机构
-            Song.Entities.Organization organ = Business.Do<IOrganization>().OrganRoot();
+            Song.Entities.Organization organ = Business.Do<IOrganization>().OrgRoot();
             //必须是管理员岗位
             Song.Entities.Position posi = Business.Do<IPosition>().GetAdmin(organ.Org_ID);
             return this._login(acc, pw, organ, posi.Posi_Id);
@@ -105,7 +105,7 @@ namespace Song.ViewData.Methods
         {
             Song.Entities.EmpAccount acc = LoginAdmin.Status.User(this.Letter);
             //当前机构等于管理员所在机构         
-            Song.Entities.Organization curr = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization curr = Business.Do<IOrganization>().OrgCurrent();
             if (acc == null || curr.Org_ID != acc.Org_ID) return null;
             ////当前登录对象的岗位
             //Song.Entities.Position posi = Business.Do<IPosition>().GetSingle((int)acc.Posi_Id);
@@ -135,7 +135,7 @@ namespace Song.ViewData.Methods
         {
             Song.Entities.EmpAccount acc = LoginAdmin.Status.User(this.Letter);
             if (acc == null) return null;
-            return Business.Do<IOrganization>().OrganSingle(acc.Org_ID);
+            return Business.Do<IOrganization>().OrgSingle(acc.Org_ID);
         }
         /// <summary>
         /// 当前登录账号是不是超级管理员

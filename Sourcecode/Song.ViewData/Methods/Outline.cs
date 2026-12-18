@@ -430,7 +430,7 @@ namespace Song.ViewData.Methods
         private bool getDeskallow(Song.Entities.Course course, Song.Entities.Outline ol,out Song.Entities.Organization organ)
         {
             //当前机构
-            organ = Business.Do<IOrganization>().OrganSingle(course.Org_ID);
+            organ = Business.Do<IOrganization>().OrgSingle(course.Org_ID);
 
             //自定义配置项
             WeiSha.Core.CustomConfig config = CustomConfig.Load(organ.Org_Config);

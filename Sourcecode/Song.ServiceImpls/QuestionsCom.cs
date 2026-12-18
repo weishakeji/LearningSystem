@@ -35,7 +35,7 @@ namespace Song.ServiceImpls
             entity.Qus_LastTime = DateTime.Now;
             if (entity.Org_ID <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             //获取科目名称
@@ -1471,7 +1471,7 @@ namespace Song.ServiceImpls
 
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) orgid = org.Org_ID;
             }
             LogForStudentExercise log = this.ExerciseLogGet(acc.Ac_ID, couid, olid);

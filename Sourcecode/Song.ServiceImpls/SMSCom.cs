@@ -29,7 +29,7 @@ namespace Song.ServiceImpls
         public void MessageAdd(SmsMessage entity)
         {
             entity.Sms_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -115,7 +115,7 @@ namespace Song.ServiceImpls
             if (msg.ToLower().IndexOf("{vcode}") < -1) return "";
             msg = Regex.Replace(msg, "{vcode}", rnd.ToString(), RegexOptions.IgnoreCase);
             //当前机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             msg = Regex.Replace(msg, "{plate}", org.Org_PlatformName, RegexOptions.IgnoreCase);
             msg = Regex.Replace(msg, "{org}", org.Org_AbbrName, RegexOptions.IgnoreCase);
             msg = Regex.Replace(msg, "{date}", DateTime.Now.ToString("M月d日"), RegexOptions.IgnoreCase);

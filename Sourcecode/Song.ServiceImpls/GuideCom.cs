@@ -35,7 +35,7 @@ namespace Song.ServiceImpls
             if (entity.Gu_PushTime < DateTime.Now.AddYears(-100))
                 entity.Gu_PushTime = entity.Gu_CrtTime;
             //所在机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -57,7 +57,7 @@ namespace Song.ServiceImpls
             if (entity.Gu_PushTime < DateTime.Now.AddYears(-100))
                 entity.Gu_PushTime = entity.Gu_CrtTime;
             //所在机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -278,7 +278,7 @@ namespace Song.ServiceImpls
                 object obj = Gateway.Default.Max<GuideColumns>(GuideColumns._.Gc_Order, GuideColumns._.Cou_ID == entity.Cou_ID && GuideColumns._.Gc_PID == entity.Gc_PID);
                 entity.Gc_Order = obj != null ? Convert.ToInt32(obj) + 1 : 0;
             }            
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             return Gateway.Default.Save<GuideColumns>(entity);
         }

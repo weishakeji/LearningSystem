@@ -116,7 +116,7 @@ namespace Song.ViewData
         {
             Song.Entities.Accounts acc = this.User(letter);
             if (acc == null) return null;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganSingle(acc.Org_ID);
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgSingle(acc.Org_ID);
             return org;
         }
         /// <summary>

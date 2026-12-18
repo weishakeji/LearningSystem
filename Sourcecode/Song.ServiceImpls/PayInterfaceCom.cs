@@ -20,7 +20,7 @@ namespace Song.ServiceImpls
         {           
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganRoot();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgRoot();
                 if (org != null) entity.Org_ID = org.Org_ID;              
             }
             //添加对象，并设置排序号
@@ -36,7 +36,7 @@ namespace Song.ServiceImpls
         {
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganRoot();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgRoot();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             Gateway.Default.Save<PayInterface>(entity);

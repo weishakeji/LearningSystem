@@ -36,7 +36,7 @@ namespace Song.ServiceImpls
                     if (entity.Ol_ID <= 0)  entity.Ol_ID = WeiSha.Core.Request.SnowID();                
                     if (entity.Org_ID <= 0)
                     {
-                        Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                        Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                         if (org != null) entity.Org_ID = org.Org_ID;
                     }
                     //所属专业
@@ -1096,7 +1096,7 @@ namespace Song.ServiceImpls
         /// <param name="entity"></param>
         public void EventAdd(OutlineEvent entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             entity.Oe_CrtTime = DateTime.Now;
             Gateway.Default.Save<OutlineEvent>(entity);

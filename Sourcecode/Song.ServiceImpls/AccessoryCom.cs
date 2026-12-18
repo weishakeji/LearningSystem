@@ -20,7 +20,7 @@ namespace Song.ServiceImpls
         public void Add(Accessory entity)
         {
             entity.As_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

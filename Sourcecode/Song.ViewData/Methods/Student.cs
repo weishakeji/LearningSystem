@@ -27,7 +27,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public List<Song.Entities.Accounts> All(string sts)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             List<Song.Entities.Accounts> accounts = null;
             //所有学员
             if (string.IsNullOrWhiteSpace(sts))

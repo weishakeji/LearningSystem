@@ -20,7 +20,7 @@ namespace Song.ServiceImpls
         public void NaviAdd(Navigation entity)
         {
             entity.Nav_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -236,7 +236,7 @@ namespace Song.ServiceImpls
         /// <param name="entity">业务实体</param>
         public void ShowPicAdd(ShowPicture entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;            
             //如果没有排序号，则自动计算
             if (entity.Shp_Order < 1)

@@ -25,7 +25,7 @@ namespace Song.ServiceImpls
                     entity.Nn_Details = entity.Nn_Details.Substring(0, 255);
                 }
             }
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

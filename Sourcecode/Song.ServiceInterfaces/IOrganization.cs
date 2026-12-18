@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Newtonsoft.Json.Linq;
 using Song.Entities;
 using WeiSha.Data;
 
@@ -16,77 +17,77 @@ namespace Song.ServiceInterfaces
         /// 添加机构
         /// </summary>
         /// <param name="entity">业务实体</param>
-        void OrganAdd(Organization entity);
+        void OrgAdd(Organization entity);
         /// <summary>
         /// 修改
         /// </summary>
         /// <param name="entity">业务实体</param>
-        void OrganSave(Organization entity);
+        void OrgSave(Organization entity);
         /// <summary>
         /// 按条件修改
         /// </summary>
         /// <param name="entity">对象的实体</param>
         /// <param name="fiels">要修改的字段</param>
         /// <param name="objs">fiels对应的值</param>
-        int OrganUpdate(Organization entity, Field[] fiels, object[] objs);
+        int OrgUpdate(Organization entity, Field[] fiels, object[] objs);
         /// <summary>
         /// 按条件修改
         /// </summary>
         /// <param name="orgidid">机构ID</param>
         /// <param name="fiels">要修改的字段</param>
         /// <param name="objs">fiels对应的值</param>
-        int OrganUpdate(int orgidid, Field[] fiels, object[] objs);
+        int OrgUpdate(int orgidid, Field[] fiels, object[] objs);
         /// <summary>
         /// 设置默认机构
         /// </summary>
         /// <returns></returns>
-        void OrganSetDefault(int identify);
+        void OrgSetDefault(int identify);
         /// <summary>
         /// 系统默认采用的机构（注：不是Root机构)
         /// </summary>
         /// <returns></returns>
-        Organization OrganDefault();
+        Organization OrgDefault();
         /// <summary>
         /// 用于系统管理的机构（注：即Root机构)
         /// </summary>
         /// <returns></returns>
-        Organization OrganRoot();
+        Organization OrgRoot();
         /// <summary>
         /// 当前机构,通过二级域名判断，如果不存在则返回默认机构
         /// </summary>
         /// <returns></returns>
-        Organization OrganCurrent();
+        Organization OrgCurrent();
         /// <summary>
         /// 获取对象
         /// </summary>
         /// <returns></returns>
-        Organization OrganSingle(int identify);
+        Organization OrgSingle(int identify);
         /// <summary>
         /// 当前机构是否重名
         /// </summary>
         /// <param name="name">机构的名称</param>
         /// <param name="id">机构的id</param>   
         /// <returns></returns>
-        bool ExistName(string name, int id);
+        bool OrgExistName(string name, int id);
         /// <summary>
         /// 机构平台名称是否重复
         /// </summary>
         /// <param name="name">机构的平台名称</param>
         /// <param name="id">机构的id</param>
         /// <returns></returns>
-        bool ExistPlatform(string name, int id);
+        bool OrgExistPlatform(string name, int id);
         /// <summary>
         /// 机构的二级域否重复
         /// </summary>
         /// <param name="name"></param>
         /// <param name="id">机构的id</param>
         /// <returns></returns>
-        bool ExistDomain(string name, int id);
+        bool OrgExistDomain(string name, int id);
         /// <summary>
         /// 根据主键删除公司。
         /// </summary>
         /// <param name="identify">主键id</param>
-        int OrganDelete(int identify);
+        int OrgDelete(int identify);
         /// <summary>
         /// 取所有机构
         /// </summary>
@@ -94,7 +95,7 @@ namespace Song.ServiceInterfaces
         /// <param name="level">机构等级</param>
         /// <param name="search"></param>
         /// <returns></returns>
-        List<Organization> OrganAll(bool? isUse, int level, string search);
+        List<Organization> OrgAll(bool? isUse, int level, string search);
         /// <summary>
         /// 获取指定数量的对象
         /// </summary>
@@ -103,22 +104,22 @@ namespace Song.ServiceInterfaces
         /// <param name="level">机构等级</param>
         /// <param name="count">取多少条</param>
         /// <returns></returns>
-        List<Organization> OrganCount(bool? isUse, bool? isShow, int level, int count);
+        List<Organization> OrgCount(bool? isUse, bool? isShow, int level, int count);
         /// <summary>
         /// 清理临时文件
         /// </summary>
         /// <param name="orgid">机构id</param>
         /// <param name="day">清理多少天之前的</param>
-        void OrganClearTemp(int orgid, int day);
+        void OrgClearTemp(int orgid, int day);
         /// <summary>
         /// 清理当前机构的数据
         /// </summary>
         /// <param name="orgid"></param>
-        void OrganClear(int orgid);
+        void OrgClear(int orgid);
         /// <summary>
         /// 构建缓存
         /// </summary>
-        List<Organization> OrganBuildCache();
+        List<Organization> OrgBuildCache();
         /// <summary>
         /// 分页获取机构
         /// </summary>
@@ -129,8 +130,48 @@ namespace Song.ServiceInterfaces
         /// <param name="index"></param>
         /// <param name="countSum"></param>
         /// <returns></returns>
-        List<Organization> OrganPager(bool? isUse, int level, string searTxt, int size, int index, out int countSum);
+        List<Organization> OrgPager(bool? isUse, int level, string searTxt, int size, int index, out int countSum);
+        #endregion
 
+        #region 机构配置
+        /// <summary>
+        /// 保存机构配置的设置
+        /// </summary>
+        /// <param name="orgid"></param>
+        /// <param name="key"></param>
+        /// <param name="val"></param>
+        bool OrgConfig(int orgid, string key, object val);
+        /// <summary>
+        /// 批量保存机构配置
+        /// </summary>
+        bool OrgConfig(int orgid, JObject config);
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        T OrgConfigValue<T>(int orgid, string key);
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        List<T> OrgConfigList<T>(int orgid, string key);
+        /// <summary>
+        /// 获取获取机构所有配置
+        /// </summary>
+        Dictionary<string,object> OrgConfig(int orgid);
+        #endregion
+
+        #region 机构参数获取
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        string ConfigValue(int orgid, string key);
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        T ConfigValue<T>(int orgid, string key);
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        List<T> ConfigList<T>(int orgid, string key);
         #endregion
 
         #region 机构等级
@@ -195,6 +236,32 @@ namespace Song.ServiceInterfaces
         /// <param name="items"></param>
         /// <returns></returns>
         bool LevelUpdateTaxis(OrganLevel[] items);
+
+        #region 机构等级的配置项
+        /// <summary>
+        /// 保存机构配置的设置
+        /// </summary>
+        /// <param name="lvid"></param>
+        /// <param name="key"></param>
+        /// <param name="val"></param>
+        bool LevelConfig(int lvid, string key, object val);
+        /// <summary>
+        /// 批量保存机构配置
+        /// </summary>
+        bool LevelConfig(int lvid, JObject config);
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        T LevelConfigValue<T>(int lvid, string key);
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        List<T> LevelConfigList<T>(int lvid, string key);
+        /// <summary>
+        /// 获取获取机构所有配置
+        /// </summary>
+        Dictionary<string, object> LevelConfig(int lvid);
+        #endregion 
 
         #endregion
 

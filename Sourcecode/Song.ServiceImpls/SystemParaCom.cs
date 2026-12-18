@@ -236,7 +236,7 @@ namespace Song.ServiceImpls
         {
             //前缀
             string pre = "";
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) pre = org.Org_TwoDomain;
             //二级域名前缀
             int len = 4;

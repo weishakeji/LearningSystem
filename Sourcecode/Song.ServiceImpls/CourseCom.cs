@@ -31,7 +31,7 @@ namespace Song.ServiceImpls
                 entity.Cou_UID = WeiSha.Core.Request.UniqueID();
 
             entity.Cou_CrtTime = DateTime.Now;            
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -1292,7 +1292,7 @@ namespace Song.ServiceImpls
             //判断学员与课程是否在一个机构下，
             //if (st.Org_ID != course.Org_ID) throw new Exception("当前员员与课程不隶属同一机构，不可选修！");
             //
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             stc.Org_ID = org.Org_ID;
             stc.Stc_CrtTime = DateTime.Now;
             stc.Stc_IsTry = false;
@@ -1420,7 +1420,7 @@ namespace Song.ServiceImpls
             sc.Stc_IsTry = false;
             sc.Stc_IsEnable = true;
             sc.Stc_Type = 0;    //免费为0，试用为1，购买为2，后台开课为3
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) sc.Org_ID = org.Org_ID;
             Gateway.Default.Save<Student_Course>(sc);
             return sc;
@@ -1443,7 +1443,7 @@ namespace Song.ServiceImpls
             sc.Stc_IsTry = true;
             sc.Stc_IsEnable = true;
             sc.Stc_Type = 1;    //免费为0，试用为1，购买为2，后台开课为3
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             sc.Org_ID = org.Org_ID;
             sc.Stc_CrtTime = DateTime.Now;
             Gateway.Default.Save<Student_Course>(sc);
@@ -1673,8 +1673,8 @@ namespace Song.ServiceImpls
             Course course = Gateway.Default.From<Course>().Where(Course._.Cou_ID == sc.Cou_ID).ToFirst<Course>();
             if (course == null) return sc;
             //课程所在机构
-            Organization org = Business.Do<IOrganization>().OrganSingle(course.Org_ID);
-            if (org == null) org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgSingle(course.Org_ID);
+            if (org == null) org = Business.Do<IOrganization>().OrgCurrent();
             //计算综合成绩时，要获取机构的相关参数
             WeiSha.Core.CustomConfig config = CustomConfig.Load(org.Org_Config);
             //视频学习的权重   //试题通过率的权重   //结课考试的权重
@@ -1810,7 +1810,7 @@ namespace Song.ServiceImpls
 
             object obj = Gateway.Default.Max<CoursePrice>(CoursePrice._.CP_Order, CoursePrice._.Cou_UID == entity.Cou_UID);
             entity.CP_Order = obj != null ? Convert.ToInt32(obj) + 1 : 0; 
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             //校验是否已经存在,同一个时间单位，只准设置一个
             CoursePrice cp = Gateway.Default.From<CoursePrice>().Where(CoursePrice._.Cou_UID == entity.Cou_UID &&

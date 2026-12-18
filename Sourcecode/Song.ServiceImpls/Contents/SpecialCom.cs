@@ -21,7 +21,7 @@ namespace Song.ServiceImpls
             object obj = Gateway.Default.Max<Special>(Special._.Sp_Order, Special._.Sp_Order > -1);
             entity.Sp_Order = obj != null ? Convert.ToInt32(obj) + 1 : 1;
             //所在机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

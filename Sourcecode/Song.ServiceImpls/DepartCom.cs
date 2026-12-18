@@ -24,7 +24,7 @@ namespace Song.ServiceImpls
         /// <param name="entity">业务实体</param>
         public int Add(Depart entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

@@ -25,7 +25,7 @@ namespace Song.ServiceImpls
         {
             if (entity.Kn_ID <= 0) entity.Kn_ID = WeiSha.Core.Request.SnowID();
             entity.Kn_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -173,7 +173,7 @@ namespace Song.ServiceImpls
                 object obj = Gateway.Default.Max<KnowledgeSort>(KnowledgeSort._.Kns_Order, KnowledgeSort._.Cou_ID == entity.Cou_ID && KnowledgeSort._.Kns_PID == entity.Kns_PID);
                 entity.Kns_Order = obj != null ? Convert.ToInt32(obj) + 1 : 0;
             }
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

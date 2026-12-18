@@ -21,7 +21,7 @@ namespace Song.ServiceImpls
         {
             if (entity.No_Id <= 0) entity.No_Id = WeiSha.Core.Request.SnowID();           
             entity.No_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

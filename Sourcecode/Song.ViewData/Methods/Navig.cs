@@ -34,7 +34,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             List<Song.Entities.Navigation> navi = Business.Do<IStyle>().NaviAll(true, "mobi", type, orgid);
@@ -55,7 +55,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
 
@@ -77,7 +77,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             List<Song.Entities.Navigation> navi = Business.Do<IStyle>().NaviAll(null, "mobi", type, orgid);
@@ -98,7 +98,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
 

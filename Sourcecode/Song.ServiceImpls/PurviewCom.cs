@@ -414,7 +414,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public List<ManageMenu> OrganPurviewMenu(int orgid, string marker)
         {
-            Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             return this.OrganPurviewMenu(org, marker);
         }
         /// <summary>

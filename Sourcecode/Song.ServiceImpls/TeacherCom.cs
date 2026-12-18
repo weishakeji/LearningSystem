@@ -27,7 +27,7 @@ namespace Song.ServiceImpls
         {
             entity.Th_CrtTime = DateTime.Now;
             entity.Th_IsUse = true;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -463,7 +463,7 @@ namespace Song.ServiceImpls
         #region 教师分类
         public void SortAdd(TeacherSort entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();                    
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();                    
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -857,7 +857,7 @@ namespace Song.ServiceImpls
         {
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 entity.Org_ID = org.Org_ID;
             }
             entity.Thc_CrtTime = DateTime.Now;

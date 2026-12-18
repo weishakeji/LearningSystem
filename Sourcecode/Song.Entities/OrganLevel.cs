@@ -10,6 +10,8 @@ namespace Song.Entities {
     		
     		protected Int32 _Olv_ID;
     		
+    		protected String _Olv_Config;
+    		
     		protected String _Olv_Intro;
     		
     		protected Boolean _Olv_IsDefault;
@@ -33,6 +35,16 @@ namespace Song.Entities {
     			set {
     				this.OnPropertyValueChange(_.Olv_ID, _Olv_ID, value);
     				this._Olv_ID = value;
+    			}
+    		}
+    		
+    		public String Olv_Config {
+    			get {
+    				return this._Olv_Config;
+    			}
+    			set {
+    				this.OnPropertyValueChange(_.Olv_Config, _Olv_Config, value);
+    				this._Olv_Config = value;
     			}
     		}
     		
@@ -144,6 +156,7 @@ namespace Song.Entities {
     		protected override WeiSha.Data.Field[] GetFields() {
     			return new WeiSha.Data.Field[] {
     					_.Olv_ID,
+    					_.Olv_Config,
     					_.Olv_Intro,
     					_.Olv_IsDefault,
     					_.Olv_IsUse,
@@ -160,6 +173,7 @@ namespace Song.Entities {
     		protected override object[] GetValues() {
     			return new object[] {
     					this._Olv_ID,
+    					this._Olv_Config,
     					this._Olv_Intro,
     					this._Olv_IsDefault,
     					this._Olv_IsUse,
@@ -176,6 +190,9 @@ namespace Song.Entities {
     		protected override void SetValues(WeiSha.Data.IRowReader reader) {
     			if ((false == reader.IsDBNull(_.Olv_ID))) {
     				this._Olv_ID = reader.GetInt32(_.Olv_ID);
+    			}
+    			if ((false == reader.IsDBNull(_.Olv_Config))) {
+    				this._Olv_Config = reader.GetString(_.Olv_Config);
     			}
     			if ((false == reader.IsDBNull(_.Olv_Intro))) {
     				this._Olv_Intro = reader.GetString(_.Olv_Intro);
@@ -233,6 +250,11 @@ namespace Song.Entities {
     			public static WeiSha.Data.Field Olv_ID = new WeiSha.Data.Field<OrganLevel>("Olv_ID");
     			
     			/// <summary>
+    			/// 字段名：Olv_Config - 数据类型：String
+    			/// </summary>
+    			public static WeiSha.Data.Field Olv_Config = new WeiSha.Data.Field<OrganLevel>("Olv_Config");
+    			
+    			/// <summary>
     			/// 字段名：Olv_Intro - 数据类型：String
     			/// </summary>
     			public static WeiSha.Data.Field Olv_Intro = new WeiSha.Data.Field<OrganLevel>("Olv_Intro");
@@ -274,4 +296,3 @@ namespace Song.Entities {
     		}
     	}
     }
-    

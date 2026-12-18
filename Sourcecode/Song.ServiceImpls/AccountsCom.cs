@@ -28,7 +28,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public string RegAgreement()
         {
-            Song.Entities.Organization org =  Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org =  Business.Do<IOrganization>().OrgCurrent();
             //注册协议
             string agreement = Business.Do<ISystemPara>().GetValue("Agreement_accounts");
             if (string.IsNullOrWhiteSpace(agreement)) return agreement;
@@ -67,7 +67,7 @@ namespace Song.ServiceImpls
             entity.Ac_IsUse = true;
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             //学员组
@@ -1015,7 +1015,7 @@ namespace Song.ServiceImpls
                     int.TryParse(s, out orgid);
                     if (orgid == 0) continue;
                     //
-                    Song.Entities.Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+                    Song.Entities.Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
                     if (org == null) continue;
                     accounts = Gateway.Default.From<Accounts>()
                                         .Where(Accounts._.Org_ID == orgid)
@@ -1239,7 +1239,7 @@ namespace Song.ServiceImpls
             if (entity.Ac_ID < 1) return entity;    //如果没有指定学员id，则返回
             if (entity.Pa_Value <= 0) return entity;    //如果要增加的值小于等于零，则返回
             entity.Pa_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             entity.Pa_Type = 2;           
             //流水号
@@ -1372,7 +1372,7 @@ namespace Song.ServiceImpls
         public PointAccount PointPay(PointAccount entity)
         {
             entity.Pa_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             entity.Pa_Type = 1;
             entity.Ac_ID = entity.Ac_ID;
@@ -1528,7 +1528,7 @@ namespace Song.ServiceImpls
         public CouponAccount CouponAdd(CouponAccount entity)
         {
             entity.Ca_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             entity.Ca_Type = 2;
             entity.Ac_ID = entity.Ac_ID;
@@ -1567,7 +1567,7 @@ namespace Song.ServiceImpls
         {
             if (entity.Ca_Value == 0) return entity;
             entity.Ca_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             entity.Ca_Type = 1;
             entity.Ac_ID = entity.Ac_ID;
@@ -1617,7 +1617,7 @@ namespace Song.ServiceImpls
         /// <param name="coupon">要兑换的卡券数量</param>
         public CouponAccount CouponExchange(Accounts acc, int coupon)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             int accid = acc.Ac_ID;
             //计算是否满足兑换
             int point = acc.Ac_Point;
@@ -1811,7 +1811,7 @@ namespace Song.ServiceImpls
             entity.Ma_CrtTime = DateTime.Now;
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             entity.Ma_Type = 2;
@@ -1842,7 +1842,7 @@ namespace Song.ServiceImpls
         public MoneyAccount MoneyPay(MoneyAccount entity)
         {
             entity.Ma_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             entity.Ma_Type = 1;
             //流水号

@@ -39,7 +39,7 @@ namespace Song.ServiceImpls
 
             if (entity.Org_ID <= 0)
             {
-                Song.Entities.Organization org = orgCom.OrganCurrent();
+                Song.Entities.Organization org = orgCom.OrgCurrent();
                 if (org != null)
                 {
                     entity.Org_ID = org.Org_ID;

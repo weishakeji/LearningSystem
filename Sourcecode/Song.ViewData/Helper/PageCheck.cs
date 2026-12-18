@@ -200,7 +200,7 @@ namespace Song.ViewData.Helper
 
                 //学员与教师的权限菜单              
                 string[] keys = { "student", "teacher" };
-                List<Organization> orgs = Business.Do<IOrganization>().OrganAll(null, -1, string.Empty);
+                List<Organization> orgs = Business.Do<IOrganization>().OrgAll(null, -1, string.Empty);
                 //取各角色、各机构的菜单项
                 for (int i = 0; i < keys.Length - 1; i++)
                 {
@@ -307,7 +307,7 @@ namespace Song.ViewData.Helper
             List<Song.Entities.ManageMenu> mms = null;
             if (!string.IsNullOrWhiteSpace(marker))
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
                 mms = Business.Do<IPurview>().OrganPurviewMenu(org, marker);
             }              
             return mms;

@@ -195,7 +195,7 @@ namespace Song.ViewData.Methods
         public Song.Entities.Accounts Register(string acc, string pw, string rec, int recid, string code, string vcode, string sms, string vsms)
         {
             //当前机构的配置信息
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             WeiSha.Core.CustomConfig config = CustomConfig.Load(org.Org_Config);
             if ((bool)(config["IsRegStudent"].Value.Boolean ?? false)) return null;
             //验证图形校验码
@@ -250,7 +250,7 @@ namespace Song.ViewData.Methods
         public bool RegisterVerifyVcode(string code, string vcode)
         {
             //当前机构的配置信息
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             string val = ViewData.Helper.ConvertToAnyValue.Create(org.Org_PlatformName + code).MD5;
             return val.Equals(vcode, StringComparison.CurrentCultureIgnoreCase);
         }
@@ -263,7 +263,7 @@ namespace Song.ViewData.Methods
         public bool RegisterSMSVcode(string sms, string vsms)
         {
             //当前机构的配置信息
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             string val = ViewData.Helper.ConvertToAnyValue.Create(org.Org_PlatformName + sms).SHA256;
             return val.Equals(vsms, StringComparison.CurrentCultureIgnoreCase);
         }
@@ -904,7 +904,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             return Business.Do<IStudent>().SortDefault(orgid);
@@ -981,7 +981,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             Business.Do<IStudent>().SortSetDefault(orgid, id);
@@ -1017,7 +1017,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             int sum;
@@ -1039,7 +1039,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             return Business.Do<IStudent>().SortAll(orgid, use);
@@ -1348,7 +1348,7 @@ namespace Song.ViewData.Methods
             DataTable dt = ViewData.Helper.Excel.SheetToDatatable(excel, sheet, config);
 
             //当前机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             //学员组
             List<Song.Entities.StudentSort> sorts = Business.Do<IStudent>().SortCount(orgid, null, 0);
             //开始导入，并计数
@@ -1478,7 +1478,7 @@ namespace Song.ViewData.Methods
         /// <returns>关联的课程数</returns>
         public int BeginCourse(int stid, DateTime start, DateTime end, long[] couid)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             int i = 0;
             foreach (long c in couid)
             {
@@ -1718,7 +1718,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             return Business.Do<IAccounts>().AgeGroup(orgid, interval);

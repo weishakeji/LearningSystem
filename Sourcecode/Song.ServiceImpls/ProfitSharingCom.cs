@@ -43,7 +43,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public ProfitSharing ThemeCurrent()
         {
-            Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org == null) return null;
             return ThemeCurrent(org.Org_ID);
         }
@@ -55,7 +55,7 @@ namespace Song.ServiceImpls
         public ProfitSharing ThemeCurrent(int orgid)
         {
             //课程所在机构
-            Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             if (org == null) return null;
             //所属机构等级
             OrganLevel olevel = Business.Do<IOrganization>().LevelSingle(org.Olv_ID);

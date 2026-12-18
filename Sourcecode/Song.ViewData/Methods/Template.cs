@@ -49,7 +49,7 @@ namespace Song.ViewData.Methods
         [Cache(Expires = 60)]
         public string CurrentTemplate(string device)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if ("mobi".Equals(device, StringComparison.OrdinalIgnoreCase)) return org.Org_TemplateMobi;
             return org.Org_Template;
         }
@@ -65,12 +65,12 @@ namespace Song.ViewData.Methods
             try
             {
                 WeiSha.Core.Templates.TemplateBank bank = null;
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if ("web".Equals(device, StringComparison.OrdinalIgnoreCase))
                     bank = Business.Do<Song.ServiceInterfaces.ITemplate>().SetWebCurr(org.Org_ID, tag);
                 if ("mobi".Equals(device, StringComparison.OrdinalIgnoreCase))
                     bank = Business.Do<Song.ServiceInterfaces.ITemplate>().SetMobiCurr(org.Org_ID, tag);
-                Business.Do<IOrganization>().OrganBuildCache();
+                Business.Do<IOrganization>().OrgBuildCache();
                 return bank;
             }
             catch (Exception ex)

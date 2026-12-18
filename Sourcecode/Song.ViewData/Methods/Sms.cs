@@ -260,7 +260,7 @@ namespace Song.ViewData.Methods
             if (len <= 0) throw new Exception("验证码长度不得小于等于零");
             //string vcode = "666888";
             //当前机构的配置信息
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
 
             string vcode = Business.Do<ISMS>().SendVcode(phone, len);
             return ViewData.Helper.ConvertToAnyValue.Create(org.Org_PlatformName + vcode).SHA256;

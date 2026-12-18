@@ -21,7 +21,7 @@ namespace Song.ServiceImpls
 
         public void LinkAdd(Links entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             //添加对象，并设置排序号
             object obj = Gateway.Default.Max<Links>(Links._.Lk_Order, Links._.Ls_Id == entity.Ls_Id && Links._.Org_ID == org.Org_ID);
             int tax = obj != null ? Convert.ToInt32(obj) + 1 : 0;
@@ -55,7 +55,7 @@ namespace Song.ServiceImpls
         }
         public void LinkVerify(Links entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             entity.Lk_IsVerify = true;
             entity.Lk_Order = LinkMaxTaxis((int)entity.Ls_Id, org.Org_ID) + 1;
             LinksSort ls = Gateway.Default.From<LinksSort>().Where(LinksSort._.Ls_Id == entity.Ls_Id).ToFirst<LinksSort>();
@@ -236,7 +236,7 @@ namespace Song.ServiceImpls
             entity.Ls_Order = obj != null ? Convert.ToInt32(obj) + 1 : entity.Ls_Order;
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null)
                 {
                     entity.Org_ID = org.Org_ID;

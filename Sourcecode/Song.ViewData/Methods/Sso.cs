@@ -147,7 +147,7 @@ namespace Song.ViewData.Methods
                 acc = new Accounts();
                 acc.Ac_AccName = user;
                 if (!string.IsNullOrWhiteSpace(name)) acc.Ac_Name = name;
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 acc.Org_ID = org.Org_ID;
              
                 if (!string.IsNullOrWhiteSpace(sort))

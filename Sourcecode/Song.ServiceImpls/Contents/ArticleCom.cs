@@ -25,7 +25,7 @@ namespace Song.ServiceImpls
             if (entity.Art_PushTime < DateTime.Now.AddYears(-100))
                 entity.Art_PushTime = entity.Art_CrtTime;
             //所在机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

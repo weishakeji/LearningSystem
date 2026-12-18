@@ -23,7 +23,7 @@ namespace Song.ServiceImpls
             if (this.SubjectIsExist(entity) != null) throw new Exception("科目已存在");
 
             entity.Sbj_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             //如果没有排序号，则自动计算
             if (entity.Sbj_Order < 1)
             {

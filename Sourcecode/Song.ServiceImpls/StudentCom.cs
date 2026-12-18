@@ -27,7 +27,7 @@ namespace Song.ServiceImpls
             if (entity.Sts_ID <= 0) entity.Sts_ID = WeiSha.Core.Request.SnowID();
             if (entity.Org_ID <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null)
                 {
                     entity.Org_ID = org.Org_ID;
@@ -893,7 +893,7 @@ namespace Song.ServiceImpls
             sc.Org_ID = acc.Org_ID;
             if (sc.Org_ID <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 sc.Org_ID = org.Org_ID;
             }
             Gateway.Default.Save<Student_Course>(sc);
@@ -963,7 +963,7 @@ namespace Song.ServiceImpls
         {
             Song.Entities.LogForStudentOnline entity = new LogForStudentOnline();
             //当前机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             //学员信息
             if (st != null)
@@ -1431,7 +1431,7 @@ namespace Song.ServiceImpls
         {
             Course cour= Business.Do<ICourse>().CourseSingle(couid);
             if (cour == null) throw new Exception("课程不存在！");
-            Organization org = Business.Do<IOrganization>().OrganSingle(cour.Org_ID);
+            Organization org = Business.Do<IOrganization>().OrgSingle(cour.Org_ID);
             if (org == null) throw new Exception("学员所在的机构不存在！");
             WeiSha.Core.CustomConfig config = CustomConfig.Load(org.Org_Config);
             //容差，例如完成度小于5%，则默认100%
@@ -1501,7 +1501,7 @@ namespace Song.ServiceImpls
             if (dt.Rows.Count < 1) return dt;
 
 
-            Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org == null) throw new Exception("学员所在的机构不存在！");
             WeiSha.Core.CustomConfig config = CustomConfig.Load(org.Org_Config);
             //容差，例如完成度小于5%，则默认100%

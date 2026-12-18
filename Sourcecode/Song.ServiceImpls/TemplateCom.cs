@@ -39,13 +39,13 @@ namespace Song.ServiceImpls
         public WeiSha.Core.Templates.TemplateBank WebCurrTemplate(int orgid)
         {
             if (orgid < 1) return this.WebCurrTemplate();
-            Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             if (org == null) return this.WebCurrTemplate();
             return this.GetWebTemplate(org.Org_Template);   
         }
         public WeiSha.Core.Templates.TemplateBank WebCurrTemplate()
         {
-            Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgCurrent();
             return this.GetWebTemplate(org.Org_Template); 
         }
         /// <summary>
@@ -56,13 +56,13 @@ namespace Song.ServiceImpls
         public WeiSha.Core.Templates.TemplateBank MobiCurrTemplate(int orgid)
         {
             if (orgid < 1) return this.MobiCurrTemplate();
-            Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             if (org == null) return this.MobiCurrTemplate();
             return this.GetMobiTemplate(org.Org_TemplateMobi);  
         }
         public WeiSha.Core.Templates.TemplateBank MobiCurrTemplate()
         {
-            Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgCurrent();
             return this.GetMobiTemplate(org.Org_TemplateMobi); 
         }
         /// <summary>
@@ -127,7 +127,7 @@ namespace Song.ServiceImpls
             WeiSha.Core.PlateOrganInfo.Clear();
             try
             {
-                List<Song.Entities.Organization> org = WeiSha.Core.Business.Do<IOrganization>().OrganAll(true, -1, string.Empty);
+                List<Song.Entities.Organization> org = WeiSha.Core.Business.Do<IOrganization>().OrgAll(true, -1, string.Empty);
                 foreach (Song.Entities.Organization o in org)
                 {
                     WeiSha.Core.PlateOrganInfo info = new WeiSha.Core.PlateOrganInfo();

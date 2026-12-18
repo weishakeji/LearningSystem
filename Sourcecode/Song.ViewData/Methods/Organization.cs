@@ -34,7 +34,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Ett.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Ett.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             JObject jo = new JObject();
@@ -93,7 +93,7 @@ namespace Song.ViewData.Methods
         /// <returns>机构实体</returns>
         public Ett.Organization ForID(int id)
         {
-            return _trans(Business.Do<IOrganization>().OrganSingle(id));
+            return _trans(Business.Do<IOrganization>().OrgSingle(id));
         }
         /// <summary>
         /// 获取所有可用的机构
@@ -101,7 +101,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public List<Ett.Organization> AllUse()
         {
-            List<Ett.Organization> orgs = Business.Do<IOrganization>().OrganAll(true, -1, null);
+            List<Ett.Organization> orgs = Business.Do<IOrganization>().OrgAll(true, -1, null);
             for (int i = 0; i < orgs.Count; i++)
             {
                 orgs[i] = _trans(orgs[i]);
@@ -117,7 +117,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public List<Ett.Organization> All(bool? use, int lv, string name)
         {
-            List<Ett.Organization> orgs = Business.Do<IOrganization>().OrganAll(use, lv, name);
+            List<Ett.Organization> orgs = Business.Do<IOrganization>().OrgAll(use, lv, name);
             for (int i = 0; i < orgs.Count; i++)
             {
                 orgs[i] = _trans(orgs[i]);
@@ -132,7 +132,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public bool ExistName(string name, int id)
         {
-            return Business.Do<IOrganization>().ExistName(name, id);
+            return Business.Do<IOrganization>().OrgExistName(name, id);
         }
         /// <summary>
         /// 机构平台名称是否重复
@@ -142,7 +142,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public bool ExistPlatform(string name, int id)
         {
-            return Business.Do<IOrganization>().ExistPlatform(name, id);
+            return Business.Do<IOrganization>().OrgExistPlatform(name, id);
         }
         /// <summary>
         /// 机构的二级域否重复
@@ -152,7 +152,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public bool ExistDomain(string name, int id)
         {
-            return Business.Do<IOrganization>().ExistDomain(name, id);
+            return Business.Do<IOrganization>().OrgExistDomain(name, id);
         }
         /// <summary>
         /// 二级域名是否允许使用，判断是否存在于保留域名中
@@ -174,7 +174,7 @@ namespace Song.ViewData.Methods
         public ListResult Pager(int lvid, string search, int index, int size)
         {
             int sum;
-            List<Ett.Organization> orgs = Business.Do<IOrganization>().OrganPager(null, lvid, search, size, index, out sum);
+            List<Ett.Organization> orgs = Business.Do<IOrganization>().OrgPager(null, lvid, search, size, index, out sum);
             for (int i = 0; i < orgs.Count; i++)
             {
                 orgs[i] = _trans(orgs[i]);
@@ -192,7 +192,7 @@ namespace Song.ViewData.Methods
         [HttpPost]
         public Ett.Organization Current()
         {
-            return _trans(Business.Do<IOrganization>().OrganCurrent());
+            return _trans(Business.Do<IOrganization>().OrgCurrent());
         }
         #endregion
 
@@ -206,7 +206,7 @@ namespace Song.ViewData.Methods
         [HttpPost]
         public bool Add(Ett.Organization entity)
         {
-            Business.Do<IOrganization>().OrganAdd(entity);
+            Business.Do<IOrganization>().OrgAdd(entity);
             return true;
         }
         /// <summary>
@@ -217,14 +217,14 @@ namespace Song.ViewData.Methods
         [HttpPost(Ignore = true), HttpDelete, SuperAdmin]
         public int Delete(string id)
         {
-            Ett.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Ett.Organization org = Business.Do<IOrganization>().OrgCurrent();
             int i = 0;
             if (string.IsNullOrWhiteSpace(id)) return i;
             List<int> list = id.ToList<int>();
             foreach (int s in list)
             {
                 if (org != null && org.Org_ID == s) throw new Exception("不可删除自身所有机构");
-                i += Business.Do<IOrganization>().OrganDelete(s);
+                i += Business.Do<IOrganization>().OrgDelete(s);
             }
             return i;
         }
@@ -241,7 +241,7 @@ namespace Song.ViewData.Methods
         [Upload(Config = "OrginLogo")]
         public bool Modify(Ett.Organization entity, string exclude)
         {
-            Ett.Organization old = Business.Do<IOrganization>().OrganSingle(entity.Org_ID);
+            Ett.Organization old = Business.Do<IOrganization>().OrgSingle(entity.Org_ID);
             if (old == null) throw new Exception("Not found entity for Organization");
             //机构的logo图片上传
             string filename = string.Empty;
@@ -259,7 +259,7 @@ namespace Song.ViewData.Methods
             old.Copy<Ett.Organization>(entity, "Org_Config," + exclude);
             if (!string.IsNullOrWhiteSpace(filename)) old.Org_Logo = filename;
           
-            Business.Do<IOrganization>().OrganSave(old);
+            Business.Do<IOrganization>().OrgSave(old);
             return true;
         }
         /// <summary>
@@ -271,7 +271,7 @@ namespace Song.ViewData.Methods
         [HttpPost]
         public bool SetDefault(int id)
         {
-            Business.Do<IOrganization>().OrganSetDefault(id);
+            Business.Do<IOrganization>().OrgSetDefault(id);
             return true;
         }
         /// <summary>
@@ -283,10 +283,10 @@ namespace Song.ViewData.Methods
         [HtmlClear(Not = "text")][HttpPost][Admin]
         public bool ModifyIntro(int orgid,string text)
         {
-            Ett.Organization old = Business.Do<IOrganization>().OrganSingle(orgid);
+            Ett.Organization old = Business.Do<IOrganization>().OrgSingle(orgid);
             if (old == null) throw new Exception("Not found entity for Organization");
             old.Org_Intro = text;
-            Business.Do<IOrganization>().OrganSave(old);
+            Business.Do<IOrganization>().OrgSave(old);
             return true;
         }
         /// <summary>
@@ -302,11 +302,11 @@ namespace Song.ViewData.Methods
         public bool ModifyExtra(int orgid,string web,string mobi)
         {
             if (orgid <= 0) return false;
-            Ett.Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Ett.Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             if (org == null) throw new Exception("Not found entity for Organization");
             org.Org_ExtraWeb = web;
             org.Org_ExtraMobi = mobi;
-            Business.Do<IOrganization>().OrganSave(org);
+            Business.Do<IOrganization>().OrgSave(org);
             return true;
         }
         #endregion
@@ -320,7 +320,7 @@ namespace Song.ViewData.Methods
         public Dictionary<string, string> Stamp(int orgid)
         {
             Dictionary<string, string> dic = new Dictionary<string, string>();
-            Ett.Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Ett.Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             if (org == null) throw new Exception("Not found entity for Organization");
 
             //公章
@@ -345,7 +345,7 @@ namespace Song.ViewData.Methods
         [Upload]
         public bool StampUpdate(JObject stamp,int orgid)
         {
-            Ett.Organization org = Business.Do<IOrganization>().OrganSingle(orgid);
+            Ett.Organization org = Business.Do<IOrganization>().OrgSingle(orgid);
             if (org == null) throw new Exception("Not found entity for Organization");
 
             WeiSha.Core.CustomConfig config = CustomConfig.Load(org.Org_Config);
@@ -370,7 +370,7 @@ namespace Song.ViewData.Methods
             try
             {  
                 org.Org_Config = config.XmlString;
-                Business.Do<IOrganization>().OrganSave(org);
+                Business.Do<IOrganization>().OrgSave(org);
                 return true;
             }
             catch (Exception ex)
@@ -386,23 +386,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <param name="orgid">机构id，如果小于等于0，则为当前机构</param>
         /// <returns></returns>
-        public JObject Config(int orgid)
-        {
-            Song.Entities.Organization org;
-            if (orgid <= 0) org = Business.Do<IOrganization>().OrganCurrent();
-            else
-                org = Business.Do<IOrganization>().OrganSingle(orgid);
-            WeiSha.Core.CustomConfig config = CustomConfig.Load(org.Org_Config);
-            JObject jo = new JObject();
-            foreach (WeiSha.Core.CustomConfigItem item in config)
-            {
-                if (item.Text == "True" || item.Text == "False")
-                    jo.Add(item.Key, Convert.ToBoolean(item.Text.ToLower()));
-                else
-                    jo.Add(item.Key, item.Text);
-            }
-            return jo;
-        }
+        public Dictionary<string, object> Config(int orgid) => Business.Do<IOrganization>().OrgConfig(orgid);           
         /// <summary>
         /// 更改机构的配置项，如果递交的信息中包括配置项的键值对，则修改，否则跳过
         /// </summary>
@@ -412,27 +396,7 @@ namespace Song.ViewData.Methods
         [HttpPost, Admin]
         public bool ConfigUpdate(int orgid, JObject config)
         {
-            Song.Entities.Organization org = null;
-            if (orgid > 0) org = Business.Do<IOrganization>().OrganSingle(orgid);
-            if (org == null) throw new Exception("Not found entity for Organization");
-            try
-            {
-                WeiSha.Core.CustomConfig history = CustomConfig.Load(org.Org_Config);
-                IEnumerable<JProperty> properties = config.Properties();
-                foreach (JProperty item in properties)
-                {
-                    string key = item.Name;
-                    string val = item.Value.ToString();
-                    history[key].Text = val;
-                }
-                org.Org_Config = history.XmlString;
-                Business.Do<IOrganization>().OrganSave(org);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            return Business.Do<IOrganization>().OrgConfig(orgid, config);          
         }
         #endregion
 

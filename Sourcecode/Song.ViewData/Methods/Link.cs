@@ -99,7 +99,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             //总记录数
@@ -311,7 +311,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             //总记录数

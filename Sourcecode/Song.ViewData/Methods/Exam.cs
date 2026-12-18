@@ -62,7 +62,7 @@ namespace Song.ViewData.Methods
         public bool Add(Examination theme, Examination[] items, ExamGroup[] groups, Exam_Accounts[] accounts)
         {
             //当前机构
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 theme.Org_ID = org.Org_ID;

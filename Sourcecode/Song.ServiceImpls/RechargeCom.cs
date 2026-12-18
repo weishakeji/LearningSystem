@@ -30,7 +30,7 @@ namespace Song.ServiceImpls
             entity.Rs_CrtTime = DateTime.Now;
             if (entity.Org_ID < 1)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             Gateway.Default.Save<RechargeSet>(entity);
@@ -167,7 +167,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public int MinLength()
         {
-            Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgCurrent();
             object max_setid = Gateway.Default.Max<RechargeSet>(RechargeSet._.Rs_ID, new WhereClip());
             int min_len = (max_setid == null ? org.Org_ID.ToString().Length : (org.Org_ID.ToString() + max_setid.ToString()).Length) + 1;
             return min_len;

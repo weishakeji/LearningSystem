@@ -13,14 +13,14 @@ using System.Collections;
 using System.Web;
 using System.Threading.Tasks;
 using System.Threading;
-
+using Newtonsoft.Json.Linq;
 
 namespace Song.ServiceImpls
 {
     public class OrganizationCom : IOrganization
     {
         #region 机构管理
-        public void OrganAdd(Organization entity)
+        public void OrgAdd(Organization entity)
         {
             entity.Org_RegTime = DateTime.Now;
             entity.Org_IsRoot = false;
@@ -58,14 +58,14 @@ namespace Song.ServiceImpls
             posi.Org_ID = entity.Org_ID;
             Business.Do<IPosition>().Add(posi);
 
-            this.OrganBuildCache();  //重新构建缓存
+            this.OrgBuildCache();  //重新构建缓存
         }
 
         /// <summary>
         /// 修改机构信息
         /// </summary>
         /// <param name="entity">业务实体</param>
-        public void OrganSave(Organization entity)
+        public void OrgSave(Organization entity)
         {
             if (entity.Org_ID < 1) return;
             //机构标志图片
@@ -102,7 +102,7 @@ namespace Song.ServiceImpls
                     //tran.Update<Teacher>(new Field[] { Teacher._.Org_Name }, new object[] { entity.Org_Name }, Teacher._.Org_ID == entity.Org_ID);
                     //tran.Update<TeacherSort>(new Field[] { TeacherSort._.Org_Name }, new object[] { entity.Org_Name }, TeacherSort._.Org_ID == entity.Org_ID);
                     tran.Commit();
-                    this.OrganBuildCache();
+                    this.OrgBuildCache();
                 }
                 catch(Exception ex)
                 {
@@ -110,7 +110,7 @@ namespace Song.ServiceImpls
                     throw ex;
                 }
             }
-            this.OrganBuildCache();  //重新构建缓存    
+            this.OrgBuildCache();  //重新构建缓存    
         }
         /// <summary>
         /// 按条件修改
@@ -118,9 +118,9 @@ namespace Song.ServiceImpls
         /// <param name="entity">对象的实体</param>
         /// <param name="fiels">要修改的字段</param>
         /// <param name="objs">fiels对应的值</param>
-        public int OrganUpdate(Organization entity, Field[] fiels, object[] objs)
+        public int OrgUpdate(Organization entity, Field[] fiels, object[] objs)
         {
-            return this.OrganUpdate(entity.Org_ID, fiels, objs);
+            return this.OrgUpdate(entity.Org_ID, fiels, objs);
         }
         /// <summary>
         /// 按条件修改
@@ -128,11 +128,11 @@ namespace Song.ServiceImpls
         /// <param name="orgidid">机构ID</param>
         /// <param name="fiels">要修改的字段</param>
         /// <param name="objs">fiels对应的值</param>
-        public int OrganUpdate(int orgidid, Field[] fiels, object[] objs)
+        public int OrgUpdate(int orgidid, Field[] fiels, object[] objs)
         {
             return Gateway.Default.Update<Organization>(fiels, objs, Accounts._.Ac_ID == orgidid);
         }
-        public void OrganSetDefault(int identify)
+        public void OrgSetDefault(int identify)
         {
             using (DbTrans trans = Gateway.Default.BeginTrans())
             {
@@ -143,7 +143,7 @@ namespace Song.ServiceImpls
                     trans.Update<Organization>(new Field[] { Organization._.Org_IsDefault },
                         new object[] { false }, Organization._.Org_ID != identify);
                     trans.Commit();
-                    this.OrganBuildCache();
+                    this.OrgBuildCache();
                     //清除缓存
                     IDictionaryEnumerator cache = HttpRuntime.Cache.GetEnumerator();
                     while (cache.MoveNext())
@@ -159,19 +159,19 @@ namespace Song.ServiceImpls
                     trans.Close();
                 }
             }
-            this.OrganBuildCache();  //重新构建缓存
+            this.OrgBuildCache();  //重新构建缓存
         }
         /// <summary>
         /// 系统默认采用的机构（注：不是Root机构)
         /// </summary>
         /// <returns></returns>
-        public Organization OrganDefault()
+        public Organization OrgDefault()
         {           
             //当前机构
             Organization curr = null;
             //从缓存中读取
             List<Organization> list = Cache.EntitiesCache.GetList<Organization>();
-            if (list == null || list.Count < 1) list = this.OrganBuildCache();
+            if (list == null || list.Count < 1) list = this.OrgBuildCache();
             List<Organization> tm = (from l in list
                                      where l.Org_IsUse == true && l.Org_IsPass == true && l.Org_IsShow == true && l.Org_IsDefault == true
                                      select l).ToList<Organization>();
@@ -185,19 +185,19 @@ namespace Song.ServiceImpls
                 wc &= Organization._.Org_IsShow == true;
                 curr = Gateway.Default.From<Organization>().Where(wc && Organization._.Org_IsDefault == true).ToFirst<Organization>();
             }
-            return curr == null ? this.OrganRoot() : curr;
+            return curr == null ? this.OrgRoot() : curr;
         }
         /// <summary>
         /// 用于系统管理的机构（注：即Root机构)
         /// </summary>
         /// <returns></returns>
-        public Organization OrganRoot()
+        public Organization OrgRoot()
         {
             //当前机构
             Organization curr = null;
             //从缓存中读取
             List<Organization> list = Cache.EntitiesCache.GetList<Organization>();
-            if (list == null || list.Count < 1) list = this.OrganBuildCache();
+            if (list == null || list.Count < 1) list = this.OrgBuildCache();
             List<Organization> tm = (from l in list
                                      where l.Org_IsRoot == true
                                      select l).ToList<Organization>();
@@ -214,7 +214,7 @@ namespace Song.ServiceImpls
         /// 当前机构
         /// </summary>
         /// <returns></returns>
-        public Organization OrganCurrent()
+        public Organization OrgCurrent()
         {
             //当前机构
             Organization curr = null;
@@ -223,7 +223,7 @@ namespace Song.ServiceImpls
             wc &= Organization._.Org_IsPass == true;
             wc &= Organization._.Org_IsShow == true;
             List<Organization> list = Cache.EntitiesCache.GetList<Organization>();
-            if (list == null || list.Count < 1) list = this.OrganBuildCache();
+            if (list == null || list.Count < 1) list = this.OrgBuildCache();
             //是否启用多机构，0为多机构，1为单机构
             int multi = Business.Do<ISystemPara>()["MultiOrgan"].Int32 ?? 0;
             if (multi == 1)
@@ -246,17 +246,17 @@ namespace Song.ServiceImpls
                 if (tm.Count > 0) curr = tm[0];
                 //如果缓存中没有，则读取数据库
                 if (curr == null) curr = Gateway.Default.From<Organization>().Where(wc && Organization._.Org_TwoDomain == twoDomain).ToFirst<Organization>();
-                if (curr == null) curr = this.OrganDefault();
+                if (curr == null) curr = this.OrgDefault();
             }
             return curr;
         }  
-        public Organization OrganSingle(int identify)
+        public Organization OrgSingle(int identify)
         {
             //当前机构
             Organization curr = null;
             //从缓存中读取
             List<Organization> list = Cache.EntitiesCache.GetList<Organization>();
-            if (list == null || list.Count < 1) list = this.OrganBuildCache();
+            if (list == null || list.Count < 1) list = this.OrgBuildCache();
             List<Organization> tm = (from l in list
                                      where l.Org_ID == identify
                                      select l).ToList<Organization>();
@@ -270,7 +270,7 @@ namespace Song.ServiceImpls
         /// <param name="name">机构的名称</param>
         /// <param name="id">机构的id</param>   
         /// <returns></returns>
-        public bool ExistName(string name, int id)
+        public bool OrgExistName(string name, int id)
         {
             Organization mm = Gateway.Default.From<Organization>()
                   .Where(Organization._.Org_ID != id && Organization._.Org_Name == name)
@@ -283,7 +283,7 @@ namespace Song.ServiceImpls
         /// <param name="name">机构的平台名称</param>
         /// <param name="id">机构的id</param>
         /// <returns></returns>
-        public bool ExistPlatform(string name, int id)
+        public bool OrgExistPlatform(string name, int id)
         {
             Organization mm = Gateway.Default.From<Organization>()
                   .Where(Organization._.Org_ID != id && Organization._.Org_PlatformName == name)
@@ -296,7 +296,7 @@ namespace Song.ServiceImpls
         /// <param name="name"></param>
         /// <param name="id">机构的id</param>
         /// <returns></returns>
-        public bool ExistDomain(string name, int id)
+        public bool OrgExistDomain(string name, int id)
         {
             Organization mm = Gateway.Default.From<Organization>()
                   .Where(Organization._.Org_ID != id && Organization._.Org_TwoDomain == name)
@@ -307,9 +307,9 @@ namespace Song.ServiceImpls
         /// 删除机构，按id
         /// </summary>
         /// <param name="identify"></param>
-        public int OrganDelete(int identify)
+        public int OrgDelete(int identify)
         {
-            Organization org = this.OrganSingle(identify);
+            Organization org = this.OrgSingle(identify);
             if (org.Org_IsRoot) return 0;
             int i = 0;
             using (DbTrans tran = Gateway.Default.BeginTrans())
@@ -351,13 +351,13 @@ namespace Song.ServiceImpls
                 }
                 catch (Exception ex) { tran.Rollback(); throw ex; }
             }
-            this.OrganBuildCache();  //重新构建缓存
+            this.OrgBuildCache();  //重新构建缓存
             return i;
         }       
-        public List<Organization> OrganAll(bool? isUse, int level, string search)
+        public List<Organization> OrgAll(bool? isUse, int level, string search)
         {
             List<Organization> list = Cache.EntitiesCache.GetList<Organization>();
-            if (list == null || list.Count < 1) list = this.OrganBuildCache();
+            if (list == null || list.Count < 1) list = this.OrgBuildCache();
             //自定义查询条件
             Func<Organization, bool> exp = x =>
             {
@@ -377,7 +377,7 @@ namespace Song.ServiceImpls
             //    .OrderBy(Organization._.Org_RegTime.Desc).ToArray<Organization>();
         }
 
-        public List<Organization> OrganCount(bool? isUse, bool? isShow, int level, int count)
+        public List<Organization> OrgCount(bool? isUse, bool? isShow, int level, int count)
         {
             WhereClip wc = new WhereClip();
             if (isUse != null) wc.And(Organization._.Org_IsUse == (bool)isUse);
@@ -392,7 +392,7 @@ namespace Song.ServiceImpls
         /// </summary>
         /// <param name="orgid">机构id</param>
         /// <param name="day">清理多少天之前的</param>
-        public void OrganClearTemp(int orgid, int day)
+        public void OrgClearTemp(int orgid, int day)
         {
             string tmpPath = WeiSha.Core.Upload.Get["Temp"].Physics;
             System.IO.DirectoryInfo di = new System.IO.DirectoryInfo(tmpPath);
@@ -405,9 +405,9 @@ namespace Song.ServiceImpls
         /// 清理当前机构的数据
         /// </summary>
         /// <param name="orgid"></param>
-        public void OrganClear(int identify)
+        public void OrgClear(int identify)
         {
-            Organization org = this.OrganSingle(identify);
+            Organization org = this.OrgSingle(identify);
             if (org.Org_IsRoot) return;
             using (DbTrans tran = Gateway.Default.BeginTrans())
             {
@@ -444,7 +444,7 @@ namespace Song.ServiceImpls
         /// <summary>
         /// 构建缓存
         /// </summary>
-        public List<Organization> OrganBuildCache()
+        public List<Organization> OrgBuildCache()
         {
             lock (lock_cache_build)
             {
@@ -457,7 +457,7 @@ namespace Song.ServiceImpls
                 return Cache.EntitiesCache.GetList<Organization>();
             }
         }
-        public List<Organization> OrganPager(bool? isUse, int level, string searTxt, int size, int index, out int countSum)
+        public List<Organization> OrgPager(bool? isUse, int level, string searTxt, int size, int index, out int countSum)
         {
             WhereClip wc = new WhereClip();
             if (isUse != null) wc.And(Organization._.Org_IsUse == (bool)isUse);
@@ -469,6 +469,105 @@ namespace Song.ServiceImpls
                 .OrderBy(Organization._.Org_RegTime.Desc)
                 .ToList<Organization>(size, (index - 1) * size);
         }
+        #endregion
+
+        #region 机构配置
+        /// <summary>
+        /// 机构配置的设置
+        /// </summary>
+        /// <param name="orgid"></param>
+        /// <param name="key"></param>
+        /// <param name="val"></param>
+        public bool OrgConfig(int orgid, string key, object val)
+        {
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            cf[key].Text = val.ToString();
+            org.Org_Config = cf.XmlString;
+            this.OrgSave(org);
+            return true;
+        }
+        /// <summary>
+        /// 批量保存机构配置
+        /// </summary>
+        public bool OrgConfig(int orgid, JObject config)
+        {
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            IEnumerable<JProperty> properties = config.Properties();
+            foreach (JProperty item in properties)
+            {
+                string key = item.Name;
+                string val = item.Value.ToString();
+                cf[key].Text = val;
+            }
+            org.Org_Config = cf.XmlString;
+            this.OrgSave(org);
+            return true;
+        }
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        public T OrgConfigValue<T>(int orgid, string key)
+        {
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            return cf[key].Text.Convert<T>();
+        }
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        public List<T> OrgConfigList<T>(int orgid, string key)
+        {
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            return cf[key].Text.ToList<T>();
+        }
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        public Dictionary<string, object> OrgConfig(int orgid)
+        {
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            Dictionary<string, object> dic=new Dictionary<string, object>();
+            foreach (CustomConfigItem item in cf)           
+                dic.Add(item.Key, item.Text);            
+            return dic;
+        }
+        #endregion
+
+        #region 机构参数获取
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        public string ConfigValue(int orgid, string key)
+        {
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            if (!string.IsNullOrWhiteSpace(cf[key].Text)) return cf[key].Text;
+            //如果机构中不存在，则从机构等级中取
+            OrganLevel lvl = this.LevelSingle(org.Olv_ID);
+            CustomConfig cf2 = CustomConfig.Load(lvl.Olv_Config);
+            return cf2[key].Text;
+        }
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        public T ConfigValue<T>(int orgid, string key)
+        {
+            string val = this.ConfigValue(orgid, key);
+            return val.Convert<T>();
+        }
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        public List<T> ConfigList<T>(int orgid, string key)
+        {
+            string val = this.ConfigValue(orgid, key);
+            return val.ToList<T>();
+        }
+
         #endregion
 
         #region 机构等级管理
@@ -668,6 +767,71 @@ namespace Song.ServiceImpls
                 }                
             }
         }
+        #region 机构等级的配置项
+        /// <summary>
+        /// 保存机构配置的设置
+        /// </summary>
+        /// <param name="lvid"></param>
+        /// <param name="key"></param>
+        /// <param name="val"></param>
+        public bool LevelConfig(int lvid, string key, object val)
+        {
+            OrganLevel lvl = this.LevelSingle(lvid);
+            CustomConfig cf = CustomConfig.Load(lvl.Olv_Config);
+            cf[key].Text = val.ToString();
+            lvl.Olv_Config = cf.XmlString;
+            this.LevelSave(lvl);
+            return true;
+        }
+        /// <summary>
+        /// 批量保存机构配置
+        /// </summary>
+        public bool LevelConfig(int lvid, JObject config)
+        {
+            OrganLevel lvl = this.LevelSingle(lvid);
+            CustomConfig cf = CustomConfig.Load(lvl.Olv_Config);   
+            IEnumerable<JProperty> properties = config.Properties();
+            foreach (JProperty item in properties)
+            {
+                string key = item.Name;
+                string val = item.Value.ToString();
+                cf[key].Text = val;
+            }
+            lvl.Olv_Config = cf.XmlString;
+            this.LevelSave(lvl);
+            return true;
+        }
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        public T LevelConfigValue<T>(int lvid, string key)
+        {
+            OrganLevel lvl = this.LevelSingle(lvid);
+            CustomConfig cf = CustomConfig.Load(lvl.Olv_Config);
+            return cf[key].Text.Convert<T>();
+        }
+        /// <summary>
+        /// 获取机构配置
+        /// </summary>
+        public List<T> LevelConfigList<T>(int lvid, string key)
+        {
+            OrganLevel lvl = this.LevelSingle(lvid);
+            CustomConfig cf = CustomConfig.Load(lvl.Olv_Config);
+            return cf[key].Text.ToList<T>();
+        }
+        /// <summary>
+        /// 获取获取机构所有配置
+        /// </summary>
+        public Dictionary<string, object> LevelConfig(int lvid)
+        {
+            OrganLevel lvl = this.LevelSingle(lvid);
+            CustomConfig cf = CustomConfig.Load(lvl.Olv_Config);
+            Dictionary<string, object> dic = new Dictionary<string, object>();
+            foreach (CustomConfigItem item in cf)
+                dic.Add(item.Key, item.Text);
+            return dic;
+        }
+        #endregion 
         #endregion
 
         #region 统计数据
@@ -798,7 +962,7 @@ namespace Song.ServiceImpls
             if (!Gateway.Default.IsCorrect) return;
             WeiSha.Core.Log.Info("开始统计数据", "更新机构的统计数据");
 
-            List<Organization> orgs = this.OrganCount(null, null, -1, 0);
+            List<Organization> orgs = this.OrgCount(null, null, -1, 0);
             foreach (Organization org in orgs)
             {
                 //统计机构的课程数

@@ -22,7 +22,7 @@ namespace Song.ServiceImpls
         /// <param name="entity">业务实体</param>
         public void ThemeAdd(MessageBoard entity)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;
@@ -116,7 +116,7 @@ namespace Song.ServiceImpls
         public void AnswerAdd(MessageBoard entity)
         {
             //
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null)
             {
                 entity.Org_ID = org.Org_ID;

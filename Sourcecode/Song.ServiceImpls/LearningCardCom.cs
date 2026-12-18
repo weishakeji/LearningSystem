@@ -29,7 +29,7 @@ namespace Song.ServiceImpls
         public void SetAdd(LearningCardSet entity)
         {
             entity.Lcs_CrtTime = DateTime.Now;
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             if (org != null) entity.Org_ID = org.Org_ID;
             //获取学习卡关联的课程数
             List<Course> cours = this.CoursesGet(entity.Lcs_RelatedCourses);
@@ -294,7 +294,7 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public int MinLength()
         {
-            Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Organization org = Business.Do<IOrganization>().OrgCurrent();
             object max_setid = Gateway.Default.Max<LearningCardSet>(LearningCardSet._.Lcs_ID, new WhereClip());
             max_setid = max_setid == null ? 1 : max_setid;
             int min_len = (org.Org_ID.ToString() + max_setid.ToString()).Length + 1;

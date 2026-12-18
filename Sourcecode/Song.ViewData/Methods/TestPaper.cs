@@ -205,7 +205,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public ListResult ShowPager(long couid, string search, int diff, int size, int index)
         {
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             int orgid = org.Org_ID;
             int count;
             List<Song.Entities.TestPaper> tps = Business.Do<ITestPaper>().PaperPager(orgid, -1, couid, diff, true, false, search, size, index, out count);
@@ -394,7 +394,7 @@ namespace Song.ViewData.Methods
                 throw new Exception("未购买课程或已经过期");
 
             //机构信息
-            Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
 
             //试卷id，试卷名称
             long tpid = 0;

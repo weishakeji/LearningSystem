@@ -85,7 +85,7 @@ namespace Song.ServiceImpls
             entity.Qus_LastTime = DateTime.Now;
             if (entity.Org_ID <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             if (string.IsNullOrWhiteSpace(entity.Qus_UID)) entity.Qus_UID = WeiSha.Core.Request.UniqueID();
@@ -575,7 +575,7 @@ namespace Song.ServiceImpls
             entity.Qp_CrtTime = DateTime.Now;
             if (entity.Org_ID <= 0)
             {
-                Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             QuesPart existpart = this.PartIsExist(entity.Org_ID, entity.Qp_PID, entity.Qp_Name);
@@ -1394,7 +1394,7 @@ namespace Song.ServiceImpls
             entity.Qk_CrtTime = DateTime.Now;
             if (entity.Org_ID <= 0)
             {
-                Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             QuesKnowledge knl = this.KnlIsExist(entity.Org_ID, entity.Qk_PID, entity.Qk_Name);
@@ -2071,7 +2071,7 @@ namespace Song.ServiceImpls
         {           
             if (entity.Org_ID <= 0)
             {
-                Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Organization org = Business.Do<IOrganization>().OrgCurrent();
                 if (org != null) entity.Org_ID = org.Org_ID;
             }
             QuesTags isexits = TagIsExist(entity.Org_ID, entity.Qtag_PID, entity.Qtag_Name);

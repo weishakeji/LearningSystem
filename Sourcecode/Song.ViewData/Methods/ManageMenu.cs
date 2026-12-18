@@ -409,7 +409,7 @@ namespace Song.ViewData.Methods
             List<Song.Entities.ManageMenu> mms = null;
             if (!string.IsNullOrWhiteSpace(marker))
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 mms = Business.Do<IPurview>().OrganPurviewMenu(org, marker);
             }
             else mms = Business.Do<IManageMenu>().GetFunctionMenu("0", true, false);

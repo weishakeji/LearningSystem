@@ -446,7 +446,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             //总记录数
@@ -472,7 +472,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             return Business.Do<IExamQues>().PartCount(orgid, sear, isuse, isdeleted, pid, count);
@@ -684,7 +684,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             //总记录数
@@ -827,7 +827,7 @@ namespace Song.ViewData.Methods
             int count = 0;
             tags = tags.Replace(",", " ").Replace("，", " ");
             //当前机构
-            Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+            Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
             int orgid = org != null ? org.Org_ID : 0;
             foreach (string name in tags.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
             {
@@ -928,7 +928,7 @@ namespace Song.ViewData.Methods
         {
             if (orgid <= 0)
             {
-                Song.Entities.Organization org = Business.Do<IOrganization>().OrganCurrent();
+                Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 orgid = org.Org_ID;
             }
             //总记录数
