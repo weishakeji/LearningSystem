@@ -174,6 +174,17 @@ namespace Song.ServiceInterfaces
         List<T> ConfigList<T>(int orgid, string key);
         #endregion
 
+        #region 机构的数据限制
+        /// <summary>
+        /// 机构学员注册数限制
+        /// </summary>
+        /// <param name="orgid">机构id</param>
+        /// <param name="addorsave">true为添加学员，save为修改学员时</param>
+        /// <returns></returns>
+        bool OrgAccountLimit(int orgid, bool addorsave);
+        #endregion
+
+
         #region 机构等级
         /// <summary>
         /// 添加机构等级

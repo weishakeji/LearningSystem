@@ -571,6 +571,23 @@ namespace Song.ServiceImpls
 
         #endregion
 
+        #region 机构的数据限制
+        /// <summary>
+        /// 机构学员注册数限制
+        /// </summary>
+        /// <param name="orgid">机构id</param>
+        /// <param name="addorsave">true为添加学员，save为修改学员时</param>
+        /// <returns></returns>
+        public bool OrgAccountLimit(int orgid, bool addorsave)
+        {
+            int limitcount = this.ConfigValue<int>(orgid, "AccountCount");
+            int account = Gateway.Default.Count<Accounts>(Accounts._.Org_ID == orgid);
+            if ((addorsave && account >= limitcount) || (!addorsave && account > limitcount))
+                throw new Exception($"当前机构的学员数量（{account}）超出限制的数量{limitcount},被禁止操作");
+            return true;
+        }
+        #endregion
+
         #region 机构等级管理
         /// <summary>
         /// 添加机构等级

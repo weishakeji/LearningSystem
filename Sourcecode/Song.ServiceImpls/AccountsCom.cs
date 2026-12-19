@@ -52,6 +52,9 @@ namespace Song.ServiceImpls
         /// <returns></returns>
         public int AccountsAdd(Accounts entity, bool isfreshcount = true)
         {
+            //校验学员数量是否超过机构的学员数量限制
+            Business.Do<IOrganization>().OrgAccountLimit(entity.Org_ID,true);
+
             //校验一些数据项
             entity.Ac_AccName = this._checkAccount(entity.Ac_AccName);
             entity.Ac_MobiTel1 = this._checkMobile(entity.Ac_MobiTel1);
@@ -127,6 +130,9 @@ namespace Song.ServiceImpls
         /// <param name="entity">业务实体</param>
         public void AccountsSave(Accounts entity)
         {
+            //校验学员数量是否超过机构的学员数量限制
+            Business.Do<IOrganization>().OrgAccountLimit(entity.Org_ID, false);
+
             //校验一些数据项
             entity.Ac_AccName = this._checkAccount(entity.Ac_AccName);
             entity.Ac_MobiTel1 = this._checkMobile(entity.Ac_MobiTel1);
@@ -203,6 +209,9 @@ namespace Song.ServiceImpls
         /// </summary>
         public void AccountsInput(Accounts entity, JArray mathing)
         {
+            //校验学员数量是否超过机构的学员数量限制
+            Business.Do<IOrganization>().OrgAccountLimit(entity.Org_ID, true);
+
             Accounts acc = this.IsAccountsExist(entity.Org_ID, entity);
             if (acc == null) acc = entity;
             else
