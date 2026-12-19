@@ -386,7 +386,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <param name="orgid">机构id，如果小于等于0，则为当前机构</param>
         /// <returns></returns>
-        public Dictionary<string, object> Config(int orgid) => Business.Do<IOrganization>().OrgConfig(orgid);           
+        public Dictionary<string, object> OrgConfig(int orgid) => Business.Do<IOrganization>().OrgConfig(orgid);           
         /// <summary>
         /// 更改机构的配置项，如果递交的信息中包括配置项的键值对，则修改，否则跳过
         /// </summary>
@@ -394,10 +394,34 @@ namespace Song.ViewData.Methods
         /// <param name="config">配置项数据，如果递交的信息中包括配置项的键值对，则修改，否则跳过</param>
         /// <returns></returns>
         [HttpPost, Admin]
-        public bool ConfigUpdate(int orgid, JObject config)
+        public bool OrgConfigUpdate(int orgid, JObject config)
         {
             return Business.Do<IOrganization>().OrgConfig(orgid, config);          
         }
+        /// <summary>
+        /// 当前机构的配置项
+        /// </summary>
+        /// <param name="lvlid">机构id，如果小于等于0，则为当前机构</param>
+        /// <returns></returns>
+        public Dictionary<string, object> LevelConfig(int lvlid) => Business.Do<IOrganization>().LevelConfig(lvlid);
+        /// <summary>
+        /// 更改机构的配置项，如果递交的信息中包括配置项的键值对，则修改，否则跳过
+        /// </summary>
+        /// <param name="lvlid">机构等级id</param>
+        /// <param name="config">配置项数据，如果递交的信息中包括配置项的键值对，则修改，否则跳过</param>
+        /// <returns></returns>
+        [HttpPost, Admin]
+        public bool LevelConfigUpdate(int lvlid, JObject config)
+        {
+            return Business.Do<IOrganization>().LevelConfig(lvlid, config);
+        }
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        /// <param name="orgid"></param>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public string Config(int orgid, string key) => Business.Do<IOrganization>().ConfigValue(orgid, key);
         #endregion
 
         #region 私有方法

@@ -10,7 +10,7 @@
 <body>
     <div id="vapp" v-cloak>
         <div class="toolsbar">
-            <help>以下是当前机构的相关参数</help>
+            <help>以下是当前机构({{org.Org_Name}})的相关参数</help>
         </div>
         <div class="context">
             <el-row :gutter="20" v-for="(val, key, index) in config" :class="{'odd':index%2==0}">
