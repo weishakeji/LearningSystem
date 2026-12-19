@@ -97,7 +97,7 @@
                 if (regex.test(data)) return new Date(data);
                 //另一种日期格式，"/Date(1534480914000)/"
                 const match = data.match(/\/Date\((-?\d+)\)\//);
-                if (match)  return new Date(parseInt(match[1]));               
+                if (match) return new Date(parseInt(match[1]));
                 return unescape(data);
             }
             if (typeName == 'Object') return handleObject(data);
@@ -849,22 +849,24 @@
         }
     };
     //机构信息，主要为了解析config
-    apiObj.prototype.organ = function (organ) {
-        var obj = { 'obj': organ, 'id': organ.Org_ID, 'domain': organ.Org_TwoDomain, 'config': {} };
-        if (!organ.Org_Config || organ.Org_Config == '') return obj;
-
-        obj.config = this.xmlconfig.tojson(organ.Org_Config);
-        for (let t in obj.config) {
-            if (!isNaN(Number(obj.config[t]))) {
-                obj.config[t] = Number(obj.config[t]);
+    apiObj.prototype.organ = function (org) {
+        var obj = { 'obj': org, 'id': org.Org_ID, 'domain': org.Org_TwoDomain, 'config': {} };
+        if (!org.Org_Config || org.Org_Config == '') return obj;
+        obj.config = this.parseconfig(org.Org_Config);
+        return obj;
+    };
+    //解析xml格式的config信息
+    apiObj.prototype.parseconfig = function (xml) {
+        let config = this.xmlconfig.tojson(xml);
+        for (let t in config) {
+            if (!isNaN(Number(config[t]))) {
+                config[t] = Number(config[t]);
                 continue;
             }
-            if (obj.config[t] == 'True') obj.config[t] = true;
-            if (obj.config[t] == 'False') obj.config[t] = false;
-
+            if (config[t] == 'True') config[t] = true;
+            if (config[t] == 'False') config[t] = false;
         }
-        //console.log(obj);
-        return obj;
+        return config;
     };
     //处理xml的配置信息，老版本中服务端大量采用了xml作为配置项
     apiObj.prototype.xmlconfig = {

@@ -12,6 +12,27 @@
             this.getlist();
         },
         methods: {
+            //加载数据页
+            getlist: async function () {
+                this.loading = true;
+                try {
+                    const req = await $api.get('Organization/LevelAll', this.form);
+                    if (!req.data.success) {
+                        console.error(req.data.exception);
+                        return alert(req.data.message);
+                    }
+                    let datas = req.data.result;
+                    for (let i = 0; i < datas.length; i++)datas[i].config = $api.parseconfig(datas[i].Olv_Config);
+                    this.datas = datas;
+                    this.rowdrop();
+                } catch (err) { alert(err); }
+                finally { this.loading = false; }
+            },
+            //双击事件
+            rowdblclick: function (row, column, event) {
+                var rowkey = this.$refs.datatable.rowKey;
+                this.$refs.btngroup.modify(row[rowkey]);
+            },
             //删除
             deleteData: function (datas) {
                 var th = this;
@@ -29,26 +50,6 @@
                     }
                 }).catch(err => alert(err))
                     .finally(() => th.loading = false);
-            },
-            //加载数据页
-            getlist: function () {
-                var th = this;
-                th.loading = true;
-                $api.get('Organization/LevelAll', th.form).then(function (req) {
-                    if (req.data.success) {
-                        th.datas = req.data.result;
-                        th.rowdrop();
-                    } else {
-                        console.error(req.data.exception);
-                        throw req.data.message;
-                    }
-                }).catch(err => alert(err))
-                    .finally(() => th.loading = false);
-            },
-            //双击事件
-            rowdblclick: function (row, column, event) {
-                var rowkey = this.$refs.datatable.rowKey;
-                this.$refs.btngroup.modify(row[rowkey]);
             },
             //更改使用状态
             changeUse: function (row) {
@@ -87,10 +88,16 @@
             //设置等级权限
             setPurview: function (row) {
                 //let url = '/manage/organs/LevelPurview?id=' + row.Olv_ID;
-                let url = $api.url.set('LevelPurview', { 'id':  row.Olv_ID });
+                let url = $api.url.set('LevelPurview', { 'id': row.Olv_ID });
                 let title = "“" + row.Olv_Name + "”的权限设置";
                 let boxid = window.name + '_' + row.Olv_ID + '[purview';
                 this.$refs.btngroup.pagebox(url, title, boxid, 800, 600, { full: true });
+            },
+            setConfig: function (row) {
+                let url = $api.url.set('LevelConfig', { 'id': row.Olv_ID });
+                let title = "“" + row.Olv_Name + "”的参数设置";
+                let boxid = window.name + '_' + row.Olv_ID + '[config';
+                this.$refs.btngroup.pagebox(url, title, boxid, 600, 400, { full: false });
             },
             //行的拖动
             rowdrop: function () {
@@ -143,7 +150,17 @@
                     }
                 }).catch(err => alert(err))
                     .finally(() => th.loading = false);
-            }
+            },
+            //场次管理的下拉菜单的事件
+            dropdownHandle: function (command, row) {
+                //获取el-dropdown组件中的行数据的id
+                let objectid = row.$attrs?.objectid;
+                while (!objectid && row.$parent) {
+                    row = row.$parent;
+                    objectid = row.$attrs?.objectid;
+                }
+                console.log('dropdownHandle', command, objectid);
+            },
         },
         components: {
             //机构数
@@ -205,7 +222,7 @@
                         <loading v-if="loading"></loading>
                         <template v-else>{{name}}</template>
                 </span>`
-            }
+            },
         }
     });
 

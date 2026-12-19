@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head resource>
+    <meta charset="UTF-8">
+    <include file="../inc/meta.inc" /> 
+    <title>机构等级参数设置</title>
+</head>
+<body>
+    <div id="vapp" v-cloak> 
+        <el-form ref="entity_form" :model="config" :rules="rules"  @submit.native.prevent label-width="80px">
+            <el-form-item label="学员数量" prop="AccountCount">
+               <el-input-number v-model="config.AccountCount"  :min="1"  label="描述文字"></el-input-number>
+               <help>学员数量限制，0表示不限制</help>   
+            </el-form-item>  
+        </el-form>
+      <div class="footer">
+            <el-button type="primary" define="enter" :loading="loading" plain @click="btnEnter('entity_form',true)"> 保存
+            </el-button>
+            <el-button type="primary" define="apply" native-type="submit" :loading="loading" plain
+                @click="btnEnter('entity_form',false)">应用 </el-button>
+            <el-button type='close'>取消</el-button>
+        </div>
+    </div> 
+</body>
+</html>

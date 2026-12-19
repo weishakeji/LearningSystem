@@ -547,7 +547,8 @@ namespace Song.ServiceImpls
             CustomConfig cf = CustomConfig.Load(org.Org_Config);
             if (!string.IsNullOrWhiteSpace(cf[key].Text)) return cf[key].Text;
             //如果机构中不存在，则从机构等级中取
-            OrganLevel lvl = this.LevelSingle(org.Olv_ID);
+            OrganLevel lvl = org.Olv_ID > 0 ? this.LevelSingle(org.Olv_ID) : this.LevelDefault();
+            if (lvl == null) lvl = this.LevelDefault();
             CustomConfig cf2 = CustomConfig.Load(lvl.Olv_Config);
             return cf2[key].Text;
         }

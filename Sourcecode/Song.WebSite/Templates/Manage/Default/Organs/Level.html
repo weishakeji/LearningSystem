@@ -53,13 +53,18 @@
                         <orgcount :lvid="scope.row.Olv_ID"></orgcount>
                     </template>
                 </el-table-column>
+                 <el-table-column label="限学员数" width="60" align="center">
+                    <template slot-scope="scope">
+                       {{scope.row.config.AccountCount==0?'不限':scope.row.config.AccountCount}}
+                    </template>
+                </el-table-column>
                 <el-table-column label="分润方案" min-width="100" align="center">
                     <template slot-scope="scope">
                         <profit :psid="scope.row.Ps_ID"></profit>
                     </template>
                 </el-table-column>
 
-                <el-table-column label="使用" width="60">
+                <el-table-column label="使用" width="60" align="center">
                     <template slot-scope="scope">
                         <span class="el-icon-loading" v-show="loadingid==scope.row.Olv_ID"></span>
                         <el-switch v-model="scope.row.Olv_IsUse" @change="changeUse(scope.row)"
@@ -69,22 +74,24 @@
                 </el-table-column>
                 <el-table-column label="操作" width="80" align="center">
                     <template slot-scope="scope">
-                        <el-dropdown>
+                        <el-dropdown @command="dropdownHandle" :objectid="scope.row.Olv_ID">
                             <span class="el-dropdown-link">
                                 管理<i class="el-icon-arrow-down el-icon--right"></i>
                             </span>
                             <el-dropdown-menu slot="dropdown">
-                                <el-dropdown-item icon="el-icon-plus" @click.native="setPurview(scope.row)">设置权限
+                                   <el-dropdown-item command="purview" icon="el-icon-setting" @click.native="setConfig(scope.row)">参数管理
                                 </el-dropdown-item>
-                                <el-dropdown-item icon="el-icon-monitor" :disabled="scope.row.Olv_IsDefault"
+                                <el-dropdown-item command="purview" divided icon="el-icon-menu" @click.native="setPurview(scope.row)">设置权限
+                                </el-dropdown-item>
+                                <el-dropdown-item command="default" icon="el-icon-star-off" :disabled="scope.row.Olv_IsDefault"
                                     @click.native="changeDefault(scope.row)">
                                     设为默认等级
                                 </el-dropdown-item>
-                                <el-dropdown-item divided type="danger" icon="el-icon-edit" style="color:#409EFF"
+                                <el-dropdown-item command="modify" divided type="danger" icon="el-icon-edit" style="color:#409EFF"
                                     @click.native='$refs.btngroup.modify(scope.row.Olv_ID)'>
                                     修改
                                 </el-dropdown-item>
-                                <el-dropdown-item type="danger" icon="el-icon-delete" style="color:#F56C6C"
+                                <el-dropdown-item  command="delete" type="danger" icon="el-icon-delete" style="color:#F56C6C"
                                     @click.native='$refs.btngroup.delete(scope.row.Olv_ID,{})'>
                                     删除
                                 </el-dropdown-item>

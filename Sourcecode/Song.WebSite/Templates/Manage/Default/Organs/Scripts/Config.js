@@ -21,7 +21,7 @@ $ready(function () {
                     th.org = req.data.result;
                     //机构配置信息
                     th.config = $api.organ(th.org).config;
-                    //console.log(th.config);
+                    console.log(th.config);
                 } else {
                     console.error(req.data.exception);
                     throw req.data.message;
