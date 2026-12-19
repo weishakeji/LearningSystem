@@ -41,29 +41,39 @@
                     </template>
                 </el-table-column>
                 <el-table-column label="名称" align="center">
-                <el-table-column label="机构名称" min-width="200">
-                    <template slot-scope="scope">
-                        <el-tooltip v-if='scope.row.Org_IsRoot' effect="light" content="根机构" placement="left-start">
-                            <span class="root" icon="&#xa003"></span>
-                        </el-tooltip>
-                        <el-tooltip v-if='scope.row.Org_IsDefault' effect="light" content="默认机构" placement="left-start">
-                            <span class="def" icon="&#xa006" style="font-size: 16px;"></span>
-                        </el-tooltip>
+                    <el-table-column label="机构名称" min-width="200">
+                        <template slot-scope="scope">
+                            <el-tooltip v-if='scope.row.Org_IsRoot' effect="light" content="根机构" placement="bottom">
+                                <span class="root" icon="&#xa003"></span>
+                            </el-tooltip>
+                            <el-tooltip v-if='scope.row.Org_IsDefault' effect="light" content="默认机构"
+                                placement="bottom">
+                                <span class="def" icon="&#xa006" style="font-size: 16px;"></span>
+                            </el-tooltip>
 
-                        <span v-html='showsearch(scope.row.Org_Name,form.search)' class="large"></span>
-                    </template>
+                            <span v-html='showsearch(scope.row.Org_Name,form.search)' class="large"></span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="平台名称" min-width="180">
+                        <template slot-scope="scope">
+                             <el-tooltip v-if='scope.row.Org_ID==current.Org_ID' effect="light" content="当前机构"
+                                placement="bottom">
+                                <span class="root" icon="&#xa020"></span>
+                            </el-tooltip>
+                            <span v-html='scope.row.Org_PlatformName'></span>
+                        </template>
+                    </el-table-column>
                 </el-table-column>
-                <el-table-column label="平台名称" min-width="180">
+                <el-table-column label="学员数" align="center">
                     <template slot-scope="scope">
-                        <span v-html='scope.row.Org_PlatformName'></span>
+                        <account-count :org="scope.row"></account-count>                     
                     </template>
                 </el-table-column>
-            </el-table-column>
-                <el-table-column label="类型" align="center">
+                <el-table-column label="类型" align="center" v-if="false">
                     <el-table-column label="当前机构" width="80" align="center">
                         <template slot-scope="scope">
                             <el-tooltip v-if='scope.row.Org_ID==current.Org_ID' effect="light" content="当前机构"
-                                placement="left-start">
+                                placement="bottom">
                                 <span class="root" icon="&#xa020">当前机构</span>
                             </el-tooltip>
                         </template>
@@ -71,7 +81,7 @@
                     <el-table-column label="默认机构" width="80" align="center">
                         <template slot-scope="scope">
                             <el-tooltip v-if='scope.row.Org_IsDefault' effect="light" content="默认机构"
-                                placement="left-start">
+                                placement="bottom">
                                 <span class="def" icon="&#xa006">默认机构</span>
                             </el-tooltip>
                         </template>
@@ -79,13 +89,13 @@
 
                     <el-table-column label="根机构" width="80" align="center">
                         <template slot-scope="scope">
-                            <el-tooltip v-if='scope.row.Org_IsRoot' effect="light" content="根机构" placement="left-start">
+                            <el-tooltip v-if='scope.row.Org_IsRoot' effect="light" content="根机构" placement="bottom">
                                 <span class="root" icon="&#xa003">根机构</span>
                             </el-tooltip>
                         </template>
                     </el-table-column>
                 </el-table-column>
-                
+
                 <el-table-column label="二级域名" width="80" align="center">
                     <template slot-scope="scope">
                         <el-link :href="domainLink(scope.row.Org_TwoDomain)" target="_blank"
@@ -97,37 +107,37 @@
                         <span v-html='scope.row.Olv_Name'></span>
                     </template>
                 </el-table-column>
-                
+
                 <el-table-column label="状态" align="center">
-              
-                <el-table-column label="审核" width="80" align="center">
-                    <template slot-scope="scope">
-                        <span class="el-icon-loading" v-show="loadingid==scope.row.Org_ID"></span>
-                        <el-switch v-model="scope.row.Org_IsPass" @change="changeUse(scope.row,'Org_IsPass')"
-                            v-show="loadingid!=scope.row.Org_ID"
-                            :disabled='scope.row.Org_IsPass && (scope.row.Org_IsRoot || scope.row.Org_IsDefault)'>
-                        </el-switch>
-                    </template>
+
+                    <el-table-column label="审核" width="80" align="center">
+                        <template slot-scope="scope">
+                            <span class="el-icon-loading" v-show="loadingid==scope.row.Org_ID"></span>
+                            <el-switch v-model="scope.row.Org_IsPass" @change="changeUse(scope.row,'Org_IsPass')"
+                                v-show="loadingid!=scope.row.Org_ID"
+                                :disabled='scope.row.Org_IsPass && (scope.row.Org_IsRoot || scope.row.Org_IsDefault)'>
+                            </el-switch>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="启用" width="80" align="center">
+                        <template slot-scope="scope">
+                            <span class="el-icon-loading" v-show="loadingid==scope.row.Org_ID"></span>
+                            <el-switch v-model="scope.row.Org_IsUse" @change="changeUse(scope.row,'Org_IsUse')"
+                                v-show="loadingid!=scope.row.Org_ID"
+                                :disabled='scope.row.Org_IsUse && (scope.row.Org_IsRoot || scope.row.Org_IsDefault)'>
+                            </el-switch>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="显示" width="80" align="center">
+                        <template slot-scope="scope">
+                            <span class="el-icon-loading" v-show="loadingid==scope.row.Org_ID"></span>
+                            <el-switch v-model="scope.row.Org_IsShow" @change="changeUse(scope.row,'Org_IsShow')"
+                                v-show="loadingid!=scope.row.Org_ID"
+                                :disabled='scope.row.Org_IsShow && (scope.row.Org_IsRoot || scope.row.Org_IsDefault)'>
+                            </el-switch>
+                        </template>
+                    </el-table-column>
                 </el-table-column>
-                <el-table-column label="启用" width="80" align="center">
-                    <template slot-scope="scope">
-                        <span class="el-icon-loading" v-show="loadingid==scope.row.Org_ID"></span>
-                        <el-switch v-model="scope.row.Org_IsUse" @change="changeUse(scope.row,'Org_IsUse')"
-                            v-show="loadingid!=scope.row.Org_ID"
-                            :disabled='scope.row.Org_IsUse && (scope.row.Org_IsRoot || scope.row.Org_IsDefault)'>
-                        </el-switch>
-                    </template>
-                </el-table-column>
-                <el-table-column label="显示" width="80" align="center">
-                    <template slot-scope="scope">
-                        <span class="el-icon-loading" v-show="loadingid==scope.row.Org_ID"></span>
-                        <el-switch v-model="scope.row.Org_IsShow" @change="changeUse(scope.row,'Org_IsShow')"
-                            v-show="loadingid!=scope.row.Org_ID"
-                            :disabled='scope.row.Org_IsShow && (scope.row.Org_IsRoot || scope.row.Org_IsDefault)'>
-                        </el-switch>
-                    </template>
-                </el-table-column>
-            </el-table-column>
                 <el-table-column label="操作" width="80" align="center">
                     <template slot-scope="scope">
                         <el-dropdown>
@@ -135,10 +145,12 @@
                                 管理<i class="el-icon-arrow-down el-icon--right"></i>
                             </span>
                             <el-dropdown-menu slot="dropdown">
+                                     <el-dropdown-item icon="el-icon-setting" @click.native="viewConfig(scope.row)">机构参数
+                                </el-dropdown-item>
                                 <el-dropdown-item @click.native="setAdministrator(scope.row)">
                                     <icon>&#xe6a1</icon>设置管理员
                                 </el-dropdown-item>
-                                <el-dropdown-item :disabled="scope.row.Org_IsDefault"
+                                <el-dropdown-item divided :disabled="scope.row.Org_IsDefault"
                                     @click.native="changeDefault(scope.row)">
                                     <icon>&#xa006</icon>设为默认机构
                                 </el-dropdown-item>
@@ -147,8 +159,7 @@
                                     @click.native="changeUse(scope.row,'Org_IsPass',true)">审核通过
                                 </el-dropdown-item>
 
-                                <el-dropdown-item icon="el-icon-setting" @click.native="viewConfig(scope.row)">机构参数
-                                </el-dropdown-item>
+                           
                                 <el-dropdown-item divided type="danger" icon="el-icon-edit" style="color:#409EFF"
                                     @click.native='$refs.btngroup.modify(scope.row.Org_ID)'>
                                     修改
@@ -166,8 +177,7 @@
         </template>
         <div id="pager-box">
             <el-pagination v-on:current-change="handleCurrentChange" v-if="!loading" :current-page="form.index"
-                 :page-size="form.size" :pager-count="12" layout="total, prev, pager, next, jumper"
-                :total="total">
+                :page-size="form.size" :pager-count="12" layout="total, prev, pager, next, jumper" :total="total">
             </el-pagination>
         </div>
     </div>

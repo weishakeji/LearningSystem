@@ -66,9 +66,10 @@
                 th.form.size = Math.floor(area / 41);
                 $api.get("Organization/Pager", th.form).then(function (d) {
                     if (d.data.success) {
-                        let organs = d.data.result;
-                        //for (var i = 0; i < organs.length; i++)organs[i].Org_IsShow = false;
-                        th.organs = organs;
+                        let datas = d.data.result;
+                        for (let i = 0; i < datas.length; i++)datas[i].config = $api.parseconfig(datas[i].Org_Config);
+                        this.datas = datas;
+                        th.organs = datas;
                         th.totalpages = Number(d.data.totalpages);
                         th.total = d.data.total;
                     } else {
@@ -91,10 +92,10 @@
             },
             //更改使用状态
             changeUse: function (row, column) {
-                var th = this;               
+                var th = this;
                 th.loadingid = row.Org_ID;
-                row[column] = !row[column];       
-                th.$set(row, column, !row[column]);    
+                row[column] = !row[column];
+                th.$set(row, column, !row[column]);
                 let exclude = '';
                 for (let key in row) if (key != column) exclude += key + ',';
                 $api.post('Organization/Modify', { 'entity': row, 'exclude': exclude }).then(function (req) {
@@ -144,7 +145,7 @@
             },
             //查看机构参数
             viewConfig: function (row) {
-                let url = '/manage/organs/config?id=' + row.Org_ID;
+                let url = 'config?id=' + row.Org_ID;
                 let title = "“" + row.Org_Name + "”的参数";
                 let boxid = window.name + '_' + row.Org_ID + '[config]';
                 this.$refs.btngroup.pagebox(url, title, boxid, 800, 600, { full: false });
@@ -152,12 +153,52 @@
             },
             //设置管理员
             setAdministrator: function (row) {
-                let url = '/manage/organs/Administrator?id=' + row.Org_ID;
+                let url = 'Administrator?id=' + row.Org_ID;
                 let title = "“" + row.Org_Name + "”的管理员";
                 let boxid = window.name + '_' + row.Org_ID + '[administrator]';
                 this.$refs.btngroup.pagebox(url, title, boxid, 800, 600, { full: false });
                 console.log(row);
             }
+        },
+        components: {
+            //限制的学员数
+            'account-count': {
+                props: ['org'],
+                data: function () {
+                    return {
+                        account_count: 0,   //当前机构的学员数
+                        limit_count: 0,     //当前机构限制的学员数
+                        loading: false
+                    }
+                },
+                watch: {
+                    'org': {
+                        handler: function (nv, ov) {
+                            var th = this;
+                            th.loading = true;
+                            $api.bat(
+                                $api.get('Organization/Config', { 'orgid': th.org.Org_ID, 'key': 'AccountCount' }),
+                                $api.get('Account/Total', { 'orgid': th.org.Org_ID, 'use': null, 'pass': null }),
+                            ).then(([limit, acc]) => {
+                                th.limit_count = limit.data.result;
+                                th.account_count = acc.data.result;
+                            }).catch(err => console.error(err))
+                                .finally(() => th.loading = false);
+                        }, immediate: true,
+                    }
+                },
+                template: `<div class="account-count">
+                        <loading v-if="loading"></loading>
+                        <template v-else>
+                            <el-tag v-if="account_count==0" type="info">{{account_count}}</el-tag>
+                             <el-tag v-else-if="limit_count>0 && account_count>=limit_count/4*3 && account_count<limit_count" type="warning">{{account_count}}</el-tag>
+                            <el-tag v-else v-bind:type="account_count>=limit_count ? 'danger' : ''">{{account_count}}</el-tag>
+                            <i>/</i>
+                            <span class="limit" v-if="limit_count==null || limit_count=='' || limit_count===0">-</span>
+                            <span class="limit" v-else>{{limit_count}}</span>
+                        </template>                        
+                </div>`
+            },
         }
     });
 

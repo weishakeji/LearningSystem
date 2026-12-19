@@ -3,14 +3,16 @@ help{
     padding: 0px 10px;
 }
 div.context{
-    padding: 15px;
     box-sizing: border-box;
     width: 100%;
     height: calc(100% - 32px);
-    overflow-y: auto;
+    overflow: auto hidden;
 }
 div.context .el-row{
     line-height: 40px;
+}
+div.context .el-row>div:first-child{
+    text-align: center;
 }
 .odd{
     background-color: #eee;

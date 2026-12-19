@@ -8,3 +8,31 @@
 .def::before,.root::before{
     font-size: 18px;
 }
+
+
+/* 主容器：每一行都是一个 .account-count */
+.account-count {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* 左右等宽，中间自适应 */
+    align-items: center;                 /* 垂直居中 */
+    column-gap: 8px;                     /* 列间距，可按需调整 */
+    width: 100%;
+}
+
+/* 第一个子元素 .el-tag：右对齐（靠向中间） */
+.account-count > .el-tag {
+    justify-self: end;      /* 在左列内靠右 */
+    text-align: right;
+}
+
+/* 第二个子元素 i：水平居中 */
+.account-count > i {
+    justify-self: center;   /* 在中间列居中 */
+    text-align: center;
+}
+
+/* 第三个子元素 .limit：左对齐（靠向中间） */
+.account-count > .limit {
+    justify-self: start;    /* 在右列内靠左 */
+    text-align: left;
+}
