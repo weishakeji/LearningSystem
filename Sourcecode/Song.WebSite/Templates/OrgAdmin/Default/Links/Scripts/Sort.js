@@ -4,8 +4,8 @@ $ready(['Components/links_count.js'], function () {
         el: '#vapp',
         data: {
             form: {
-                orgid: '', use: '', 'mode': 0, show: '', search: '',
-                size: 20, index: 1
+                'orgid': '', 'use': '', 'show': '', 'search': '',
+                'size': 20, 'index': 1
             },
             organ: {},       //当前机构
             config: {},

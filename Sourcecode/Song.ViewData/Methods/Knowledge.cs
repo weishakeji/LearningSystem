@@ -27,15 +27,8 @@ namespace Song.ViewData.Methods
         [HttpPost]
         public bool SortAdd(Song.Entities.KnowledgeSort entity)
         {
-            try
-            {
-                Business.Do<IKnowledge>().SortAdd(entity);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            Business.Do<IKnowledge>().SortAdd(entity);
+            return true;
         }
         /// <summary>
         /// 课程知识库的分类，树形
@@ -94,36 +87,25 @@ namespace Song.ViewData.Methods
         [Teacher, Admin]
         public bool SortDelete(long id)
         {
-            try
-            {
-                Business.Do<IKnowledge>().SortDelete(id);
-                return true;
-            }catch(Exception ex)
-            {
-                throw ex;
-            }
+
+            Business.Do<IKnowledge>().SortDelete(id);
+            return true;
         }
         /// <summary>
         /// 修改知识库分类
         /// </summary>
         /// <param name="entity">分类的实体</param>
         /// <returns></returns>
-        [HttpPut][HttpPost]
+        [HttpPut]
+        [HttpPost]
         public bool SortModify(KnowledgeSort entity)
         {
-            try
-            {
-                Song.Entities.KnowledgeSort old = Business.Do<IKnowledge>().SortSingle(entity.Kns_ID);
-                if (old == null) throw new Exception("Not found entity for KnowledgeSort！");
+            Song.Entities.KnowledgeSort old = Business.Do<IKnowledge>().SortSingle(entity.Kns_ID);
+            if (old == null) throw new Exception("Not found entity for KnowledgeSort！");
 
-                old.Copy<Song.Entities.KnowledgeSort>(entity);
-                Business.Do<IKnowledge>().SortSave(old);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            old.Copy<Song.Entities.KnowledgeSort>(entity);
+            Business.Do<IKnowledge>().SortSave(old);
+            return true;
         }
         /// <summary>
         /// 更改分类的排序
@@ -132,17 +114,20 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         [HttpPost]
         [Admin]
-        public bool SortUpdateTaxis(List<KnowledgeSort> items)
+        public bool SortUpdateTaxis(JArray items)
         {
-            try
+            List<KnowledgeSort> list=new List<KnowledgeSort>();
+            for (int i = 0; i < items.Count; i++)
             {
-                Business.Do<IKnowledge>().SortUpdateTaxis(items);
-                return true;
+                JObject item = items[i] as JObject;
+                KnowledgeSort entity = new KnowledgeSort();
+                entity.Kns_ID = item["Kns_ID"].ToObject<long>();
+                entity.Kns_PID = item["Kns_PID"].ToObject<long>();
+                entity.Kns_Order = item["Kns_Order"].ToObject<int>();
+                list.Add(entity);
             }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            Business.Do<IKnowledge>().SortUpdateTaxis(list);
+            return true;
         }
         #endregion
 
@@ -223,23 +208,16 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <param name="entity">知识的实体</param>
         /// <returns></returns>
-        [HttpPut,HttpPost]
+        [HttpPut, HttpPost]
         [HtmlClear(Not = "entity")]
         public bool Modify(Song.Entities.Knowledge entity)
         {
-            try
-            {
-                Song.Entities.Knowledge old = Business.Do<IKnowledge>().KnowledgeSingle(entity.Kn_ID);
-                if (old == null) throw new Exception("Not found entity for Knowledge！");
+            Song.Entities.Knowledge old = Business.Do<IKnowledge>().KnowledgeSingle(entity.Kn_ID);
+            if (old == null) throw new Exception("Not found entity for Knowledge！");
 
-                old.Copy<Song.Entities.Knowledge>(entity);
-                Business.Do<IKnowledge>().KnowledgeSave(old);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            old.Copy<Song.Entities.Knowledge>(entity);
+            Business.Do<IKnowledge>().KnowledgeSave(old);
+            return true;
         }
         #endregion
     }
