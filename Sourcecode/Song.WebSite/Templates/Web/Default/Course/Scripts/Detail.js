@@ -5,7 +5,8 @@ $ready(['../scripts/pagebox.js',
     'Components/guides.js',
     'Components/progress_video.js',
     '../Components/courses.js',
-    '/Utilities/Scripts/qrcode.js',], function () {
+    '/Utilities/Scripts/qrcode.js',
+    $dom.path() + 'styles/pagebox.css'], function () {
         window.vapp = new Vue({
             el: '#vapp',
             data: {
@@ -116,8 +117,7 @@ $ready(['../scripts/pagebox.js',
                     return time.getFullYear() - new Date().getFullYear() > 100;
                 }
             },
-            created: function () {
-                $dom.load.css([$dom.path() + 'styles/pagebox.css']);
+            created: function () {                
             },
             mounted: function () {
                 var th = this;

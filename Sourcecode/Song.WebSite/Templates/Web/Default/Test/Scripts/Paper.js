@@ -1,8 +1,7 @@
 document.oncontextmenu = function () {
     return false;
 }
-$ready(["../Components/courses.js",
-    '../scripts/pagebox.js',
+$ready(["../Components/courses.js",  
     "Components/final_condition.js",
     $dom.path() + 'styles/pagebox.css'], function () {
         window.vapp = new Vue({
