@@ -28,6 +28,8 @@ namespace Song.Entities {
     		
     		protected Boolean _SSO_IsAddSort;
     		
+    		protected Boolean _SSO_IsChkSource;
+    		
     		protected Boolean _SSO_IsUse;
     		
     		protected String _SSO_Name;
@@ -136,6 +138,16 @@ namespace Song.Entities {
     			}
     		}
     		
+    		public Boolean SSO_IsChkSource {
+    			get {
+    				return this._SSO_IsChkSource;
+    			}
+    			set {
+    				this.OnPropertyValueChange(_.SSO_IsChkSource, _SSO_IsChkSource, value);
+    				this._SSO_IsChkSource = value;
+    			}
+    		}
+    		
     		public Boolean SSO_IsUse {
     			get {
     				return this._SSO_IsUse;
@@ -213,6 +225,7 @@ namespace Song.Entities {
     					_.SSO_Info,
     					_.SSO_IsAdd,
     					_.SSO_IsAddSort,
+    					_.SSO_IsChkSource,
     					_.SSO_IsUse,
     					_.SSO_Name,
     					_.SSO_Phone,
@@ -234,6 +247,7 @@ namespace Song.Entities {
     					this._SSO_Info,
     					this._SSO_IsAdd,
     					this._SSO_IsAddSort,
+    					this._SSO_IsChkSource,
     					this._SSO_IsUse,
     					this._SSO_Name,
     					this._SSO_Phone,
@@ -273,6 +287,9 @@ namespace Song.Entities {
     			}
     			if ((false == reader.IsDBNull(_.SSO_IsAddSort))) {
     				this._SSO_IsAddSort = reader.GetBoolean(_.SSO_IsAddSort);
+    			}
+    			if ((false == reader.IsDBNull(_.SSO_IsChkSource))) {
+    				this._SSO_IsChkSource = reader.GetBoolean(_.SSO_IsChkSource);
     			}
     			if ((false == reader.IsDBNull(_.SSO_IsUse))) {
     				this._SSO_IsUse = reader.GetBoolean(_.SSO_IsUse);
@@ -363,6 +380,11 @@ namespace Song.Entities {
     			public static WeiSha.Data.Field SSO_IsAddSort = new WeiSha.Data.Field<SingleSignOn>("SSO_IsAddSort");
     			
     			/// <summary>
+    			/// 字段名：SSO_IsChkSource - 数据类型：Boolean
+    			/// </summary>
+    			public static WeiSha.Data.Field SSO_IsChkSource = new WeiSha.Data.Field<SingleSignOn>("SSO_IsChkSource");
+    			
+    			/// <summary>
     			/// 字段名：SSO_IsUse - 数据类型：Boolean
     			/// </summary>
     			public static WeiSha.Data.Field SSO_IsUse = new WeiSha.Data.Field<SingleSignOn>("SSO_IsUse");
@@ -384,4 +406,3 @@ namespace Song.Entities {
     		}
     	}
     }
-    

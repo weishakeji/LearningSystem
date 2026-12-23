@@ -99,7 +99,7 @@ Vue.component('entities', {
             <div class="bar">
                 <el-tag>总计 {{total}} 
                 <template v-if="search.length>0"> / 查询到 {{showcount}} 个</template></el-tag>
-                <el-input placeholder="搜索" suffix-icon="el-icon-search" clearable v-model.trim="search"></el-input>
+                <el-input placeholder="搜索表" suffix-icon="el-icon-search" clearable v-model.trim="search"></el-input>
             </div>      
             <warning v-if="showcount<=0">没有满足条件的信息</warning>
             <el-collapse accordion v-model="activeName"  @change="handleChange">

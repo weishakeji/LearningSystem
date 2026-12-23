@@ -11,6 +11,7 @@ $ready(function () {
             //当前数据对象
             entity: {
                 SSO_IsUse: true,
+                SSO_IsChkSource: true,   //是否检查源
                 SSO_APPID: ''
             },
             organ: {},           //当前登录账号所在的机构

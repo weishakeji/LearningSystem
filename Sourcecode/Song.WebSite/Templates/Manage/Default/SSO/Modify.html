@@ -24,18 +24,17 @@
                 </el-tab-pane>
             </el-tabs>
             <div v-show="activeName!='example'">
-                <el-form ref="entity" :model="entity" :rules="rules" @submit.native.prevent label-width="80px">
+                <el-form ref="entity" :model="entity" :rules="rules" @submit.native.prevent label-width="100px">
                     <div v-show="activeName=='general'" remark="基本信息" tab="general">
                         <el-form-item label="APPID" prop="SSO_APPID">
                             <span v-html="entity.SSO_APPID"></span>
-                            <icon @click="copytext(entity.SSO_APPID)" class="copy" title="复制">&#xa060</icon>
+                            <icon @click="copytext(entity.SSO_APPID,'APPID')" class="copy" title="复制">&#xa060</icon>
                         </el-form-item>
                         <el-form-item label="名称" prop="SSO_Name">
                             <el-input v-model.trim="entity.SSO_Name" clearable>
                                 <icon slot="prefix">&#xa006</icon>
                             </el-input>
                         </el-form-item>
-
                         <el-form-item label="状态">
                             <el-switch v-model="entity.SSO_IsUse" :active-text="entity.SSO_IsUse ? '启用' : '禁用'"
                                 inactive-text="">
@@ -51,6 +50,11 @@
                                 请勿填写http://或https://的前缀<br />
                                 不要带参数或二级路径，仅填写域名
                             </help>
+                        </el-form-item>
+                          <el-form-item label="校验请求域">
+                            <el-switch v-model="entity.SSO_IsChkSource" :active-text="entity.SSO_IsChkSource ? '校验' : '不校验'"
+                                inactive-text="">
+                            </el-switch>
                         </el-form-item>
                         <el-form-item label="权限">
                             <el-switch v-model="entity.SSO_IsAdd" :active-text="entity.SSO_IsAdd ? '允许创建账号' : '不可以创建账号'"
