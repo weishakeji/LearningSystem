@@ -35,16 +35,27 @@
         <icon>&#xa035</icon>来自 “{{referrer}}” 的登录
       </card-title>
       <card-content>
+        <div class="deadline">
+          <el-statistic :value="deadline" time-indices format="mm:ss:SSS" @finish="deadline=0" title="限时登录">
+            <template slot="suffix">
+            </template>
+          </el-statistic>
+          <el-button :type="deadline>0 ? 'success' : 'info'" @click="loging" :disabled="deadline<=0">
+            <span v-if="deadline>0" icon="&#xa035">点这里登录</span>
+            <span v-else icon="&#xe774">登录超时</span>
+          </el-button>
+        </div>
+
         <template v-if="loading_income">
           <div loading="p4"></div>
-          <br/><br/>
+          <br /><br />
           <loading>正在处理...</loading>
         </template>
         <div danger v-else-if="error!=''">
           <icon>&#xe774</icon>{{error}}
         </div>
       </card-content>
-      <footer v-show="!loading && error!=''">
+      <footer>
         <el-button type="primary" plain @click="window.location.href='/'">
           <icon>&#xa020</icon>返回系统首页
         </el-button>

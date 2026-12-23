@@ -10,6 +10,7 @@ using Newtonsoft.Json.Linq;
 using System.Reflection;
 using System.Web;
 using System.IO;
+using Song.ViewData.Helper;
 
 namespace Song.ViewData.Methods
 {
@@ -18,6 +19,10 @@ namespace Song.ViewData.Methods
     /// </summary>
     public class Sso : ViewMethod, IViewAPI
     {
+        /// <summary>
+        /// 缓存管理
+        /// </summary>
+        private readonly ICacheManager _cache = new MemoryCacheManager();
         #region 增删改查
         /// <summary>
         /// 所有配置项
@@ -47,8 +52,11 @@ namespace Song.ViewData.Methods
         {
             SingleSignOn sso= Business.Do<ISSO>().GetSingle(appid);
             if (sso == null) return null;
+            sso.SSO_Phone = string.Empty;
+            sso.SSO_Email = string.Empty;
+            sso.SSO_Info= string.Empty;         
             return sso.SSO_IsUse ? sso : null;
-        }
+        }      
         /// <summary>
         /// 是否已经存在
         /// </summary>
@@ -112,18 +120,51 @@ namespace Song.ViewData.Methods
 
         #region 登录与退出
         /// <summary>
+        /// 通过APPID获取登录接口对象,用于前端登录时使用，如果登录接口被禁用，则返回null
+        /// </summary>
+        /// <param name="appid">链接分类的id</param>
+        /// <param name="user">账号</param>
+        /// <param name="name">姓名</param>
+        /// <returns>如果登录接口被禁用，则返回null</returns>
+        public SingleSignOn ForAPPID(string appid, string user, string name)
+        {
+            SingleSignOn sso = Business.Do<ISSO>().GetSingle(appid);
+            if (sso == null || !sso.SSO_IsUse) return null;
+            sso.SSO_Phone = string.Empty;
+            sso.SSO_Email = string.Empty;
+            sso.SSO_Info = string.Empty;
+            //生成时效信息
+            string key = "SSO_" + appid + "_" + user + "_" + name;
+            key = _cache.CreateKey(key);
+            //生成nonce
+            long nonce;
+            if (_cache.Exists(key)) nonce = _cache.Get<long>(key);
+            else nonce = WeiSha.Core.Request.SnowID();
+            _cache.Set<long>(key, nonce, 3);
+            //
+            sso.SSO_Name = key;
+            sso.SSO_Nonce = nonce;
+            return sso;
+        }
+        /// <summary>
         /// 登录
         /// </summary>
         /// <param name="appid">单点登录的接口标识</param>
         /// <param name="user">账号</param>
         /// <param name="name">账号的姓名</param>
         /// <param name="sort">学员组名称</param>
+        /// <param name="nonce"></param>
         /// <returns></returns>
         [HttpPost]
-        public Song.Entities.Accounts Login(string appid, string user, string name, string sort)
+        public Song.Entities.Accounts Login(string appid, string user, string name, string sort, long nonce)
         {
             if (string.IsNullOrWhiteSpace(appid) || string.IsNullOrWhiteSpace(user)) return null;
-            //单点登录接口是否存在或启用
+            //校验nonce是否有效
+            string key = "SSO_" + appid + "_" + user + "_" + name;
+            key = _cache.CreateKey(key);
+            if (!_cache.Exists(key)) throw new Exception("登录超时！");
+            if (_cache.Get<long>(key) != nonce) throw new Exception("安全校验失败！");
+           
             Song.Entities.SingleSignOn sso = Business.Do<ISSO>().GetSingle(appid);
             if (sso == null || !sso.SSO_IsUse) return null;
             //账号是否存在或禁用
@@ -142,14 +183,15 @@ namespace Song.ViewData.Methods
                 acc.Ac_Pw = LoginAccount.Status.Generate_Checkcode(acc);
                 LoginAccount.Status.Fresh(acc);
                 return acc;
-            } else if (sso.SSO_IsAdd)   //登录接口，允许添加学员
+            }
+            else if (sso.SSO_IsAdd)   //登录接口，允许添加学员
             {
                 acc = new Accounts();
                 acc.Ac_AccName = user;
                 if (!string.IsNullOrWhiteSpace(name)) acc.Ac_Name = name;
                 Song.Entities.Organization org = Business.Do<IOrganization>().OrgCurrent();
                 acc.Org_ID = org.Org_ID;
-             
+
                 if (!string.IsNullOrWhiteSpace(sort))
                 {
                     Song.Entities.StudentSort stsort = Business.Do<IStudent>().SortSingle(sort, org.Org_ID);
@@ -158,7 +200,7 @@ namespace Song.ViewData.Methods
                         acc.Sts_ID = stsort.Sts_ID;
                         acc.Sts_Name = stsort.Sts_Name;
                     }
-                    else if(sso.SSO_IsAddSort)
+                    else if (sso.SSO_IsAddSort)
                     {
                         stsort = new StudentSort();
                         stsort.Sts_Name = sort;
@@ -182,7 +224,7 @@ namespace Song.ViewData.Methods
             else
             {
                 throw VExcept.Verify("账号：" + user + " 不存在，且没有创建账号的权限", 104);
-            }           
+            }
         }
         #endregion
     }

@@ -34,6 +34,8 @@ namespace Song.Entities {
     		
     		protected String _SSO_Name;
     		
+    		protected Int64 _SSO_Nonce;
+    		
     		protected String _SSO_Phone;
     		
     		protected String _SSO_Power;
@@ -168,6 +170,16 @@ namespace Song.Entities {
     			}
     		}
     		
+    		public Int64 SSO_Nonce {
+    			get {
+    				return this._SSO_Nonce;
+    			}
+    			set {
+    				this.OnPropertyValueChange(_.SSO_Nonce, _SSO_Nonce, value);
+    				this._SSO_Nonce = value;
+    			}
+    		}
+    		
     		public String SSO_Phone {
     			get {
     				return this._SSO_Phone;
@@ -228,6 +240,7 @@ namespace Song.Entities {
     					_.SSO_IsChkSource,
     					_.SSO_IsUse,
     					_.SSO_Name,
+    					_.SSO_Nonce,
     					_.SSO_Phone,
     					_.SSO_Power};
     		}
@@ -250,6 +263,7 @@ namespace Song.Entities {
     					this._SSO_IsChkSource,
     					this._SSO_IsUse,
     					this._SSO_Name,
+    					this._SSO_Nonce,
     					this._SSO_Phone,
     					this._SSO_Power};
     		}
@@ -296,6 +310,9 @@ namespace Song.Entities {
     			}
     			if ((false == reader.IsDBNull(_.SSO_Name))) {
     				this._SSO_Name = reader.GetString(_.SSO_Name);
+    			}
+    			if ((false == reader.IsDBNull(_.SSO_Nonce))) {
+    				this._SSO_Nonce = reader.GetInt64(_.SSO_Nonce);
     			}
     			if ((false == reader.IsDBNull(_.SSO_Phone))) {
     				this._SSO_Phone = reader.GetString(_.SSO_Phone);
@@ -393,6 +410,11 @@ namespace Song.Entities {
     			/// 字段名：SSO_Name - 数据类型：String
     			/// </summary>
     			public static WeiSha.Data.Field SSO_Name = new WeiSha.Data.Field<SingleSignOn>("SSO_Name");
+    			
+    			/// <summary>
+    			/// 字段名：SSO_Nonce - 数据类型：Int64
+    			/// </summary>
+    			public static WeiSha.Data.Field SSO_Nonce = new WeiSha.Data.Field<SingleSignOn>("SSO_Nonce");
     			
     			/// <summary>
     			/// 字段名：SSO_Phone - 数据类型：String

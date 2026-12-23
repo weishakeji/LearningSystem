@@ -13,6 +13,8 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                 interface: {},      //接口对象
                 checked: false,      //是否验证通过
 
+                deadline: 0,        //登录截止时间，单位秒
+
                 error: '',       //服务端返回的错误信息
 
                 loading: true,
@@ -22,6 +24,9 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                 this.check(err => {
                     this.checked = err == '';
                     this.error = err;
+                    if (this.checked) {
+                        this.deadline = Date.now() + 1000 * 1 * 1;
+                    }
                 });
             },
             created: function () { },
@@ -29,7 +34,7 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                 //来源页域名
                 'referrer': function () {
                     var ref = this.getreferrer();
-                    if(ref == '') return this.interface.SSO_Domain;
+                    if (ref == '') return this.interface.SSO_Domain;
                 }
             },
             watch: {
@@ -37,9 +42,10 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                 checked: function (nv, ov) {
                     if (nv) {
                         console.log(true);
-                        this.loging();
+                        //this.loging();
                     }
-                }
+                },
+
             },
             methods: {
                 //校验基础参数是否通过
@@ -55,7 +61,7 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     if (code != this.code) return callback('参数校验失败');
                     var th = this;
                     th.loading = true;
-                    await $api.get('Sso/ForAPPID', { 'appid': th.appid }).then(function (req) {
+                    await $api.get('Sso/ForAPPID', { 'appid': th.appid, "user": th.user, "name": th.name }).then(function (req) {
                         if (req.data.success) {
                             th.interface = req.data.result;
                             console.error(th.interface);
@@ -94,11 +100,12 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     ref = ref.indexOf('#') > -1 ? ref.substring(0, ref.indexOf('#')) : ref;
                     return ref.toLowerCase();
                 },
-                //获取接口对象
-                loging: function () {
+                //登录
+                loging: function (event) {
+                    if (!event.isTrusted) return;
                     var th = this;
                     th.loading = true;
-                    $api.post('Sso/Login', { 'appid': th.appid, 'user': th.user, 'name': th.name, 'sort': th.sort })
+                    $api.post('Sso/Login', { 'appid': th.appid, 'user': th.user, 'name': th.name, 'sort': th.sort, 'nonce': th.interface.SSO_Nonce })
                         .then(function (req) {
                             if (req.data.success) {
                                 //登录成功

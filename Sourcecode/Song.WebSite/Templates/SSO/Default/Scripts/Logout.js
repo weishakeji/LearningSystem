@@ -41,8 +41,8 @@ $ready(function () {
         methods: {
             //校验基础参数是否通过
             check: async function (callback) {
-                var ref = this.getreferrer();
-                if (ref == '' || this.code == '' || this.user == '') return callback(false);
+                //var ref = this.getreferrer();
+                if (this.code == '' || this.user == '') return callback(false);
                 //判断参数密文
                 var param = $api.querystring(null, []).filter(item => item.key != 'code' && item.key != 'goto');
                 var code = '';
@@ -55,8 +55,7 @@ $ready(function () {
                     if (req.data.success) {
                         th.interface = req.data.result;
                         if (!(JSON.stringify(th.interface) != '{}' && th.interface != null)) return callback(false);
-                        if (!th.interface.SSO_IsUse) return callback(false);
-                        if (th.interface.SSO_Domain != ref) return callback(false);
+                        if (!th.interface.SSO_IsUse) return callback(false);                        
                         callback(true);
                     } else {
                         console.error(req.data.exception);

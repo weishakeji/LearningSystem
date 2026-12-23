@@ -15,7 +15,7 @@
     border-radius: 5px;
 }
 
-.box>div:last-child{
+.box>div:last-child {
     position: absolute;
     bottom: 30px;
     width: calc(100% - 80px);
@@ -29,6 +29,7 @@
     margin: 50px auto 0px auto;
     line-height: 30px;
 }
+
 /*参数错误的界面*/
 .noexist {
     width: 600px;
@@ -47,6 +48,7 @@
 }
 
 
+
 /*登录中*/
 .progress {
     width: 600px;
@@ -56,8 +58,9 @@
 .progress div[loading] {
     margin-top: 60px;
 }
+
 .progress .context {
     width: 90%;
-   color: #ff0000;
-   text-align: center;
+    color: #ff0000;
+    text-align: center;
 }
