@@ -545,20 +545,48 @@ namespace Song.ServiceImpls
         {
             Organization org = this.OrgSingle(orgid);
             CustomConfig cf = CustomConfig.Load(org.Org_Config);
-            if (!string.IsNullOrWhiteSpace(cf[key].Text)) return cf[key].Text;
+            if (!string.IsNullOrWhiteSpace(cf[key].Text))
+            {
+                return cf[key].Text;
+            }
             //如果机构中不存在，则从机构等级中取
             OrganLevel lvl = org.Olv_ID > 0 ? this.LevelSingle(org.Olv_ID) : this.LevelDefault();
             if (lvl == null) lvl = this.LevelDefault();
             CustomConfig cf2 = CustomConfig.Load(lvl.Olv_Config);
             return cf2[key].Text;
         }
+        // 判断是否是数字类型
+        private static bool IsNumericType<T>()
+        {           
+            Type t = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            return t == typeof(byte) || t == typeof(sbyte)
+                || t == typeof(short) || t == typeof(ushort)
+                || t == typeof(int) || t == typeof(uint)
+                || t == typeof(long) || t == typeof(ulong)
+                || t == typeof(float) || t == typeof(double)
+                || t == typeof(decimal);
+        }
         /// <summary>
         /// 获取机构配置，如果不存在，则获取机构等级的参数
         /// </summary>
         public T ConfigValue<T>(int orgid, string key)
         {
-            string val = this.ConfigValue(orgid, key);
-            return val.Convert<T>();
+            Organization org = this.OrgSingle(orgid);
+            CustomConfig cf = CustomConfig.Load(org.Org_Config);
+            if (!string.IsNullOrWhiteSpace(cf[key].Text))
+            {
+                //如果为数字，则返回数字
+                if (IsNumericType<T>())
+                {
+                    decimal tm= cf[key].Text.Convert<decimal>();
+                    if (tm > 0) return cf[key].Text.Convert<T>();                   
+                }               
+            }
+            //如果机构中不存在，则从机构等级中取
+            OrganLevel lvl = org.Olv_ID > 0 ? this.LevelSingle(org.Olv_ID) : this.LevelDefault();
+            if (lvl == null) lvl = this.LevelDefault();
+            CustomConfig cf2 = CustomConfig.Load(lvl.Olv_Config);
+            return cf2[key].Text.Convert<T>();
         }
         /// <summary>
         /// 获取机构配置，如果不存在，则获取机构等级的参数
@@ -581,6 +609,7 @@ namespace Song.ServiceImpls
         public bool OrgAccountLimit(int orgid, bool addorsave)
         {
             int limitcount = this.ConfigValue<int>(orgid, "AccountCount");
+            if (limitcount <= 0) return true;
             int account = Gateway.Default.Count<Accounts>(Accounts._.Org_ID == orgid);
             if ((addorsave && account >= limitcount) || (!addorsave && account > limitcount))
                 throw new Exception($"当前机构的学员数量（{account}）超出限制的数量{limitcount},被禁止操作");

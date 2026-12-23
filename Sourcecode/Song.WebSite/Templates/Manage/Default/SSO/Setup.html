@@ -31,7 +31,12 @@
                 </el-table-column>
                 <el-table-column label="请求域">
                     <template slot-scope="scope">
-                        <span v-html='scope.row.SSO_Domain'></span>
+                        <span v-html='scope.row.SSO_Domain'></span>                      
+                    </template>
+                </el-table-column>
+                 <el-table-column label="是否校验源" align="center">
+                    <template slot-scope="scope">                       
+                        <el-tag type="warning" v-if="!scope.row.SSO_IsChkSource">不校验</el-tag>
                     </template>
                 </el-table-column>
                 <el-table-column label="权限"  width="160">

@@ -6,16 +6,17 @@
     justify-content: center;
 }
 
-.box {
+card {
     margin: 100px auto 0px auto;
     box-sizing: border-box;
-    padding: 40px;
+    padding: 0px 40px 80px 40px;
     position: relative;
-    border: 1px solid #ccc;
     border-radius: 5px;
+     width: 600px;
+    height: 300px;
 }
 
-.box>div:last-child{
+card>div:last-child {
     position: absolute;
     bottom: 30px;
     width: calc(100% - 80px);
@@ -23,41 +24,61 @@
     justify-content: center;
 }
 
-.box .context {
-    width: 60%;
+card-content {
+    width: 80%;
     text-align: left;
     margin: 50px auto 0px auto;
     line-height: 30px;
 }
-/*参数错误的界面*/
-.noexist {
-    width: 600px;
-    height: 400px;
 
+card footer {
+    width: calc(100% - 20px);
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
 }
 
-.noexist>div:first-child {
+card footer>* {
+    flex: 1;
+    height: 40px;
+    line-height: 40px;
+}
+
+/*参数错误的界面*/
+
+card.error>div:first-child {
     font-size: 18px;
     line-height: 40px;
     color: #ff0000;
 }
 
-.noexist>div:first-child icon {
+card.error>div:first-child icon {
     font-size: 25px;
 }
 
 
 /*登录中*/
-.progress {
-    width: 600px;
-    height: 300px;
-}
-
 .progress div[loading] {
     margin-top: 60px;
 }
+
 .progress .context {
     width: 90%;
-   color: #ff0000;
-   text-align: center;
+    color: #ff0000;
+    text-align: center;
+}
+
+/* 竖屏 */
+@media (orientation: portrait) {
+    card {
+        margin: auto;
+        box-sizing: border-box;
+        padding: 0px 40px 80px 40px;
+        position: relative;
+        border-radius: 5px;
+          width: calc(100% - 60px);
+        height:  calc(100% - 60px);
+    }
 }

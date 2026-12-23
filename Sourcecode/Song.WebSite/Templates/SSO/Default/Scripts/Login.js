@@ -25,7 +25,13 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                 });
             },
             created: function () { },
-            computed: {},
+            computed: {
+                //来源页域名
+                'referrer': function () {
+                    var ref = this.getreferrer();
+                    if(ref == '') return this.interface.SSO_Domain;
+                }
+            },
             watch: {
                 //是否验证通过
                 checked: function (nv, ov) {
@@ -38,8 +44,6 @@ $ready(['/Utilities/Components/Sign/Login.js'],
             methods: {
                 //校验基础参数是否通过
                 check: async function (callback) {
-                    var ref = this.getreferrer();
-                    if (ref == '') return callback('来源页错误，需要通过点击超链接跳转');
                     if (this.code == '') return callback('缺少参数: code');
                     if (this.user == '') return callback('缺少参数: user');
                     if (this.appid == '') return callback('缺少参数: appid');
@@ -54,9 +58,22 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     await $api.get('Sso/ForAPPID', { 'appid': th.appid }).then(function (req) {
                         if (req.data.success) {
                             th.interface = req.data.result;
+                            console.error(th.interface);
                             if (!(JSON.stringify(th.interface) != '{}' && th.interface != null)) return callback('登录接口不存在或被禁用');
                             if (!th.interface.SSO_IsUse) return callback('禁用的登录接口');
-                            if (th.interface.SSO_Domain != ref) return callback('来源页错误，请求域不匹配');
+                            if (th.interface.SSO_IsChkSource) {
+                                var ref = th.getreferrer();
+                                if (ref == '') {
+                                    let err = [
+                                        '1、请确认是否为通过点击超链接跳转',
+                                        '2、请确认浏览器是否禁用了来源页信息',
+                                        '3、请确认来源网站与当前站点的Https协议是否一致'
+                                    ];
+                                    return callback('来源页错误' + '<br />' + err.join('<br />'));
+                                }
+                                if (th.interface.SSO_Domain != ref) return callback('来源页错误，请求域不匹配');
+                                return callback('禁止登录，请联系管理员');
+                            }
                             callback('');
                         } else {
                             console.error(req.data.exception);
@@ -86,10 +103,10 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                             if (req.data.success) {
                                 //登录成功
                                 var result = req.data.result;
-                                th.loading_income=true;
+                                th.loading_income = true;
                                 //return;
-                                th.$refs['login'].success(result, 'web端', th.getreferrer(), '');
-                                console.error(result); 
+                                th.$refs['login'].success(result, 'web端', th.referrer, '');
+                                console.error(result);
                             } else {
                                 console.error(req.data.exception);
                                 throw req.config.way + ' ' + req.data.message;

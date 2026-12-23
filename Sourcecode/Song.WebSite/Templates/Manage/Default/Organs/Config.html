@@ -26,7 +26,7 @@
                 label-width="100px" @keyup.native.enter="btnEnter('config',false)">
                 <div v-show="activeName=='general'" remark="基本信息" tab="general">
                     <el-form-item label="学员数量" prop="AccountCount">
-                        <el-input-number v-model="config.AccountCount" :min="1" label="学员数量限制"></el-input-number>
+                        <el-input-number v-model="config.AccountCount" :min="0" label="学员数量限制"></el-input-number>
                      <help>学员数量限制。0表示不限制，但会延用所在机构等级的相关设置</help>   
                     </el-form-item>
                 </div>

@@ -421,7 +421,21 @@ namespace Song.ViewData.Methods
         /// <param name="orgid"></param>
         /// <param name="key"></param>
         /// <returns></returns>
-        public string Config(int orgid, string key) => Business.Do<IOrganization>().ConfigValue(orgid, key);
+        public string ConfigString(int orgid, string key) => Business.Do<IOrganization>().ConfigValue(orgid, key);
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        /// <param name="orgid"></param>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public float ConfigNumber(int orgid, string key) => Business.Do<IOrganization>().ConfigValue<float>(orgid, key);
+        /// <summary>
+        /// 获取机构配置，如果不存在，则获取机构等级的参数
+        /// </summary>
+        /// <param name="orgid"></param>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public int ConfigInt(int orgid, string key) => Business.Do<IOrganization>().ConfigValue<int>(orgid, key);
         #endregion
 
         #region 私有方法

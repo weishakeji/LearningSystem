@@ -177,7 +177,7 @@
                             var th = this;
                             th.loading = true;
                             $api.bat(
-                                $api.get('Organization/Config', { 'orgid': th.org.Org_ID, 'key': 'AccountCount' }),
+                                $api.get('Organization/ConfigInt', { 'orgid': th.org.Org_ID, 'key': 'AccountCount' }),
                                 $api.get('Account/Total', { 'orgid': th.org.Org_ID, 'use': null, 'pass': null }),
                             ).then(([limit, acc]) => {
                                 th.limit_count = limit.data.result;
