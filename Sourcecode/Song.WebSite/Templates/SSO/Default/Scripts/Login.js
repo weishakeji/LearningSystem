@@ -126,8 +126,7 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     th.loadstate.login = true;
                     $api.post('Sso/Login', { 'appid': th.appid, 'user': th.user, 'name': th.name, 'sort': th.sort, 'nonce': th.interface.SSO_Nonce })
                         .then(function (req) {
-                            if (req.data.success) {
-                                throw '自定义错误';
+                            if (req.data.success) {                               
                                 //登录成功
                                 var result = req.data.result;
                                 //return;
