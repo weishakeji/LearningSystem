@@ -34,7 +34,7 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     this.errmsg.check = err;
                     //if (this.checked) this.deadline = Date.now() + 1000 * 5 * 1;
                     if (this.checked) this.deadline = Date.now() + 1000 * 60 * 1;
-                    //history.replaceState(null, '', location.pathname);
+                    history.replaceState(null, '', location.pathname);
                 });
             },
             created: function () { },
