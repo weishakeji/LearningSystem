@@ -9,14 +9,15 @@
 <body>
   <div id="vapp" v-cloak>
     <login ref="login" @success="successful" v-show="false"></login>
+    <loading v-if="loadstate.init">正在处理...</loading>
     <!-- 错误提示框 -->
-    <card v-if="!checked" class="error">
+    <card v-if="!checked" class="error" shadow="never">
       <card-title>
         <warning large>登录操作存在错误</warning>
       </card-title>
       <card-content>
         可能的原因：<br />
-        <alert medium v-html="error"></alert>
+        <alert medium v-html="errmsg.check"></alert>
       </card-content>
       <footer>
         <el-button type="primary" plain @click="window.location.href='/'">
@@ -30,29 +31,31 @@
 
 
     <!-- 登录中的提示框-->
-    <card v-if="checked" class="progress">
+    <card v-if="checked" class="progress"  shadow="never">
       <card-title>
-        <icon>&#xa035</icon>来自 “{{referrer}}” 的登录
+        <icon>&#xa03d</icon>来自 “{{referrer}}” 的登录请求
       </card-title>
       <card-content>
-        <div class="deadline">
+        <div class="deadline" v-if="!loading && errmsg.login==''">
           <el-statistic :value="deadline" time-indices format="mm:ss:SSS" @finish="deadline=0" title="限时登录">
             <template slot="suffix">
             </template>
           </el-statistic>
-          <el-button :type="deadline>0 ? 'success' : 'info'" @click="loging" :disabled="deadline<=0">
+          <el-button :type="deadline>0 ? 'success' : 'info'" @click="tologin" :disabled="deadline<=0">
             <span v-if="deadline>0" icon="&#xa035">点这里登录</span>
-            <span v-else icon="&#xe774">登录超时</span>
+            <span v-else icon="&#xe774">登录超时</span>            
           </el-button>
+          <alert v-if="deadline<=0">登录超时，请重新登录</alert>
         </div>
 
-        <template v-if="loading_income">
+        <div v-if="loadstate.login" class="loging">
           <div loading="p4"></div>
           <br /><br />
           <loading>正在处理...</loading>
-        </template>
-        <div danger v-else-if="error!=''">
-          <icon>&#xe774</icon>{{error}}
+        </div>
+        <div v-else-if="errmsg.login!=''">
+           可能的原因：<br />
+          <alert>{{errmsg.login}}</alert>
         </div>
       </card-content>
       <footer>

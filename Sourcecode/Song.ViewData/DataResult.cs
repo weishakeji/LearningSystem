@@ -97,8 +97,8 @@ namespace Song.ViewData
             {
                 if (WeiSha.Core.License.Value.EdtionLevel <= 0)
                     Message = string.Format("{0} ({1} - {2})", Message, Edition, WeiSha.Core.Database.DbType);
-                else
-                    Message = string.Format("{0} ({1} - {2})", Message, "DataBase", WeiSha.Core.Database.DbType);
+                //else
+                //    Message = string.Format("{0} ({1} - {2})", Message, "DataBase", WeiSha.Core.Database.DbType);
             }
         }
         /// <summary>
@@ -130,12 +130,13 @@ namespace Song.ViewData
             Exception exception = exc;            
             while (exception.InnerException != null)           
                 exception = exception.InnerException;
-            if (!string.IsNullOrWhiteSpace(exception.Message))
+            if (!string.IsNullOrWhiteSpace(exception.Message)) Message = exception.Message;
+            if (!string.IsNullOrWhiteSpace(Message))
             {
                 if (WeiSha.Core.License.Value.EdtionLevel <= 0)
                     Message = string.Format("{0} ({1} - {2})", exception.Message, Edition, WeiSha.Core.Database.DbType);
-                else
-                    Message = string.Format("{0} ({1} - {2})", exception.Message, "DataBase", WeiSha.Core.Database.DbType);
+                //else
+                //    Message = string.Format("{0} ({1} - {2})", exception.Message, "DataBase", WeiSha.Core.Database.DbType);
             }
             //执行时间
             ExecSpan = ((TimeSpan)(DateTime.Now - time)).TotalMilliseconds;

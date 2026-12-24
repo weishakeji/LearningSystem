@@ -15,18 +15,26 @@ $ready(['/Utilities/Components/Sign/Login.js'],
 
                 deadline: 0,        //登录截止时间，单位秒
 
-                error: '',       //服务端返回的错误信息
-
-                loading: true,
-                loading_income: false       //页面跳转中的预载
+                //错误信息
+                errmsg: {
+                    check: '',      //参数验证中的错误信息
+                    login: '',      //登录中的错误信息
+                },
+                //加载状态
+                loadstate: {
+                    init: false,        //初始化
+                    login: false,         //登录
+                    goto: false,         //跳转                   
+                },
             },
             mounted: function () {
+                //校验基础参数与接口
                 this.check(err => {
                     this.checked = err == '';
-                    this.error = err;
-                    if (this.checked) {
-                        this.deadline = Date.now() + 1000 * 1 * 1;
-                    }
+                    this.errmsg.check = err;
+                    //if (this.checked) this.deadline = Date.now() + 1000 * 5 * 1;
+                    if (this.checked) this.deadline = Date.now() + 1000 * 60 * 1;
+                    //history.replaceState(null, '', location.pathname);
                 });
             },
             created: function () { },
@@ -35,7 +43,18 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                 'referrer': function () {
                     var ref = this.getreferrer();
                     if (ref == '') return this.interface.SSO_Domain;
+                },
+                //是否正在加载中
+                'loading': function () {
+                    if (!this.loadstate) return false;
+                    for (let key in this.loadstate) {
+                        if (this.loadstate.hasOwnProperty(key)
+                            && this.loadstate[key])
+                            return true;
+                    }
+                    return false;
                 }
+
             },
             watch: {
                 //是否验证通过
@@ -60,11 +79,10 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     code = $api.md5(code);
                     if (code != this.code) return callback('参数校验失败');
                     var th = this;
-                    th.loading = true;
+                    th.loadstate.init = true;
                     await $api.get('Sso/ForAPPID', { 'appid': th.appid, "user": th.user, "name": th.name }).then(function (req) {
                         if (req.data.success) {
                             th.interface = req.data.result;
-                            console.error(th.interface);
                             if (!(JSON.stringify(th.interface) != '{}' && th.interface != null)) return callback('登录接口不存在或被禁用');
                             if (!th.interface.SSO_IsUse) return callback('禁用的登录接口');
                             if (th.interface.SSO_IsChkSource) {
@@ -82,10 +100,11 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                             }
                             callback('');
                         } else {
-                            console.error(req.data.exception);
+                            //console.error(req.data.exception);
                             throw req.config.way + ' ' + req.data.message;
                         }
-                    }).catch(err => callback(err)).finally(() => th.loading = false);
+                    }).catch(err => callback('登录接口异常，可能是APPID错误导致未能查询到登录接口，也可能是接口被管理员禁用。'))
+                        .finally(() => th.loadstate.init = false);
 
                 },
                 //获取来源页域名
@@ -101,28 +120,28 @@ $ready(['/Utilities/Components/Sign/Login.js'],
                     return ref.toLowerCase();
                 },
                 //登录
-                loging: function (event) {
+                tologin: function (event) {
                     if (!event.isTrusted) return;
                     var th = this;
-                    th.loading = true;
+                    th.loadstate.login = true;
                     $api.post('Sso/Login', { 'appid': th.appid, 'user': th.user, 'name': th.name, 'sort': th.sort, 'nonce': th.interface.SSO_Nonce })
                         .then(function (req) {
                             if (req.data.success) {
+                                throw '自定义错误';
                                 //登录成功
                                 var result = req.data.result;
-                                th.loading_income = true;
                                 //return;
                                 th.$refs['login'].success(result, 'web端', th.referrer, '');
-                                console.error(result);
+                                //console.error(result);
                             } else {
-                                console.error(req.data.exception);
+                                //console.error(req.data.exception);
                                 throw req.config.way + ' ' + req.data.message;
                             }
                         }).catch(err => {
                             if (err.indexOf(' ') > -1) err = err.substring(err.indexOf(' '));
-                            th.error = err;
+                            th.errmsg.login = err;
                             console.error(err);
-                        }).finally(() => th.loading = false);
+                        }).finally(() => th.loadstate.login = false);
                 },
                 //登录成功后的事件,acc:当前登录的账户对象
                 successful: function (acc) {

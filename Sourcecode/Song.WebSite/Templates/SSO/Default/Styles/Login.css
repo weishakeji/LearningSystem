@@ -61,7 +61,6 @@ card.error>div:first-child icon {
 /*登录倒计时界面*/
 .deadline {
     text-align: center;
-
 }
 
 .deadline .el-button {
@@ -69,10 +68,14 @@ card.error>div:first-child icon {
     height: 40px;
     font-size: 18px;
 }
-
+.deadline alert{
+    display: block;
+    margin: 20px auto;
+}
 /*登录中*/
 .progress div[loading] {
     margin-top: 60px;
+    width: 100%;
 }
 
 .progress .context {
@@ -80,7 +83,9 @@ card.error>div:first-child icon {
     color: #ff0000;
     text-align: center;
 }
-
+.loging{
+    text-align: center;
+}
 /* 竖屏 */
 @media (orientation: portrait) {
     card {

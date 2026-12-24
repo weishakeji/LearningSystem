@@ -45,17 +45,19 @@
                                 <icon slot="prefix">&#xa03d</icon>
                             </el-input>
                         </el-form-item>
-                        <el-form-item label="">
-                            <help multi>即对方平台的域名信息<br />
-                                请勿填写http://或https://的前缀<br />
-                                不要带参数或二级路径，仅填写域名
-                            </help>
-                        </el-form-item>
-                          <el-form-item label="校验请求域">
-                            <el-switch v-model="entity.SSO_IsChkSource" :active-text="entity.SSO_IsChkSource ? '校验' : '不校验'"
-                                inactive-text="">
+                        <el-form-item label="校验请求域">
+                            <el-switch v-model="entity.SSO_IsChkSource"
+                                :active-text="entity.SSO_IsChkSource ? '校验' : '不校验'" inactive-text="">
                             </el-switch>
                         </el-form-item>
+                        <el-form-item label="">
+                            <help multi>请求域即对方平台的域名信息<br />
+                                请勿填写http://或https://的前缀，
+                                不要带参数或二级路径，仅填写域名<br />
+                                如果设置校验，则登录链接必须在对方平台的网页中点击跳转。
+                            </help>
+                        </el-form-item>
+
                         <el-form-item label="权限">
                             <el-switch v-model="entity.SSO_IsAdd" :active-text="entity.SSO_IsAdd ? '允许创建账号' : '不可以创建账号'"
                                 inactive-text="">
@@ -86,6 +88,9 @@
                             <el-input type="textarea" :rows="3" placeholder="请输入内容" v-model.trim="entity.SSO_Info">
                             </el-input>
                         </el-form-item>
+                         <el-form-item label="">
+                        <help>说明：该部分信息不影响登录操作。</help>
+                    </el-form-item>
                     </div>
                     <div v-show="activeName=='help'" remark="开发说明" tab="help">
                         <div class="info">
@@ -106,7 +111,7 @@
                         </div>
                         <div class="info">
                             <b> 3、链接调用</b>
-                            <div>生成的url不可以直接在网址打开，必须在对方平台的网页中点击跳转，因为加了一个来源网址的判断，算是多一种安全校验。</div>
+                            <div>如果设置了“请求域的校验”，生成的url不可以直接在网址打开，必须在对方平台的网页中点击跳转。</div>
                         </div>
                     </div>
                 </el-form>
@@ -136,8 +141,8 @@
                         </div>
                     </el-form-item>
                     <el-form-item label="">
-                        <help multi>提示:<br/>
-                            上述信息直接复制到地址栏是不行的；<br/>必须从对方网站中通过超链接跳转过来。</help>
+                        <help multi>提示:<br />
+                            如果设置了“请求域的校验”，则上述信息直接复制到地址栏是不行的；<br />必须从对方网站中通过超链接跳转过来。</help>
                     </el-form-item>
                 </el-form>
             </div>
