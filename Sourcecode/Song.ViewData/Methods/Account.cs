@@ -523,6 +523,7 @@ namespace Song.ViewData.Methods
         /// <param name="index">页码，即第几页</param>
         /// <param name="size">每页多少条记录</param>
         /// <returns></returns>
+        [Admin,Teacher]
         public ListResult Pager(int orgid, long sortid, bool? use, string acc, string name, string phone, string idcard, int gender, string orderby, string orderpattr, int index, int size)
         {
             int sum;
@@ -545,6 +546,7 @@ namespace Song.ViewData.Methods
         /// <param name="index"></param>
         /// <param name="size"></param>
         /// <returns></returns>
+        [Admin, Teacher]
         public ListResult PagerOfAll(int orgid, string search, int index, int size)
         {
             int sum;
