@@ -1,32 +1,31 @@
 ﻿(function () {
     //加载主要的Css文件
-    window.$dom.load.css([
-        '/Utilities/Vant/Vant.css',
-        '/Utilities/styles/public.css',
-        $dom.path() + 'styles/public.css',
-        '/Utilities/Fonts/icon.css',
-        '/Utilities/Fonts/SvgIcons/svg.css',
-    ], $dom.selfresource);
+    setTimeout(() => {
+        window.$dom.load.css([
+            '/Utilities/Vant/Vant.css',
+            '/Utilities/styles/public.css',
+            $dom.path() + 'styles/public.css',
+            '/Utilities/Fonts/icon.css',
+            '/Utilities/Fonts/SvgIcons/svg.css',
+        ], $dom.selfresource);
+    }, 0);
     //加载相关组件
-    window.$components = function (f) {
+    window.$components = function (jsfile, f) {
         var arr = [];
         let webpath = $dom.path();    //
         //加载Vant
-        arr.push('/Utilities/Vant/vant.min.js');
-        //加载vue组件
-        arr.push(webpath + 'Components/footer_menu.js');
-        arr.push(webpath + 'Components/aside_menu.js');
-        //头像组件
-        arr.push('/Utilities/Components/avatar.js');
-        //通用组件，用于获取学员登录，机构信息等
-        arr.push(webpath + 'Components/generic.js');
-        //未登录的样式
-        arr.push(webpath + 'Components/nologin.js');
+        arr.push('/Utilities/Vant/vant.min.js');      
+        arr = arr.concat(jsfile);
         //增加试题相关组件
         let arr2 = window.$quesjs();
         for (let i = 0; i < arr2.length; i++)
             arr.push(arr2[i]);
-        $dom.load.js(arr, f);
+        window.$dom.componentjs(arr, f);
+    };
+    //一些自定义组件
+    window.$customize_componentjs = function (jsfile) {
+        let arr = [];
+        return jsfile.concat(arr);
     };
     //试题所有的js
     window.$quesjs = function () {
@@ -63,9 +62,10 @@
         }
         $dom.ready(function () {
             $dom.corejs(function () {
-                $components(function () {
-                    window.$init_load(() => $dom.componentjs(jsfile, func));
-                    window.$init_func();                   
+                let jsfilearr = window.$customize_componentjs(jsfile);
+                window.$components(jsfilearr, function () {
+                    window.$init_load(func);
+                    window.$init_func();
                 });
             });
         });
@@ -119,19 +119,45 @@
         };
 
     };
-    //初始加载
-    window.$init_load = function (func) {
-        $api.bat(
-            $api.cache('Platform/PlatInfo:60'),
-            $api.get('Organization/Current')
-        ).then(([platinfo, org]) => {
-            //平台信息
+   // 初始加载
+    window.$init_load = async function (func) {
+        try {
+            const [platinfo, org, questypes] = await $api.bat(
+                $api.cache('Platform/PlatInfo:60'),
+                $api.get('Organization/Current'),
+                $api.cache('Question/Types:99999')      // 试题类型
+            );
+            // 平台信息
             window.platinfo = platinfo.data.result;
-            //机构信息与机构配置
+            // 机构信息与机构配置
             window.org = org.data.result;
             window.config = $api.organ(window.org).config;
             document.title += ' - ' + window.org.Org_PlatformName;
-        }).catch(err => console.error(err)).finally(() => func());
+            // 试题类型
+            window.questypes = questypes.data.result;
+        } catch (err) {
+            console.error('[init_load] 初始化失败:', err);
+        } finally {
+            if (func != null) func(window.org, window.platinfo, window.config, window.questypes);
+            //
+            window.$start_platinfo_refresh(50);
+        }
+    };
+    // 每 5 分钟刷新一次平台信息
+    window.$start_platinfo_refresh = function (intervalMs = 5) {
+        // 防止重复启动多个定时器
+        if (window.__platinfo_timer) clearInterval(window.__platinfo_timer);
+        const refresh = async () => {
+            try {
+                const platinfo = await $api.cache('Platform/PlatInfo:60');
+                window.platinfo = platinfo.data.result;
+
+            } catch (err) {
+                console.error('[platinfo_refresh] 刷新失败:', err);
+            }
+        };
+        window.__platinfo_timer = setInterval(refresh, intervalMs * 60 * 1000);
+        return window.__platinfo_timer;
     };
     //重构一些方法
     //页面跳转

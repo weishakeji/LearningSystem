@@ -121,7 +121,15 @@ namespace Song.ViewData
         /// <summary>
         /// 请求标识，只允许是weishakeji
         /// </summary>
-        public string HTTP_Mark { get; set; }
+        public string HTTP_MARK { get; set; }
+        /// <summary>
+        /// 请求签名的名称
+        /// </summary>
+        public string HTTP_Sign { get; set; }
+        /// <summary>
+        /// 请求签名信息
+        /// </summary>
+        public string HTTP_Nonce { get; set; }
         /// <summary>
         /// 当前请求所在的网页地址
         /// </summary>

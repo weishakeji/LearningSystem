@@ -52,7 +52,7 @@
         arr2.push('/Utilities/Components/date_range.js');
         return jsfile.concat(arr2);
     };
-    /*
+
     //加载组件所需的javascript文件
     window.$ctrljs = function (f) {
         $dom.corejs(function () {
@@ -60,7 +60,7 @@
             for (var t in arr) arr[t] = $dom.path() + 'Panel/Scripts/' + arr[t] + '.js';
             $dom.load.js(arr, f);
         }, ['/Utilities/Panel/Scripts/ctrls.js']);
-    };*/
+    };
     //加载必要的资源完成
     //f:加载完成要执行的方法
     //source:要加载的资源
@@ -156,10 +156,26 @@
             window.questypes = questypes.data.result;
         } catch (err) {
             console.error('[init_load] 初始化失败:', err);
-            // 可选：向上抛出或标记初始化失败状态，便于调用方感知
-            // window.__init_error = err;
         } finally {
-            func();
+            if (func != null) func(window.org, window.platinfo, window.config, window.questypes);
+            //
+            window.$start_platinfo_refresh(50);
         }
+    };
+    // 每 5 分钟刷新一次平台信息
+    window.$start_platinfo_refresh = function (intervalMs = 5) {
+        // 防止重复启动多个定时器
+        if (window.__platinfo_timer) clearInterval(window.__platinfo_timer);
+        const refresh = async () => {
+            try {
+                const platinfo = await $api.cache('Platform/PlatInfo:60');
+                window.platinfo = platinfo.data.result;
+
+            } catch (err) {
+                console.error('[platinfo_refresh] 刷新失败:', err);
+            }
+        };
+        window.__platinfo_timer = setInterval(refresh, intervalMs * 60 * 1000);
+        return window.__platinfo_timer;
     };
 })();

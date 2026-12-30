@@ -393,6 +393,9 @@
             var position = window.$posi ? window.$posi.coords : {};
             //api所在的页面地址，包括上溯的父级页面
             var pages = this.apipages();
+            //签名信息
+            let sign = window.platinfo?.sign;
+            let nonce = window.platinfo?.nonce;
             //创建axiso对象
             var instance = axios.create({
                 method: true_method,
@@ -401,6 +404,8 @@
                 url: url,
                 headers: {
                     'X-Custom-Header': 'WeishaKeji',
+                    'X-Custom-Sign': sign,
+                    'X-Custom-Nonce': nonce,
                     'X-Custom-Method': custom_method,       //自定义http谓词
                     'X-Custom-Action': action,              //动作，当http谓词为cache时，action为clear为清除后端接口缓存
                     'X-Custom-Return': returntype,          //返回数据的类型，xml或json

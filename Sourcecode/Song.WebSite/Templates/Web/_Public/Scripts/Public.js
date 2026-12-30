@@ -1,15 +1,17 @@
 ﻿(function () {
     //加载主要的Css文件
-    $dom.load.css([
-        '/Utilities/ElementUi/index.css',
-        '/Utilities/styles/public.css',
-        $dom.path() + 'styles/public.css',
-        $dom.path() + 'styles/dropmenu.css',
-        '/Utilities/Fonts/icon.css',
-        '/Utilities/Fonts/SvgIcons/svg.css',
-    ], $dom.selfresource);
+    setTimeout(() => {
+        $dom.load.css([
+            '/Utilities/ElementUi/index.css',
+            '/Utilities/styles/public.css',
+            $dom.path() + 'styles/public.css',
+            $dom.path() + 'styles/dropmenu.css',
+            '/Utilities/Fonts/icon.css',
+            '/Utilities/Fonts/SvgIcons/svg.css',
+        ], $dom.selfresource);
+    }, 0);
     //加载相关组件
-    window.$components = function (f) {
+    window.$components = function (jsfile, f) {
         //电脑端拖动与手式拖动的js库,以及其它
         var arr2 = ['Sortable.min', 'vuedraggable.min', 'hammer.min', 'vue-touch'];
         for (var t in arr2) arr2[t] = '/Utilities/Scripts/' + arr2[t] + '.js';
@@ -22,7 +24,7 @@
         //mathjax，解析latex公式
         arr2.push('/Utilities/MathJax/tex-mml-chtml.js');
         arr2.push('/Utilities/MathJax/globalVariable.js');
-
+        arr2 = arr2.concat(jsfile);
         window.$dom.componentjs(arr2, f);
     };
     window.$customize_componentjs = function (jsfile) {
@@ -60,24 +62,24 @@
             return;
         }
         //如果参数没有按顺序传，自动调整，例如原本第一个是方法，第二个是资源路径，调用时写反了也可以
-        var func = null, jsfile = [];
-        for (let i = 0; i < arguments.length; i++) {
-            if (arguments[i].constructor === Function) func = arguments[i];
-            if (arguments[i] instanceof Array) {
-                for (let j = 0; j < arguments[i].length; j++)
-                    if (typeof arguments[i][j] === 'string') jsfile.push(arguments[i][j]);
+        let func = null, jsfile = [], cssfile = [];
+        for (const item of arguments) {
+            if (typeof item === 'function') { func ||= item; continue; }
+            for (const s of [].concat(item)) {
+                if (typeof s !== 'string') continue;
+                /\.js$/i.test(s) && jsfile.push(s);
+                /\.css$/i.test(s) && cssfile.push(s);
             }
-            if (typeof arguments[i] === 'string') jsfile.push(arguments[i]);
         }
+        $dom.load.css(cssfile);
         $dom.ready(function () {
-            //$dom.corejs(function () {
             $dom.ctrljs(function () {
-                $components(function () {
-                    window.$init_load(() => $dom.componentjs(window.$customize_componentjs(jsfile), func));
+                let jsfilearr = window.$customize_componentjs(jsfile);
+                window.$components(jsfilearr, function () {
+                    window.$init_load(func);
                     window.$init_func();
                 });
             });
-            //});
         });
     };
     //加载完成后的初始化方法
@@ -137,19 +139,45 @@
             });
         };
     };
-    //初始加载
-    window.$init_load = function (func) {
-        $api.bat(
-            $api.cache('Platform/PlatInfo:60'),
-            $api.get('Organization/Current')
-        ).then(([platinfo, org]) => {
-            //平台信息
+    // 初始加载
+    window.$init_load = async function (func) {
+        try {
+            const [platinfo, org, questypes] = await $api.bat(
+                $api.cache('Platform/PlatInfo:60'),
+                $api.get('Organization/Current'),
+                $api.cache('Question/Types:99999')      // 试题类型
+            );
+            // 平台信息
             window.platinfo = platinfo.data.result;
-            //机构信息与机构配置
+            // 机构信息与机构配置
             window.org = org.data.result;
             window.config = $api.organ(window.org).config;
             document.title += ' - ' + window.org.Org_PlatformName;
-        }).catch(err => console.error(err)).finally(() => func());
+            // 试题类型
+            window.questypes = questypes.data.result;
+        } catch (err) {
+            console.error('[init_load] 初始化失败:', err);
+        } finally {
+            if (func != null) func(window.org, window.platinfo, window.config, window.questypes);
+            //
+            window.$start_platinfo_refresh(50);
+        }
+    };
+    // 每 5 分钟刷新一次平台信息
+    window.$start_platinfo_refresh = function (intervalMs = 5) {
+        // 防止重复启动多个定时器
+        if (window.__platinfo_timer) clearInterval(window.__platinfo_timer);
+        const refresh = async () => {
+            try {
+                const platinfo = await $api.cache('Platform/PlatInfo:60');
+                window.platinfo = platinfo.data.result;
+
+            } catch (err) {
+                console.error('[platinfo_refresh] 刷新失败:', err);
+            }
+        };
+        window.__platinfo_timer = setInterval(refresh, intervalMs * 60 * 1000);
+        return window.__platinfo_timer;
     };
     //重构一些方法
     //页面跳转

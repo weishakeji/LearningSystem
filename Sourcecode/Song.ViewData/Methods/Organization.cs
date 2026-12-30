@@ -190,6 +190,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns></returns>
         [HttpPost]
+        [SignVerify]
         public Ett.Organization Current()
         {
             return _trans(Business.Do<IOrganization>().OrgCurrent());

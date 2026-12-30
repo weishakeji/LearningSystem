@@ -48,8 +48,10 @@ namespace Song.ViewData
             decimal.TryParse(HeadersParam(request.Headers, "Latitude"), out lat);
             Longitude = lng;
             Latitude = lat;
-            //请求标识
-            HTTP_Mark = HeadersParam(request.Headers, "X-Custom-Header");
+            //请求标识，与签名
+            HTTP_MARK = HeadersParam(request.Headers, "X-Custom-Header");
+            HTTP_Sign = HeadersParam(request.Headers, "X-Custom-Sign");
+            HTTP_Nonce = HeadersParam(request.Headers, "X-Custom-Nonce");
             Custom_METHOD = HeadersParam(request.Headers, "X-Custom-Method").ToUpper();
             if (!HTTP_METHOD.Equals("get", StringComparison.CurrentCultureIgnoreCase))
                 HTTP_METHOD = Custom_METHOD;
@@ -130,8 +132,10 @@ namespace Song.ViewData
             decimal.TryParse(HeadersParam(httprequest.Headers, "Latitude"), out lat);
             Longitude = lng;
             Latitude = lat;
-            //请求标识
-            HTTP_Mark = HeadersParam(httprequest.Headers, "X-Custom-Header");
+            //请求标识，与签名
+            HTTP_MARK = HeadersParam(httprequest.Headers, "X-Custom-Header");
+            HTTP_Sign = HeadersParam(httprequest.Headers, "X-Custom-Sign");
+            HTTP_Nonce = HeadersParam(httprequest.Headers, "X-Custom-Nonce");
             Custom_METHOD = HeadersParam(httprequest.Headers, "X-Custom-Method").ToUpper();
             if (!HTTP_METHOD.Equals("get", StringComparison.CurrentCultureIgnoreCase))
                 HTTP_METHOD = Custom_METHOD;

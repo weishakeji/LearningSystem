@@ -29,6 +29,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns></returns>
         [Cache(Expires = int.MaxValue)]
+        [SignVerify]
         public string[] Types()
         {
             if (_types == null)

@@ -916,7 +916,7 @@
                 }
             }
             window.$dom.load.js(jsfile, func);
-            window.$dom.load.css(cssfile);
+            setTimeout(() => { window.$dom.load.css(cssfile); }, 0);
         } else if (func != null) func();
     };
     //加载自身相关的js或css  

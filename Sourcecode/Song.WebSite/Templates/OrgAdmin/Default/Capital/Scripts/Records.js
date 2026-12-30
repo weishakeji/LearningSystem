@@ -2,6 +2,7 @@
     window.vapp = new Vue({
         el: '#vapp',
         data: {
+            org: {},
             form: {
                 orgid: -1,       //机构id
                 start: '',       //时间区间的开始时间
@@ -36,31 +37,19 @@
             moneystate: [{ value: '-1', label: '全部' },
             { value: '1', label: '成功' },
             { value: '2', label: '失败' }],
-          
+
             loadstate: {
                 init: false,        //初始化            
-                get:false,          //获取数据
+                get: false,          //获取数据
                 query: 0,        //查询              
                 del: false          //删除数据
-            },            
+            },
         },
         mounted: function () {
             var th = this;
-            th.loadstate.init = true;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    let result = req.data.result;
-                    th.form.orgid = result.Org_ID;
-                    th.handleCurrentChange();
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(err => {
-                alert('获取当前机构信息错误');
-                console.error(err);
-            }).finally(() => th.loadstate.init = false);
-
+            th.org = window.org;
+            th.form.orgid = th.org.Org_ID;
+            th.handleCurrentChange();
         },
         created: function () { },
         computed: {
@@ -74,7 +63,7 @@
                 for (let key in this.loadstate) {
                     if (this.loadstate.hasOwnProperty(key)
                         && this.loadstate[key])
-                    return true;
+                        return true;
                 }
                 return false;
             }

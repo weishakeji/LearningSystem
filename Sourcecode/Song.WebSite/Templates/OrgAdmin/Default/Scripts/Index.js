@@ -19,11 +19,7 @@ $ctrljs(function () {
             doc.setAttribute('oncontextmenu', "javascript:return false;");
         });
     });
-    //
-    $api.bat(
-        $api.cache('Platform/PlatInfo:60'),
-        $api.get('Organization/current')
-    ).then(([platinfo, org]) => {
+    window.$init_load(function (org, platinfo) {
         //皮肤设置,默认取第一个：'Admin2025', 'Education', 'win10', 'win7'
         window.$skins.setup('', function (skin) {
             if (skin == null) return;
@@ -32,9 +28,17 @@ $ctrljs(function () {
             $dom("#backgroup_iframe").attr("src", skin.bgpage);
         });
         //获取结果    
-        window.$loyout(platinfo.data.result, org.data.result);
+        window.$loyout(platinfo, org);
+    });
+    /*
+    //
+    $api.bat(
+        $api.cache('Platform/PlatInfo:60'),
+        $api.get('Organization/current')
+    ).then(([platinfo, org]) => {
+
     }).catch(err => console.error(err))
-        .finally(() => { });
+        .finally(() => { });*/
 });
 //设置头部标题
 window.$settitle = function (platinfo, org) {
@@ -172,7 +176,7 @@ window.$succeeded = function (result) {
     }).onmounted(function (s, e) { //加载数据源
         $api.get('ManageMenu/Menus:60').then(function (req) {
             if (req.data.success) {
-                let result = nodeconvert(req.data.result);            
+                let result = nodeconvert(req.data.result);
                 s.add(result[0].childs);
             } else throw req.data.message;
         }).catch(err => {

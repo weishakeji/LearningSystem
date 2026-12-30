@@ -80,7 +80,7 @@ namespace Song.ViewData
         public static object Exec(Letter letter, out bool success)
         {
             //基础校验
-            if (!"weishakeji".Equals(letter.HTTP_Mark, StringComparison.OrdinalIgnoreCase))
+            if (!"weishakeji".Equals(letter.HTTP_MARK, StringComparison.OrdinalIgnoreCase))
                 throw VExcept.System("The request mark is incorrect", 102);
             //是否验证调用接口的js所在页面host，是否与地址栏一致
             WeiSha.Core.RESTfulAPI apicheck = WeiSha.Core.RESTfulAPI.Get;
@@ -109,6 +109,8 @@ namespace Song.ViewData
 
             //2.获取要执行的方法，即$api.get("account/single")中的single
             MethodInfo method = getMethod(execObj.GetType(), letter);
+            //校验签名
+            SignVerifyAttribute.Verify(method, letter);
             //清除缓存
             if (letter.HTTP_METHOD.Equals("put", StringComparison.CurrentCultureIgnoreCase))
                 CacheAttribute.Remove(method, letter);

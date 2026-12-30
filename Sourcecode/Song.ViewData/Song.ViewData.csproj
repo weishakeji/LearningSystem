@@ -200,6 +200,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Attri\SQL\SQLValidatorAttribute.cs" />
+    <Compile Include="Attri\SignVerifyAttribute.cs" />
     <Compile Include="Attri\UploadAttribute.cs" />
     <Compile Include="Attri\CacheAttribute.cs" />
     <Compile Include="Attri\Client\MobileAttribute.cs" />

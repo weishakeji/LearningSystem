@@ -49,7 +49,7 @@ namespace Song.ViewData
                     if (string.IsNullOrWhiteSpace(s)) continue;
                     users.Add(s);
                 }
-                if (users.Count > 0) HTTP_Mark = users[0];
+                if (users.Count > 0) HTTP_MARK = users[0];
                 if (users.Count > 1 && !HTTP_METHOD.Equals("get", StringComparison.CurrentCultureIgnoreCase)) HTTP_METHOD = users[1].ToUpper();
                 if (users.Count > 2) ReturnType = users[2];
                 if (users.Count > 3 && string.IsNullOrWhiteSpace(WEB_PAGE)) WEB_PAGE = users[3];
@@ -113,7 +113,7 @@ namespace Song.ViewData
                     if (string.IsNullOrWhiteSpace(s)) continue;
                     users.Add(s);
                 }
-                if (users.Count > 0) HTTP_Mark = users[0];
+                if (users.Count > 0) HTTP_MARK = users[0];
                 if (users.Count > 1 && !HTTP_METHOD.Equals("get", StringComparison.CurrentCultureIgnoreCase)) HTTP_METHOD = users[1].ToUpper();
                 if (users.Count > 2) ReturnType = users[2];
                 if (users.Count > 3 && string.IsNullOrWhiteSpace(WEB_PAGE)) WEB_PAGE = users[3];

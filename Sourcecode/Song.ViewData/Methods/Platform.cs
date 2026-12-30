@@ -51,13 +51,21 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns></returns>
         [HttpGet]
+        [SignVerify]
         public JObject PlatInfo()
         {
             string title = Business.Do<ISystemPara>().GetValue("SystemName");
             string intro = Business.Do<ISystemPara>().GetValue("PlatInfo_intro");
-            JObject jo = new JObject();
+            JObject jo = new JObject();            
             jo.Add("title", title);
             jo.Add("intro", intro);
+            //发放签名
+            Letter letter = this.Letter;
+            string sign=SignVerifyAttribute.IssueSign(letter);
+            string nonce = SignVerifyAttribute.IssueNonce();
+            SignVerifyAttribute.Set(sign, nonce);
+            jo.Add("sign", sign);
+            jo.Add("nonce", nonce);
             return jo;
         }
         /// <summary>
@@ -70,17 +78,9 @@ namespace Song.ViewData.Methods
         [HttpPost]
         public bool PlatInfoUpdate(string title, string intro)
         {
-            try
-            {
-                Business.Do<ISystemPara>().Save("SystemName", title);
-                Business.Do<ISystemPara>().Save("PlatInfo_intro", intro);
-
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            Business.Do<ISystemPara>().Save("SystemName", title);
+            Business.Do<ISystemPara>().Save("PlatInfo_intro", intro);
+            return true;
         }
         /// <summary>
         /// 用户注册协议
@@ -154,18 +154,11 @@ namespace Song.ViewData.Methods
         [HttpPost]
         public bool MultiOrganUpdate(int multi)
         {
-            try
-            {
-                //是否启用多机构
-                Business.Do<ISystemPara>().Save("MultiOrgan", multi.ToString(), false);
-                //刷新全局参数
-                Business.Do<ISystemPara>().Refresh();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            //是否启用多机构
+            Business.Do<ISystemPara>().Save("MultiOrgan", multi.ToString(), false);
+            //刷新全局参数
+            Business.Do<ISystemPara>().Refresh();
+            return true;
         }
         /// <summary>
         /// 字体图标
@@ -325,15 +318,8 @@ namespace Song.ViewData.Methods
         [HtmlClear(Not = "val")]
         public bool ParamUpdate(string key, string val)
         {
-            try
-            {
-                Business.Do<ISystemPara>().Save(key, val);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            Business.Do<ISystemPara>().Save(key, val);
+            return true;
         }
         /// <summary>
         /// 修改系统参数
