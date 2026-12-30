@@ -1,25 +1,28 @@
 ﻿
 (function () {
     //加载主要的Css文件
-    $dom.load.css([
-        '/Utilities/Fonts/icon.css',
-        '/Utilities/Fonts/SvgIcons/svg.css',
-        '/Utilities/ElementUi/index.css',
-        '/Utilities/styles/public.css',
-        $dom.path() + 'styles/public.css',
-        //$dom.path() + 'styles/dropmenu.css',
-    ], $dom.selfresource);
+    setTimeout(() => {
+        $dom.load.css([
+            '/Utilities/Fonts/icon.css',
+            '/Utilities/Fonts/SvgIcons/svg.css',
+            '/Utilities/ElementUi/index.css',
+            '/Utilities/styles/public.css',
+            $dom.path() + 'styles/public.css',
+            //$dom.path() + 'styles/dropmenu.css',
+        ], $dom.selfresource);
+    }, 0);
     //加载相关组件
-    window.$components = function (f) {
+    window.$components = function (jsfile, f) {
         var arr2 = [];
         //加载ElementUI
         arr2.push('/Utilities/ElementUi/index.js');
         //加载Sortable拖动
         arr2.push('/Utilities/Scripts/Sortable.min.js');
         arr2.push('/Utilities/Scripts/vuedraggable.min.js');
+        arr2 = arr2.concat(jsfile);
         window.$dom.componentjs(arr2, f);
     };
-    //一些自定义组件
+    //一些自定义组件,只返回数组
     window.$customize_componentjs = function (jsfile) {
         let arr2 = [];
         let webpath = $dom.path();
@@ -49,6 +52,7 @@
         arr2.push('/Utilities/Components/date_range.js');
         return jsfile.concat(arr2);
     };
+    /*
     //加载组件所需的javascript文件
     window.$ctrljs = function (f) {
         $dom.corejs(function () {
@@ -56,7 +60,7 @@
             for (var t in arr) arr[t] = $dom.path() + 'Panel/Scripts/' + arr[t] + '.js';
             $dom.load.js(arr, f);
         }, ['/Utilities/Panel/Scripts/ctrls.js']);
-    };
+    };*/
     //加载必要的资源完成
     //f:加载完成要执行的方法
     //source:要加载的资源
@@ -74,10 +78,9 @@
         $dom.load.css(cssfile);
         $dom.ready(function () {
             $dom.corejs(function () {
-                window.$components(function () {
-                    let jsfilearr = window.$customize_componentjs(jsfile);
-                    window.$init_load(() => $dom.componentjs(jsfilearr, func));
-                    //$dom.componentjs(window.$customize_componentjs(jsfile), window.$init_load(func));
+                let jsfilearr = window.$customize_componentjs(jsfile);
+                window.$components(jsfilearr, function () {
+                    window.$init_load(func);
                     window.$init_func();
                 });
             });
@@ -135,21 +138,28 @@
             return txt.replace(regExp, (match, p1) => '<red>' + p1 + '</red>');
         };
     };
-    //初始加载
-    window.$init_load = function (func) {
-        $api.bat(
-            $api.cache('Platform/PlatInfo:60'),
-            $api.get('Organization/Current'),
-            $api.cache('Question/Types:99999')      //试题类型
-        ).then(([platinfo, org, questypes]) => {
-            //平台信息
+    // 初始加载
+    window.$init_load = async function (func) {
+        try {
+            const [platinfo, org, questypes] = await $api.bat(
+                $api.cache('Platform/PlatInfo:60'),
+                $api.get('Organization/Current'),
+                $api.cache('Question/Types:99999')      // 试题类型
+            );
+            // 平台信息
             window.platinfo = platinfo.data.result;
-            //机构信息与机构配置
+            // 机构信息与机构配置
             window.org = org.data.result;
             window.config = $api.organ(window.org).config;
             document.title += ' - ' + window.org.Org_PlatformName;
-            //试题类型
+            // 试题类型
             window.questypes = questypes.data.result;
-        }).catch(err => console.error(err)).finally(() => func());
+        } catch (err) {
+            console.error('[init_load] 初始化失败:', err);
+            // 可选：向上抛出或标记初始化失败状态，便于调用方感知
+            // window.__init_error = err;
+        } finally {
+            func();
+        }
     };
 })();

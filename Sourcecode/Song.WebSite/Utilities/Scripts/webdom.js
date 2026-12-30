@@ -756,7 +756,7 @@
     })();
     //加载css或js文件，并加调
     webdom.load = {
-        css: async function (src, callback, tagName) {
+        css: function (src, callback, tagName) {
             webdom.load.arraySync(function (one, i, c) {
                 //判断css文件是否存在，如果存在则不加载，主要用于组件的css加载
                 const exist = Array.from(document.querySelectorAll("link[type='text/css']")).some(link => {
@@ -927,14 +927,18 @@
             if (view != null && view.length > 0) {
                 var file = view.attr("view");
                 if (file.indexOf('/') > -1) file = file.substring(file.lastIndexOf('/'));
-                webdom.load.css([webdom.pagepath() + 'styles/' + file + '.css']);
-                webdom.load.js([webdom.pagepath() + 'Scripts/' + file + '.js']);
+                setTimeout(() => {
+                    webdom.load.css([webdom.pagepath() + 'styles/' + file + '.css']);
+                    webdom.load.js([webdom.pagepath() + 'Scripts/' + file + '.js']);
+                }, 0);
             } else {
                 let file = window.location.pathname;
                 if (file.indexOf('/') > -1) file = file.substring(file.lastIndexOf('/') + 1);
                 if (file.indexOf('.') > -1) file = file.substring(0, file.lastIndexOf('.'));
-                webdom.load.css(['styles/' + file + '.css']);
-                webdom.load.js(['Scripts/' + file + '.js']);
+                setTimeout(() => {
+                    webdom.load.css(['styles/' + file + '.css']);
+                    webdom.load.js(['Scripts/' + file + '.js']);
+                }, 0);
             }
         }
         //禁用鼠标右键菜单

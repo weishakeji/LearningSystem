@@ -1,6 +1,3 @@
-document.oncontextmenu = function () {
-    return false;
-}
 $ready(['../scripts/pagebox.js',
     '/Utilities/Components/upload-img.js'], function () {
 window.vapp = new Vue({

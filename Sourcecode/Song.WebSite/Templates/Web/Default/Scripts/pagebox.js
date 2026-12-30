@@ -685,7 +685,7 @@
         pbox.onload(function (s, e) {
             let doc = s.document();
             doc.document.oncontextmenu = function () {
-                return false
+                //return false
             };
         });
         pbox.onshown(function (s, e) {
