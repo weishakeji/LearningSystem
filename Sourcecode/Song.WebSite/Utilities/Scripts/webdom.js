@@ -739,48 +739,24 @@
             }
         }
     };
-    webdom.ready = (function () { //这个函数返回whenReady()函数
-        var funcs = []; //当获得事件时，要运行的函数
-        var ready = false; //当触发事件处理程序时,切换为true
-
-        //当文档就绪时,调用事件处理程序
-        function handler(e) {
-            if (ready) return; //确保事件处理程序只完整运行一次
-            //如果发生onreadystatechange事件，但其状态不是complete的话,那么文档尚未准备好
-            if (e.type === 'onreadystatechange' && document.readyState !== 'complete') {
-                return;
-            }
-            //运行所有注册函数
-            //注意每次都要计算funcs.length
-            //以防这些函数的调用可能会导致注册更多的函数
-            for (var i = 0; i < funcs.length; i++) {
-                funcs[i].call(document);
-            }
-            //事件处理函数完整执行,切换ready状态, 并移除所有函数
+    webdom.ready = (function () {
+        var funcs = [], ready = false;
+        function handler() {
+            if (ready) return;
             ready = true;
+            funcs.forEach(function (fn) { fn.call(document); });
             funcs = null;
         }
-        //为接收到的任何事件注册处理程序
-        if (document.addEventListener) {
+        if (document.readyState === 'loading')
             document.addEventListener('DOMContentLoaded', handler, false);
-            document.addEventListener('readystatechange', handler, false); //IE9+
-            window.addEventListener('load', handler, false);
-        } else if (document.attachEvent) {
-            document.attachEvent('onreadystatechange', handler);
-            window.attachEvent('onload', handler);
-        }
-        //返回whenReady()函数
+        else handler();
         return function whenReady(fn) {
-            if (ready) {
-                fn.call(document);
-            } else {
-                funcs.push(fn);
-            }
-        }
+            ready ? fn.call(document) : funcs.push(fn);
+        };
     })();
     //加载css或js文件，并加调
     webdom.load = {
-        css: function (src, callback, tagName) {
+        css: async function (src, callback, tagName) {
             webdom.load.arraySync(function (one, i, c) {
                 //判断css文件是否存在，如果存在则不加载，主要用于组件的css加载
                 const exist = Array.from(document.querySelectorAll("link[type='text/css']")).some(link => {
@@ -895,9 +871,8 @@
         let template = webdom('meta[device]');
         return template.attr("device");
     };
-    //加载核心库的javascript文件
-    //func:加载完成后的方法
-    webdom.corejs = function (func, jsfile) {
+    //核心库的js文件
+    webdom.corejsfile = function () {
         //要加载的js 
         let arr = ['vue.min', 'polyfill.min', 'axios_min',
             'api',      //axios封装
@@ -905,6 +880,12 @@
             'position'  //获取GPS定位数据
         ];
         for (let t in arr) arr[t] = '/Utilities/Scripts/' + arr[t] + '.js';
+        return arr;
+    };
+    //加载核心库的javascript文件
+    //func:加载完成后的方法
+    webdom.corejs = function (func, jsfile) {
+        let arr = this.corejsfile();
         //附加js文件
         if (jsfile != null) {
             if (jsfile instanceof Array) arr = arr.concat(jsfile);
@@ -939,7 +920,7 @@
         } else if (func != null) func();
     };
     //加载自身相关的js或css  
-    webdom.selfresource = function () {
+    webdom.selfresource = async function () {
         //head 标签有resource属性,则加载自身相关的css和js
         if (webdom('head[resource]').length > 0) {
             var view = webdom('meta[view]');

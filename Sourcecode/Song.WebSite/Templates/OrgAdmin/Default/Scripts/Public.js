@@ -61,25 +61,22 @@
     //f:加载完成要执行的方法
     //source:要加载的资源
     window.$ready = function (f, source) {
-       //如果参数没有按顺序传，自动调整，例如原本第一个是方法，第二个是资源路径，调用时写反了也可以
-        var func = null, jsfile = [], cssfile = [];
-        func = Array.from(arguments).find(v => typeof v === 'function') || null;
-        //加载js与css
-        for (let i = 0; i < arguments.length; i++) {
-            const item = arguments[i];
-            if (typeof item === 'string') {
-                if (/\.js$/i.test(item)) jsfile.push(item);
-                if (/\.css$/i.test(item)) cssfile.push(item);
-            } else if (Array.isArray(item)) {
-                jsfile.push(...item.filter(s => /\.js$/i.test(s)));
-                cssfile.push(...item.filter(s => /\.css$/i.test(s)));
+        //如果参数没有按顺序传，自动调整，例如原本第一个是方法，第二个是资源路径，调用时写反了也可以
+        let func = null, jsfile = [], cssfile = [];
+        for (const item of arguments) {
+            if (typeof item === 'function') { func ||= item; continue; }
+            for (const s of [].concat(item)) {
+                if (typeof s !== 'string') continue;
+                /\.js$/i.test(s) && jsfile.push(s);
+                /\.css$/i.test(s) && cssfile.push(s);
             }
         }
         $dom.load.css(cssfile);
         $dom.ready(function () {
             $dom.corejs(function () {
-                $components(function () {
-                    window.$init_load(() => $dom.componentjs(window.$customize_componentjs(jsfile), func));
+                window.$components(function () {
+                    let jsfilearr = window.$customize_componentjs(jsfile);
+                    window.$init_load(() => $dom.componentjs(jsfilearr, func));
                     //$dom.componentjs(window.$customize_componentjs(jsfile), window.$init_load(func));
                     window.$init_func();
                 });
@@ -87,7 +84,7 @@
         });
     };
     //加载完成后的初始化方法
-    window.$init_func = function () {
+    window.$init_func = async function () {
         //设置ElementUI的一些参数
         Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
         /*
