@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using WeiSha.Core;
 
 namespace Song.ViewData
 {
@@ -60,7 +61,7 @@ namespace Song.ViewData
             Success = true;
             State = 1;
             DateTime = DateTime.Now;
-            Timestamp = (long)(DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1))).TotalMilliseconds; 
+            Timestamp = DateTime.TimeStamp();           
         }       
     }
 }

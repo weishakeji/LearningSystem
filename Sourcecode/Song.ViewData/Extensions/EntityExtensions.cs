@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using WeiSha.Data;
+using WeiSha.Core;
 
 namespace Song.ViewData
 {
@@ -19,7 +20,7 @@ namespace Song.ViewData
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public static JObject ToJObject(this Entity entity)
+        public static JObject ToJObject(this WeiSha.Data.Entity entity)
         {
             return ToJObject(entity, null, null);
         }
@@ -30,7 +31,7 @@ namespace Song.ViewData
         /// <param name="only">仅输出指定的属性，用逗号分隔，注意大小写</param>
         /// <param name="wipe">限定不输出的属性，用逗号分隔，注意大小写</param>
         /// <returns></returns>
-        public static JObject ToJObject(this Entity entity,string only, string wipe)
+        public static JObject ToJObject(this WeiSha.Data.Entity entity,string only, string wipe)
         {
             return ToJObject(entity, only, wipe, null);
         }
@@ -42,7 +43,7 @@ namespace Song.ViewData
         /// <param name="wipe">限定不输出的属性，用逗号分隔，注意大小写</param>
         /// <param name="addParas">要增加的输出项</param>
         /// <returns></returns>
-        public static JObject ToJObject(this Entity entity,string only, string wipe, Dictionary<string, object> addParas)
+        public static JObject ToJObject(this WeiSha.Data.Entity entity,string only, string wipe, Dictionary<string, object> addParas)
         {
             string[] onlyArr = null, wipeArr = null;
             if (!string.IsNullOrWhiteSpace(only)) onlyArr = only.Split(',');
@@ -103,9 +104,8 @@ namespace Song.ViewData
             {
                 case "DateTime":
                     System.DateTime time = System.DateTime.Now;
-                    if (value != null) time = Convert.ToDateTime(value);
-                    System.DateTime startTime = TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1)); // 当地时区
-                    long timeStamp = (long)(time - startTime).TotalMilliseconds; // 相差毫秒数
+                    if (value != null) time = Convert.ToDateTime(value);                
+                    long timeStamp = time.TimeStamp(); // 相差毫秒数
                     if (dateeval)
                     {   
                         //将C#时间转换成JS时间字符串                       

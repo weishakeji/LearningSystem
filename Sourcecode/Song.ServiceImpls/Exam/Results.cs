@@ -274,20 +274,7 @@ namespace Song.ServiceImpls.Exam
            
             if (isbase64) xn.AttrEncryptForBase64();
             return doc;
-        }
-   
-        /// <summary>
-        /// 将时间对象转为毫秒数（长整型）
-        /// </summary>
-        /// <param name="time"></param>
-        /// <returns></returns>
-        private long _handleTime(DateTime time)
-        {
-            System.DateTime startTime = TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1)); // 当地时区
-            long timeStamp = (long)(time - startTime).TotalMilliseconds; // 相差毫秒数
-            return timeStamp;
-        }
-        
+        }        
         #endregion
 
         #region 生成考试成绩

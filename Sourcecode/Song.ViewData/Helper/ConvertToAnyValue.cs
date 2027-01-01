@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Data.HashFunction;
 using System.Data.HashFunction.FNV;
 using System.Data.HashFunction;
+using WeiSha.Core;
 
 namespace Song.ViewData.Helper
 {
@@ -229,61 +230,8 @@ namespace Song.ViewData.Helper
         {
             get
             {
-                if (_paravlue == null) return null;
-                try
-                {
-                    if (_paravlue is long)
-                    {
-                        long jsTimeStamp = 0;
-                        long.TryParse(_paravlue.ToString(), out jsTimeStamp);
-                        System.DateTime startTime = TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1)); // 当地时区
-                        DateTime dt = startTime.AddMilliseconds(jsTimeStamp);
-                        return dt;
-                    }
-                    else
-                    {
-                        return System.Convert.ToDateTime(_paravlue);
-                    }
-                }
-                catch
-                {
-                    string t = _paravlue.ToString();
-                    //将非数字字符全部换成-
-                    foreach (char c in t)
-                        t += c >= 48 && c <= 57 ? c : '-';
-                    string str = t;
-                    //如果有多个-连惯，则换成一个
-                    Regex re = new Regex(@"\-{1,}", RegexOptions.IgnorePatternWhitespace);
-                    str = re.Replace(str, "-");
-                    //如果前后有-，则去除
-                    re = new Regex(@"^\-{1,}(\w)", RegexOptions.IgnorePatternWhitespace);
-                    str = re.Replace(str, "$1");
-                    re = new Regex(@"(\w)\-{1,}$", RegexOptions.IgnorePatternWhitespace);
-                    str = re.Replace(str, "$1");
-                    //如果年份为两位数，则补足四位，多于四位则取前四位
-                    string year;
-                    if (str.IndexOf('-') > -1)
-                    {
-                        year = str.Substring(0, str.IndexOf('-'));
-                        year = year.Length == 1 ? "0" + year : year;
-                        year = year.Length == 2 ? "19" + year : year;
-                        year = year.Length > 4 ? year.Substring(0, 4) :
-                        year; str = year + "-" + str.Substring(str.IndexOf('-') + 1);
-                    }
-                    else
-                    {
-                        str += "-1-1";
-                    }
-                    try
-                    {
-                        return System.Convert.ToDateTime(str);
-                    }
-                    catch
-                    {
-                        return null;
-                    }
-                }
-                
+                if (_paravlue == null || string.IsNullOrWhiteSpace(_paravlue.ToString())) return null;
+                return _paravlue.ToString().ToDateTime();
             }
         }
         /// <summary>
@@ -458,16 +406,14 @@ namespace Song.ViewData.Helper
             }
         }
         /// <summary>
-        /// JavaScript时间戳：是指格林威治时间1970年01月01日00时00分00秒(北京时间1970年01月01日08时00分00秒)起至现在的总毫秒数。
+        /// JavaScript时间戳
         /// </summary>
         public long TimeStamp
         {
             get
             {
-                System.DateTime time = this.DateTime ?? System.DateTime.Now;
-                System.DateTime startTime = TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1)); // 当地时区
-                long timeStamp = (long)(time - startTime).TotalMilliseconds; // 相差毫秒数
-                return timeStamp;
+                System.DateTime time = this.DateTime ?? System.DateTime.Now;               
+                return time.TimeStamp();
             }
         }
         /// <summary>

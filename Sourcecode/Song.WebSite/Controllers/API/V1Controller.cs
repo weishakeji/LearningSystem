@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -13,7 +13,7 @@ using System.Text;
 namespace Song.WebSite.Controllers
 {
     /// <summary>
-    /// apiæ¥å£è°ƒç”¨ï¼Œ1.0ç‰ˆæœ¬
+    /// api½Ó¿Úµ÷ÓÃ£¬1.0°æ±¾
     /// </summary>
     public class V1Controller : ApiController
     {
@@ -63,11 +63,22 @@ namespace Song.WebSite.Controllers
         }
         private string GetInfo(string id)
         {
-            Song.ViewData.Letter letter = new Song.ViewData.Letter_v1(this.Request);
-            DataResult result = Song.ViewData.ExecuteMethod.ExecToResult(letter);
-            string data = letter.ReturnType == "xml" ? result.ToXml() : result.ToJson();
-            if (!letter.Encrypt) return data;
-            return WeiSha.Core.DataConvert.EncryptForBase64(data);
+            Song.ViewData.Letter letter = null;
+            try
+            {
+                letter = new Song.ViewData.Letter_v1(this.Request);
+                DataResult result = Song.ViewData.ExecuteMethod.ExecToResult(letter);
+                string data = letter.ReturnType == "xml" ? result.ToXml() : result.ToJson();
+                if (!letter.Encrypt) return data;
+                return WeiSha.Core.DataConvert.EncryptForBase64(data);
+            }
+            catch (Exception ex)
+            {
+                //½Ó¿ÚÄÚ²¿Òì³£Ò»ÂÉ×ª³ÉJSON·µ»Ø£¨º¬Òì³£ĞÅÏ¢Óë¶ÑÕ»£©£¬²»ÔÙÏòÍâÅ×³ÉIISµÄ500´íÎóÒ³Ãæ
+                //¼ÇÂ¼ÈÕÖ¾£¬Ê§°Ü²»Ó°ÏìÒì³£ĞÅÏ¢µÄ·µ»Ø
+                try { Song.ViewData.Helper.Logs.Error(letter, ex); } catch { }
+                return ApiExceptionHandler.ToData(this.Request, ex);
+            }
         }
     }
 }

@@ -875,11 +875,7 @@ namespace Song.ViewData.Methods
                 if (currJo.HasValues)
                 {
                     string time = currJo["time"].ToString();
-                    if (time.IndexOf(".") > -1) time = time.Substring(0, time.LastIndexOf("."));
-                    long timeTricks;
-                    long.TryParse(time, out timeTricks);
-                    timeTricks = new DateTime(1970, 1, 1).Ticks + timeTricks * 10000;
-                    DateTime last = new DateTime(timeTricks);
+                    DateTime last = time.ToDateTime();
                 }
             }
             new System.Threading.Tasks.Task(() =>

@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using WeiSha.Core;
 
 namespace Song.ViewData
 {
@@ -434,16 +435,8 @@ namespace Song.ViewData
                     {
                         switch (pi.PropertyType.Name)
                         {
-                            case "DateTime":
-                                if (val == null || string.IsNullOrWhiteSpace(val.ToString()))
-                                {
-                                    piValue = DateTime.Now;
-                                    break;
-                                }
-                                DateTime dt = TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-                                long lTime = long.Parse(val + "0000");
-                                TimeSpan toNow = new TimeSpan(lTime);
-                                piValue = dt.Add(toNow);
+                            case "DateTime":  
+                                piValue = val.ToDateTime();
                                 break;
                             default:
                                 piValue = System.Convert.ChangeType(val, pi.PropertyType);

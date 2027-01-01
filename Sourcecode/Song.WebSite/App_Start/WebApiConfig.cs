@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
@@ -10,13 +10,16 @@ namespace Song.WebSite
         public static void Register(HttpConfiguration config)
         {
             
+            //×¢²áÈ«¾ÖÒì³£¹ıÂËÆ÷£º½Ó¿ÚµÄÎ´²¶»ñÒì³£Í³Ò»·µ»ØJSON£¨º¬Òì³£ĞÅÏ¢Óë¶ÑÕ»£©£¬±ÜÃâ·µ»Ø500´íÎóÒ³Ãæ
+            config.Filters.Add(new ApiExceptionFilterAttribute());
+
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
                 routeTemplate: "api/{controller}/{classname}/{act}/{id}",
                 defaults: new { id = RouteParameter.Optional }
             );
             GlobalConfiguration.Configuration.Formatters.XmlFormatter.SupportedMediaTypes.Clear();
-            // ä¸‹é¢è¿™å¥å¯çœç•¥
+            // ÏÂÃæÕâ¾ä¿ÉÊ¡ÂÔ
             GlobalConfiguration.Configuration.Formatters.JsonFormatter.MediaTypeMappings.Add(
                 new System.Net.Http.Formatting.QueryStringMapping("datatype", "json", "application/json"));
         }

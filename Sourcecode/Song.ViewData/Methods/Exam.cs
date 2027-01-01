@@ -437,15 +437,9 @@ namespace Song.ViewData.Methods
                     XmlDocument resXml = new XmlDocument();
                     resXml.LoadXml(exr.Exr_Results, false);
                     XmlNode xn = resXml.LastChild;
-                    //考试的开始与结束时间，防止学员刷新考试界面，导致时间重置
-                    long lbegin, lover;
-                    long.TryParse(xn.Attributes["begin"] != null ? xn.Attributes["begin"].Value : "0", out lbegin);
-                    long.TryParse(xn.Attributes["overtime"] != null ? xn.Attributes["overtime"].Value : "0", out lover);
-                    lbegin = lbegin * 10000;
-                    lover = lover * 10000;
-                    DateTime dtStart = TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-                    DateTime beginTime = dtStart.Add(new TimeSpan(lbegin));
-                    overTime = dtStart.Add(new TimeSpan(lover));    //得到转换后的结束时间
+                    //考试的开始与结束时间，防止学员刷新考试界面，导致时间重置                   
+                    DateTime beginTime = xn.GetAttr<DateTime>("begin");
+                    overTime = xn.GetAttr<DateTime>("overtime");    
                     startTime = exam.Exam_Date <= beginTime ? beginTime : exam.Exam_Date;        //开始时间
                     isOver = DateTime.Now > overTime;
                     isSubmit = DateTime.Now > overTime || DateTime.Now > exr.Exr_OverTime || exr.Exr_IsSubmit; //是否交卷
@@ -453,8 +447,8 @@ namespace Song.ViewData.Methods
             }
             jo.Add("isstart", isStart);
             jo.Add("isover", isOver);
-            jo.Add("startTime", WeiSha.Core.Server.getTime(startTime));
-            jo.Add("overTime", WeiSha.Core.Server.getTime(overTime));
+            jo.Add("startTime", startTime.TimeStamp());
+            jo.Add("overTime", overTime.TimeStamp());
             jo.Add("issubmit", isSubmit);
             //正在考试
             bool doing = startTime <= DateTime.Now && overTime > DateTime.Now && !isSubmit;
@@ -601,11 +595,6 @@ namespace Song.ViewData.Methods
             XmlNode xn = getAttrBase64(resXml.SelectSingleNode("results"));
             //试卷id，考试id      
             long examid = xn.GetAttr<long>("examid");
-
-            DateTime dtStart = TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-            ////考试开始时间,结束时间
-            //DateTime beginTime = xn.Attributes["begin"]?.Value?.ConvertNullable<DateTime>() ?? dtStart;
-            //DateTime overTime = xn.Attributes["overtime"]?.Value?.ConvertNullable<DateTime>() ?? dtStart;           
 
             //提交方式，1为自动提交，2为交卷
             int patter = xn.GetAttr<int>("patter", 1);
@@ -1029,6 +1018,7 @@ namespace Song.ViewData.Methods
         /// <param name="examid">考试主题的id</param>
         /// <param name="sort">分组id</param>
         /// <returns></returns>
+        [Admin,Teacher]
         public DataTable Results(long examid,int sort)
         {
             DataTable dt = null;    //数据源  
@@ -1091,7 +1081,7 @@ namespace Song.ViewData.Methods
         /// <param name="tpid">试卷id</param>
         /// <param name="stid">学员id</param>
         /// <returns></returns>
-        public ExamResults Result(long examid,long  tpid,int stid)
+        public ExamResults Result(long examid, long tpid, int stid)
         {
             Song.Entities.ExamResults exr = Business.Do<IExamination>().ResultForCache(examid, tpid, stid);
             //if(exr==null) exr= Business.Do<IExamination>().ResultSingle(examid, tpid, stid);
@@ -1105,6 +1095,7 @@ namespace Song.ViewData.Methods
         /// <returns>"examid":场次id,"acid":学员id,"score":得分,如果没有考试，返回-1,"testpaper":试题id,"exrid":成绩记录的id,</returns>
         public JObject ResultScore(int acid, long examid)
         {
+            if (acid <= 0 || examid <= 0) return null;
             JObject jo = new JObject();
             jo.Add("examid",examid.ToString());
             jo.Add("acid", acid.ToString());
@@ -1170,12 +1161,7 @@ namespace Song.ViewData.Methods
                 if (result != null && !string.IsNullOrWhiteSpace(result.Exr_Results))
                 {
                     XmlNode xn = resXml.LastChild;
-                    //考试的开始与结束时间，防止学员刷新考试界面，导致时间重置
-                    long lover;
-                    long.TryParse(xn.Attributes["overtime"] != null ? xn.Attributes["overtime"].Value : "0", out lover);
-                    lover = lover * 10000;
-                    DateTime dtStart = TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-                    DateTime overTime = dtStart.Add(new TimeSpan(lover));    //得到转换后的结束时间
+                    DateTime overTime = xn.GetAttr<DateTime>("overtime");    //得到转换后的结束时间
                     isOver = DateTime.Now > overTime;                    
                 }
             }
@@ -1200,6 +1186,7 @@ namespace Song.ViewData.Methods
         [Admin,Teacher]
         public ListResult Result4Exam(long examid, string name, string idcard, long stsid, float min, float max, bool? manual, int size, int index)
         {
+            if (examid <= 0) return null;
             int count;
             List<ExamResults> datas = Business.Do<IExamination>().ResultsPager(examid, name, idcard, stsid, min, max, manual, size, index, out count);
             ListResult result = new ListResult(datas);
@@ -1220,8 +1207,9 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         public ListResult Result4Student(int acid, int orgid, long sbjid, string search, int size, int index)
         {
+            if (acid <= 0) return null;
             int count;
-            List<ExamResults> datas = null;
+            List<ExamResults> datas = null;           
             datas = Business.Do<IExamination>().GetAttendPager(acid, sbjid, orgid, search, size, index, out count);
             ListResult result = new ListResult(datas);
             result.Index = index;
@@ -1327,6 +1315,7 @@ namespace Song.ViewData.Methods
         [Admin]
         public JObject ResultAbsenceBatchScore(long examid, int minScore, int maxScore, DateTime minTime, DateTime maxTime, int minSpan, int maxSpan)
         {
+            if (examid <= 0) return null;
             var task= Business.Do<IExamination>().ResultAbsenceBatchScore(examid, minScore, maxScore, minTime, maxTime, minSpan, maxSpan);
             JObject jo = new JObject();
             jo.Add("total",task.Item1);

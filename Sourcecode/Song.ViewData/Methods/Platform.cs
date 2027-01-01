@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -20,14 +20,14 @@ using WeiSha.Core;
 namespace Song.ViewData.Methods
 {
     /// <summary>
-    /// å¹³å°å‚æ•°
+    /// Æ½Ì¨²ÎÊı
     /// </summary>
     [HttpPut, HttpGet,HttpPost]
     public class Platform : ViewMethod, IViewAPI
     {
-        #region å¹³å°ä¿¡æ¯
+        #region Æ½Ì¨ĞÅÏ¢
         /// <summary>
-        /// å…¬å¸äº§å“ç‰ˆæœ¬
+        /// ¹«Ë¾²úÆ·°æ±¾
         /// </summary>
         /// <returns></returns>
         [HttpGet]
@@ -37,7 +37,7 @@ namespace Song.ViewData.Methods
             return WeiSha.Core.Request.EditionsChinese();
         }
         /// <summary>
-        /// å…¬å¸äº§å“ç‰ˆæœ¬
+        /// ¹«Ë¾²úÆ·°æ±¾
         /// </summary>
         /// <returns></returns>
         [HttpGet]
@@ -47,7 +47,7 @@ namespace Song.ViewData.Methods
             return WeiSha.Core.Request.Editions();
         }
         /// <summary>
-        /// å¹³å°ä¿¡æ¯
+        /// Æ½Ì¨ĞÅÏ¢
         /// </summary>
         /// <returns></returns>
         [HttpGet]
@@ -59,7 +59,7 @@ namespace Song.ViewData.Methods
             JObject jo = new JObject();            
             jo.Add("title", title);
             jo.Add("intro", intro);
-            //å‘æ”¾ç­¾å
+            //·¢·ÅÇ©Ãû
             Letter letter = this.Letter;
             string sign=SignVerifyAttribute.IssueSign(letter);
             string nonce = SignVerifyAttribute.IssueNonce();
@@ -69,7 +69,7 @@ namespace Song.ViewData.Methods
             return jo;
         }
         /// <summary>
-        /// ä¿å­˜å¹³å°ä¿¡æ¯
+        /// ±£´æÆ½Ì¨ĞÅÏ¢
         /// </summary>
         /// <param name="title"></param>
         /// <param name="intro"></param>
@@ -83,7 +83,7 @@ namespace Song.ViewData.Methods
             return true;
         }
         /// <summary>
-        /// ç”¨æˆ·æ³¨å†Œåè®®
+        /// ÓÃ»§×¢²áĞ­Òé
         /// </summary>
         /// <returns></returns>
         [HttpGet]
@@ -93,7 +93,7 @@ namespace Song.ViewData.Methods
             return Business.Do<IAccounts>().RegAgreement();
         }
         /// <summary>
-        /// æˆæƒçš„å•†ä¸šç‰ˆæœ¬çš„è¯¦ç»†ä¿¡æ¯
+        /// ÊÚÈ¨µÄÉÌÒµ°æ±¾µÄÏêÏ¸ĞÅÏ¢
         /// </summary>
         /// <returns></returns>
         public WeiSha.Core.License Edition()
@@ -102,14 +102,14 @@ namespace Song.ViewData.Methods
             return lic;
         }
         /// <summary>
-        /// ç‰ˆæœ¬ä¿¡æ¯ï¼Œæ¥è‡ªSong.WebSite.dllæ–‡ä»¶çš„ç¼–è¯‘ä¿¡æ¯
+        /// °æ±¾ĞÅÏ¢£¬À´×ÔSong.WebSite.dllÎÄ¼şµÄ±àÒëĞÅÏ¢
         /// </summary>
         /// <returns></returns>
         [HttpGet]
         [Cache(Expires = int.MaxValue)]
         public JObject Version() => Business.Do<ISystemPara>().VersionDetail();
         /// <summary>
-        /// ä¸»åŸŸï¼Œæ¥è‡ªdb.configä¸­çš„è®¾ç½®
+        /// Ö÷Óò£¬À´×Ôdb.configÖĞµÄÉèÖÃ
         /// </summary>
         /// <returns></returns>
         [HttpGet]
@@ -118,7 +118,7 @@ namespace Song.ViewData.Methods
             return WeiSha.Core.Server.MainName;
         }
         /// <summary>
-        /// ç½‘ç«™çš„ç«¯å£å·
+        /// ÍøÕ¾µÄ¶Ë¿ÚºÅ
         /// </summary>
         /// <returns></returns>
         [HttpGet]
@@ -127,43 +127,45 @@ namespace Song.ViewData.Methods
             return WeiSha.Core.Server.Port;
         }
         /// <summary>
-        /// æœåŠ¡å™¨ç«¯çš„æ—¶é—´ï¼Œç”¨äºè€ƒè¯•ç­‰åœºæ™¯ï¼Œä¿æŒæ‰€æœ‰å­¦å‘˜è·¨æ—¶åŒºæ—¶é—´åŒæ­¥
+        /// ·şÎñÆ÷¶ËµÄÊ±¼ä£¬ÓÃÓÚ¿¼ÊÔµÈ³¡¾°£¬±£³ÖËùÓĞÑ§Ô±¿çÊ±ÇøÊ±¼äÍ¬²½
         /// </summary>
-        /// <returns>æ—¶é—´æˆ³ï¼Œå®¢æˆ·ç«¯é€šè¿‡eval('new ' + eval('/Date({$servertime})/').source)è½¬ä¸ºæœ¬åœ°æ—¶é—´</returns>
+        /// <returns>Ê±¼ä´Á£¬¿Í»§¶ËÍ¨¹ıeval('new ' + eval('/Date({$servertime})/').source)×ªÎª±¾µØÊ±¼ä</returns>
         [HttpGet, HttpPost]
         public long ServerTime()
         {
-            return WeiSha.Core.Server.getTime();
+            // ĞÂ°æ WeiSha.Core(2.0.9862.26374) ÒÑÒÆ³ı Server.getTime()£¬´Ë´¦°´ÆäÔ­ÊµÏÖµÈ¼ÛÒÆÖ²£¬
+            // ·µ»Ø Unix ºÁÃëÊ±¼ä´Á£¨Ô­ÊµÏÖ£ºDateTime.Now - ToLocalTime(new DateTime(1970,1,1))£©
+            return (long)(DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1))).TotalMilliseconds;
         }       
         /// <summary>
-        /// æ˜¯å¦æ”¯æŒå¤šæœºæ„
+        /// ÊÇ·ñÖ§³Ö¶à»ú¹¹
         /// </summary>
-        /// <returns>0ä¸ºå¯ç”¨å¤šæœºæ„ï¼Œ1ä¸ºå•æœºæ„</returns>
+        /// <returns>0ÎªÆôÓÃ¶à»ú¹¹£¬1Îªµ¥»ú¹¹</returns>
         [HttpGet]
         public int MultiOrgan()
         {
-            //æ˜¯å¦å¯ç”¨å¤šæœºæ„ï¼Œé»˜è®¤å¯ç”¨
+            //ÊÇ·ñÆôÓÃ¶à»ú¹¹£¬Ä¬ÈÏÆôÓÃ
             return Business.Do<ISystemPara>()["MultiOrgan"].Int32 ?? 0;
         }
         /// <summary>
-        ///  è®¾ç½®æ˜¯å¦æ”¯æŒå¤šæœºæ„
+        ///  ÉèÖÃÊÇ·ñÖ§³Ö¶à»ú¹¹
         /// </summary>
-        /// <param name="multi">0ä¸ºå¯ç”¨å¤šæœºæ„ï¼Œ1ä¸ºå•æœºæ„</param>
+        /// <param name="multi">0ÎªÆôÓÃ¶à»ú¹¹£¬1Îªµ¥»ú¹¹</param>
         /// <returns></returns>
         [SuperAdmin]
         [HttpPost]
         public bool MultiOrganUpdate(int multi)
         {
-            //æ˜¯å¦å¯ç”¨å¤šæœºæ„
+            //ÊÇ·ñÆôÓÃ¶à»ú¹¹
             Business.Do<ISystemPara>().Save("MultiOrgan", multi.ToString(), false);
-            //åˆ·æ–°å…¨å±€å‚æ•°
+            //Ë¢ĞÂÈ«¾Ö²ÎÊı
             Business.Do<ISystemPara>().Refresh();
             return true;
         }
         /// <summary>
-        /// å­—ä½“å›¾æ ‡
+        /// ×ÖÌåÍ¼±ê
         /// </summary>
-        /// <returns>iconfontå›¾æ ‡åº“çš„ç¼–ç ï¼Œä¸å¸¦è¯´æ˜</returns>
+        /// <returns>iconfontÍ¼±ê¿âµÄ±àÂë£¬²»´øËµÃ÷</returns>
         [HttpGet]
         [Cache(Expires = 60 * 24 * 30)]
         public string[] IconFonts()
@@ -181,9 +183,9 @@ namespace Song.ViewData.Methods
             return list.ToArray();
         }
         /// <summary>
-        /// å­—ä½“å›¾æ ‡
+        /// ×ÖÌåÍ¼±ê
         /// </summary>
-        /// <returns>iconfontå›¾æ ‡åº“çš„ç¼–ç ,å¸¦è¯´æ˜</returns>
+        /// <returns>iconfontÍ¼±ê¿âµÄ±àÂë,´øËµÃ÷</returns>
         [HttpGet]
         [Cache(Expires = 60 * 24 * 30)]
         public JArray IconJson()
@@ -210,7 +212,7 @@ namespace Song.ViewData.Methods
             return arr;
         }
         /// <summary>
-        /// è·å–åœ°å€çš„gpsåæ ‡,å·²ç»å¼ƒç”¨ï¼Œå¯ä»¥ç”¨å‰ç«¯Jså®ç°
+        /// »ñÈ¡µØÖ·µÄgps×ø±ê,ÒÑ¾­ÆúÓÃ£¬¿ÉÒÔÓÃÇ°¶ËJsÊµÏÖ
         /// </summary>
         /// <param name="address"></param>
         /// <returns></returns>
@@ -224,7 +226,7 @@ namespace Song.ViewData.Methods
             return dic;
         }
         /// <summary>
-        /// é€šè¿‡IPåœ°å€è®¡ç®—ä½ç½®
+        /// Í¨¹ıIPµØÖ·¼ÆËãÎ»ÖÃ
         /// </summary>
         /// <param name="ip"></param>
         /// <returns></returns>
@@ -233,9 +235,9 @@ namespace Song.ViewData.Methods
             return new WeiSha.Core.Param.Method.Position(ip);
         }
         /// <summary>
-        /// ä¸Šä¼ æ–‡ä»¶çš„è·¯å¾„
+        /// ÉÏ´«ÎÄ¼şµÄÂ·¾¶
         /// </summary>
-        /// <param name="key">æ¥è‡ªweb.configä¸­Uploadçš„keyå€¼</param>
+        /// <param name="key">À´×Ôweb.configÖĞUploadµÄkeyÖµ</param>
         /// <returns></returns>
         [HttpGet]
         public JObject UploadPath(string key)
@@ -249,47 +251,47 @@ namespace Song.ViewData.Methods
 
         }
         /// <summary>
-        /// å¹³å°æ•°æ®,åŒ…æ‹¬è¯¾ç¨‹æ•°ã€ä¸“ä¸šæ•°ã€è¯•é¢˜æ•°ã€è§†é¢‘æ•°ï¼Œå­¦å‘˜æ•°ï¼Œæ•™å¸ˆæ•°ç­‰
+        /// Æ½Ì¨Êı¾İ,°üÀ¨¿Î³ÌÊı¡¢×¨ÒµÊı¡¢ÊÔÌâÊı¡¢ÊÓÆµÊı£¬Ñ§Ô±Êı£¬½ÌÊ¦ÊıµÈ
         /// </summary>
-        /// <param name="orgid">æœºæ„id,å°äºç­‰äºé›¶å–æ‰€æœ‰æœºæ„</param>
+        /// <param name="orgid">»ú¹¹id,Ğ¡ÓÚµÈÓÚÁãÈ¡ËùÓĞ»ú¹¹</param>
         /// <returns></returns>
         [HttpGet]
         public JObject Datas(int orgid)
         {
             JObject jo = new JObject();
-            //è¯¾ç¨‹æ•°
+            //¿Î³ÌÊı
             jo.Add("course", Business.Do<ICourse>().CourseOfCount(orgid, -1, -1, null, null, null));
-            //ä¸“ä¸šæ•°
+            //×¨ÒµÊı
             jo.Add("subject", Business.Do<ISubject>().SubjectOfCount(orgid, -1, null, true));
-            //è¯•é¢˜æ•°
+            //ÊÔÌâÊı
             jo.Add("question", Business.Do<IQuestions>().Total(orgid, -1, -1, -1, -1, -1, null, false));
-            //å­¦å‘˜æ•°
+            //Ñ§Ô±Êı
             jo.Add("account", Business.Do<IAccounts>().AccountsOfCount(orgid, null, -1));
-            //æ•™å¸ˆæ•°
+            //½ÌÊ¦Êı
             jo.Add("teacher", Business.Do<ITeacher>().TeacherOfCount(orgid, null));
-            //è§†é¢‘æ•°
+            //ÊÓÆµÊı
             jo.Add("video", Business.Do<IAccessory>().OfCount(orgid, string.Empty, "CourseVideo"));
-            //è¯•å·æ•°
+            //ÊÔ¾íÊı
             jo.Add("testpaper", Business.Do<ITestPaper>().PaperOfCount(orgid, -1, -1, -1, null));
-            //èµ„æ–™æ•°
+            //×ÊÁÏÊı
             jo.Add("document", Business.Do<IAccessory>().OfCount(orgid, string.Empty, "Course"));
 
             return jo;
         }
         #endregion
 
-        #region ç³»ç»Ÿå‚æ•°ç®¡ç†
+        #region ÏµÍ³²ÎÊı¹ÜÀí
         /// <summary>
-        /// é€šè¿‡é”®å€¼è·å–å‚æ•°å€¼
+        /// Í¨¹ı¼üÖµ»ñÈ¡²ÎÊıÖµ
         /// </summary>
-        /// <param name="key">é”®å€¼</param>
-        /// <returns>å‚æ•°å€¼</returns>
+        /// <param name="key">¼üÖµ</param>
+        /// <returns>²ÎÊıÖµ</returns>
         public string Parameter(string key)
         {
             return Business.Do<ISystemPara>().GetValue(key);
         }
         /// <summary>
-        /// è·å–å‚æ•°
+        /// »ñÈ¡²ÎÊı
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -299,17 +301,17 @@ namespace Song.ViewData.Methods
             return Business.Do<ISystemPara>().GetSingle(id);
         }
         /// <summary>
-        /// é€šè¿‡é”®å€¼è·å–å‚æ•°å¯¹è±¡
+        /// Í¨¹ı¼üÖµ»ñÈ¡²ÎÊı¶ÔÏó
         /// </summary>
-        /// <param name="key">é”®å€¼</param>
-        /// <returns>å‚æ•°å¯¹è±¡</returns>
+        /// <param name="key">¼üÖµ</param>
+        /// <returns>²ÎÊı¶ÔÏó</returns>
         [HttpGet]
         public SystemPara ParamForKey(string key)
         {
             return Business.Do<ISystemPara>().GetSingle(key);
         }
         /// <summary>
-        /// ä¿®æ”¹å‚æ•°ä¿¡æ¯
+        /// ĞŞ¸Ä²ÎÊıĞÅÏ¢
         /// </summary>
         /// <param name="key"></param>
         /// <param name="val"></param>
@@ -322,9 +324,9 @@ namespace Song.ViewData.Methods
             return true;
         }
         /// <summary>
-        /// ä¿®æ”¹ç³»ç»Ÿå‚æ•°
+        /// ĞŞ¸ÄÏµÍ³²ÎÊı
         /// </summary>
-        /// <param name="entity">å‚æ•°å¯¹è±¡ï¼Œå¦‚æœSys_Idå¤§äºé›¶åˆ™æŒ‰IDä¿®æ”¹ï¼Œå¦åˆ™æŒ‰Sys_Keyä¿®æ”¹</param>
+        /// <param name="entity">²ÎÊı¶ÔÏó£¬Èç¹ûSys_Id´óÓÚÁãÔò°´IDĞŞ¸Ä£¬·ñÔò°´Sys_KeyĞŞ¸Ä</param>
         /// <returns></returns>
         [HttpPost]
         [SuperAdmin]
@@ -345,7 +347,7 @@ namespace Song.ViewData.Methods
             return entity;
         }
         /// <summary>
-        /// æ·»åŠ å‚æ•°
+        /// Ìí¼Ó²ÎÊı
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
@@ -357,7 +359,7 @@ namespace Song.ViewData.Methods
             return entity;
         }
         /// <summary>
-        /// åˆ é™¤å‚æ•°
+        /// É¾³ı²ÎÊı
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
@@ -369,7 +371,7 @@ namespace Song.ViewData.Methods
             return true;
         }
         /// <summary>
-        /// æ‰€æœ‰çš„ç³»ç»Ÿå‚æ•°
+        /// ËùÓĞµÄÏµÍ³²ÎÊı
         /// </summary>
         /// <returns></returns>
         [SuperAdmin]
@@ -380,33 +382,33 @@ namespace Song.ViewData.Methods
         }
         #endregion
 
-        #region Excelå¯¼å…¥
+        #region Excelµ¼Èë
 
         /// <summary>
-        /// ä¸Šä¼ excelæ–‡ä»¶
+        /// ÉÏ´«excelÎÄ¼ş
         /// </summary>
-        /// <returns>å·¥ä½œç°¿åˆ—è¡¨ã€æ–‡ä»¶åï¼ˆæœåŠ¡å™¨ç«¯ï¼‰</returns>
+        /// <returns>¹¤×÷²¾ÁĞ±í¡¢ÎÄ¼şÃû£¨·şÎñÆ÷¶Ë£©</returns>
         [HttpPost]
         [Upload]
         [Admin, Teacher]
         public JObject ExcelUpload()
         {
-            //èµ„æºçš„è™šæ‹Ÿè·¯å¾„å’Œç‰©ç†è·¯å¾„
+            //×ÊÔ´µÄĞéÄâÂ·¾¶ºÍÎïÀíÂ·¾¶
             string pathKey = "Temp";
             string phyPath = WeiSha.Core.Upload.Get[pathKey].Physics;
-            //æ–‡ä»¶å­˜æ”¾åœ¨æœåŠ¡å™¨çš„åç§°ï¼›Excelçš„æ–‡ä»¶åï¼ŒExcelçš„è·¯å¾„
+            //ÎÄ¼ş´æ·ÅÔÚ·şÎñÆ÷µÄÃû³Æ£»ExcelµÄÎÄ¼şÃû£¬ExcelµÄÂ·¾¶
             string filename = string.Empty, excelname = string.Empty, excelurl = string.Empty, excelpath = string.Empty;
 
             foreach (string key in this.Files)
             {
                 HttpPostedFileBase file = this.Files[key];
-                //ä¸Šä¼ åä¿å­˜çš„æ–‡ä»¶å
+                //ÉÏ´«ºó±£´æµÄÎÄ¼şÃû
                 filename = WeiSha.Core.Request.UniqueID() + Path.GetExtension(file.FileName);
                 file.SaveAs(phyPath + filename);
-                //å¦‚æœæ˜¯å‹ç¼©åŒ…ï¼Œåˆ™è§£å‹
+                //Èç¹ûÊÇÑ¹Ëõ°ü£¬Ôò½âÑ¹
                 if (".zip".Equals(Path.GetExtension(filename), StringComparison.CurrentCultureIgnoreCase))
                 {
-                    //è§£å‹æ–‡ä»¶
+                    //½âÑ¹ÎÄ¼ş
                     WeiSha.Core.Compress.UnZipFile(phyPath + filename, true);
                     string undir = Path.Combine(phyPath, Path.GetFileNameWithoutExtension(filename));
 
@@ -418,7 +420,7 @@ namespace Song.ViewData.Methods
                     files = files.Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
                         .OrderByDescending(f => f.CreationTime).ToList<FileInfo>();
                     if (files.Count > 0) excelname = Path.GetFileName(files[0].FullName);
-                    else throw new Exception("æ²¡æœ‰Excelæ–‡æ¡£");
+                    else throw new Exception("Ã»ÓĞExcelÎÄµµ");
                     excelurl = WeiSha.Core.Upload.Get[pathKey].Virtual + Path.GetFileNameWithoutExtension(filename) + "/" + excelname;
                     excelpath = Path.Combine(phyPath, Path.GetFileNameWithoutExtension(filename), excelname);
                 }
@@ -430,21 +432,21 @@ namespace Song.ViewData.Methods
                 }
                 break;
             }
-            //å·¥ä½œç°¿
+            //¹¤×÷²¾
             JArray table = ViewData.Helper.Excel.Sheets(excelpath);
             JObject jo = new JObject();
-            jo.Add("path", excelpath);    //excelæ–‡ä»¶çš„ç‰©ç†è·¯å¾„
-            jo.Add("url", excelurl);     //excelæ–‡ä»¶çš„è™šæ‹Ÿè·¯å¾„
-            jo.Add("file", excelname);  //excelæ–‡ä»¶å
-            jo.Add("sheets", table);    //å·¥ä½œç°¿åˆ—è¡¨
+            jo.Add("path", excelpath);    //excelÎÄ¼şµÄÎïÀíÂ·¾¶
+            jo.Add("url", excelurl);     //excelÎÄ¼şµÄĞéÄâÂ·¾¶
+            jo.Add("file", excelname);  //excelÎÄ¼şÃû
+            jo.Add("sheets", table);    //¹¤×÷²¾ÁĞ±í
             return jo;
         }
         /// <summary>
-        /// è·å–å·¥ä½œè–„çš„åˆ—è¡¨ï¼Œå³ç¬¬ä¸€è¡Œçš„æ ‡é¢˜
+        /// »ñÈ¡¹¤×÷±¡µÄÁĞ±í£¬¼´µÚÒ»ĞĞµÄ±êÌâ
         /// </summary>
         /// <param name="xlsUrl"></param>
         /// <param name="sheetIndex"></param>
-        /// <returns>name:å·¥ä½œç°¿åç§°;index:å·¥ä½œç°¿ç´¢å¼•;count:è®°å½•æ•°;columns:åˆ—å </returns>
+        /// <returns>name:¹¤×÷²¾Ãû³Æ;index:¹¤×÷²¾Ë÷Òı;count:¼ÇÂ¼Êı;columns:ÁĞÃû </returns>
         [HttpGet]
         public JObject ExcelSheetColumn(string xlsUrl, int sheetIndex)
         {
@@ -452,9 +454,9 @@ namespace Song.ViewData.Methods
             return ViewData.Helper.Excel.Columns(excel, sheetIndex);
         }
         /// <summary>
-        /// è·å–åˆ—åä¸å­—æ®µåçš„å¯¹åº”å…³ç³»çš„è®¾ç½®
+        /// »ñÈ¡ÁĞÃûÓë×Ö¶ÎÃûµÄ¶ÔÓ¦¹ØÏµµÄÉèÖÃ
         /// </summary>
-        /// <param name="file">é…ç½®æ–‡ä»¶çš„è·¯å¾„</param>
+        /// <param name="file">ÅäÖÃÎÄ¼şµÄÂ·¾¶</param>
         [HttpGet]
         public DataTable ExcelConfig(string file)
         {
@@ -462,9 +464,9 @@ namespace Song.ViewData.Methods
         }
         #endregion
 
-        #region å…¶å®ƒ
+        #region ÆäËü
         /// <summary>
-        /// è§£æèº«ä»½è¯å·
+        /// ½âÎöÉí·İÖ¤ºÅ
         /// </summary>
         /// <param name="card"></param>
         /// <returns></returns>
@@ -475,33 +477,33 @@ namespace Song.ViewData.Methods
         }
         #endregion
 
-        #region ç”ŸæˆéªŒè¯ç 
+        #region Éú³ÉÑéÖ¤Âë
         /// <summary>
-        /// ç”Ÿæˆå›¾ç‰‡éªŒè¯ç 
+        /// Éú³ÉÍ¼Æ¬ÑéÖ¤Âë
         /// </summary>
-        /// <param name="leng">éªŒè¯ç é•¿åº¦</param>
-        /// <param name="acc">è´¦å·</param>
-        /// <returns>è¿”å›ç±»ä¸ºjsonç±»å‹ï¼Œvalue:åŠ å¯†åçš„æ ¡æ£€ç ï¼ŒéªŒè¯æ—¶æäº¤åˆ°æœåŠ¡ç«¯ï¼›base64ï¼šå›¾ç‰‡çš„base64ç¼–ç </returns>
+        /// <param name="leng">ÑéÖ¤Âë³¤¶È</param>
+        /// <param name="acc">ÕËºÅ</param>
+        /// <returns>·µ»ØÀàÎªjsonÀàĞÍ£¬value:¼ÓÃÜºóµÄĞ£¼ìÂë£¬ÑéÖ¤Ê±Ìá½»µ½·şÎñ¶Ë£»base64£ºÍ¼Æ¬µÄbase64±àÂë</returns>
         [HttpPost]
         public Dictionary<string, string> CheckCodeImg(int leng, string acc)
         {
             return CodeImg(leng, 1, acc);
         }
         /// <summary>
-        /// ç”Ÿæˆå›¾ç‰‡éªŒè¯ç 
+        /// Éú³ÉÍ¼Æ¬ÑéÖ¤Âë
         /// </summary>
-        /// <param name="leng">é•¿åº¦</param>
-        /// <param name="type">ç±»å‹:0ä¸ºæ•°å­—ä¸å¤§å°å†™å­—æ¯ï¼Œ1ä¸ºçº¯æ•°å­—ï¼Œ2ä¸ºçº¯å°å­—æ¯ï¼Œ3ä¸ºçº¯å¤§å†™å­—æ¯ï¼Œ4ä¸ºå¤§å°å†™å­—æ¯ï¼Œ5æ•°å­—åŠ å°å†™ï¼Œ6æ•°å­—åŠ å¤§å†™</param>
+        /// <param name="leng">³¤¶È</param>
+        /// <param name="type">ÀàĞÍ:0ÎªÊı×ÖÓë´óĞ¡Ğ´×ÖÄ¸£¬1Îª´¿Êı×Ö£¬2Îª´¿Ğ¡×ÖÄ¸£¬3Îª´¿´óĞ´×ÖÄ¸£¬4Îª´óĞ¡Ğ´×ÖÄ¸£¬5Êı×Ö¼ÓĞ¡Ğ´£¬6Êı×Ö¼Ó´óĞ´</param>
         /// <param name="acc"></param>
         /// <returns></returns>
         [HttpPost]
         public Dictionary<string, string> CodeImg(int leng, int type, string acc)
         {
-            if (leng <= 0) throw new Exception("é•¿åº¦ä¸å¾—å°äºç­‰äºé›¶");
-            //è®¾å®šç”Ÿæˆå‡ ä½éšæœºæ•°
+            if (leng <= 0) throw new Exception("³¤¶È²»µÃĞ¡ÓÚµÈÓÚÁã");
+            //Éè¶¨Éú³É¼¸Î»Ëæ»úÊı
             string tmp = RndNum(leng, type);
             string val = ViewData.Helper.ConvertToAnyValue.Create(acc + tmp).MD5;
-            //ç”Ÿæˆå›¾ç‰‡
+            //Éú³ÉÍ¼Æ¬
             System.Drawing.Bitmap image = CreateImage(tmp);
             string base64 = WeiSha.Core.Images.ImageTo.ToBase64(image);
             //
@@ -511,19 +513,19 @@ namespace Song.ViewData.Methods
             return dic;
         }
         /// <summary>
-        /// ç”Ÿæˆéšæœºå­—ç¬¦ä¸²ï¼Œå¯ä»¥é€‰æ‹©é•¿åº¦ä¸ç±»å‹
+        /// Éú³ÉËæ»ú×Ö·û´®£¬¿ÉÒÔÑ¡Ôñ³¤¶ÈÓëÀàĞÍ
         /// </summary>
-        /// <param name="VcodeNum">éšæœºå­—ç¬¦ä¸²çš„é•¿åº¦</param>
-        /// <param name="type">ç”Ÿæˆçš„éšæœºæ•°ç±»å‹ï¼Œ0ä¸ºæ•°å­—ä¸å¤§å°å†™å­—æ¯ï¼Œ1ä¸ºçº¯æ•°å­—ï¼Œ2ä¸ºçº¯å°å­—æ¯ï¼Œ3ä¸ºçº¯å¤§å†™å­—æ¯ï¼Œ4ä¸ºå¤§å°å†™å­—æ¯ï¼Œ5æ•°å­—åŠ å°å†™ï¼Œ6æ•°å­—åŠ å¤§å†™ï¼Œ</param>
+        /// <param name="VcodeNum">Ëæ»ú×Ö·û´®µÄ³¤¶È</param>
+        /// <param name="type">Éú³ÉµÄËæ»úÊıÀàĞÍ£¬0ÎªÊı×ÖÓë´óĞ¡Ğ´×ÖÄ¸£¬1Îª´¿Êı×Ö£¬2Îª´¿Ğ¡×ÖÄ¸£¬3Îª´¿´óĞ´×ÖÄ¸£¬4Îª´óĞ¡Ğ´×ÖÄ¸£¬5Êı×Ö¼ÓĞ¡Ğ´£¬6Êı×Ö¼Ó´óĞ´£¬</param>
         /// <returns></returns>
         private string RndNum(int VcodeNum, int type)
         {
             string Vchar;
-            //æ•°å­—ä¸²
+            //Êı×Ö´®
             string num = "0,1,2,3,4,5,6,7,8,9,";
-            //å°å†™å­—æ¯
+            //Ğ¡Ğ´×ÖÄ¸
             string lower = "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,";
-            //å¤§å†™å­—æ¯
+            //´óĞ´×ÖÄ¸
             string upper = lower.ToUpper();
             switch (type)
             {
@@ -563,20 +565,20 @@ namespace Song.ViewData.Methods
             return VNum;
         }
         /// <summary>
-        /// ç”ŸæˆéªŒè¯ç çš„å›¾ç‰‡ï¼Œå°†å­—ç¬¦ä¸²å¡«å……åˆ°å›¾ç‰‡ï¼Œå¹¶è¾“å‡ºåˆ°æ•°æ®æµ
+        /// Éú³ÉÑéÖ¤ÂëµÄÍ¼Æ¬£¬½«×Ö·û´®Ìî³äµ½Í¼Æ¬£¬²¢Êä³öµ½Êı¾İÁ÷
         /// </summary>
-        /// <param name="checkCode">éœ€è¦ç”Ÿæˆå›¾ç‰‡çš„å­—ç¬¦ä¸²</param>
+        /// <param name="checkCode">ĞèÒªÉú³ÉÍ¼Æ¬µÄ×Ö·û´®</param>
         private System.Drawing.Bitmap CreateImage(string checkCode)
         {
             int iwidth = (int)(checkCode.Length * 13);
             System.Drawing.Bitmap image = new System.Drawing.Bitmap(iwidth, 18);
             Graphics g = Graphics.FromImage(image);
             g.Clear(Color.White);
-            //å®šä¹‰é¢œè‰²
+            //¶¨ÒåÑÕÉ«
             Color[] c = { Color.Black, Color.Red, Color.DarkBlue, Color.Green, Color.Orange, Color.Brown, Color.DarkCyan, Color.Purple };
-            string[] font = { "Verdana", "Microsoft Sans Serif", "Comic Sans MS", "Arial", "å®‹ä½“" };
+            string[] font = { "Verdana", "Microsoft Sans Serif", "Comic Sans MS", "Arial", "ËÎÌå" };
             Random rand = new Random();
-            //éšæœºè¾“å‡ºå™ªç‚¹
+            //Ëæ»úÊä³öÔëµã
 
             for (int i = 0; i < 20; i++)
             {
@@ -585,7 +587,7 @@ namespace Song.ViewData.Methods
                 g.DrawRectangle(new Pen(Color.LightGray, 0), x, y, 1, 1);
             }
 
-            //è¾“å‡ºä¸åŒå­—ä½“å’Œé¢œè‰²çš„éªŒè¯ç å­—ç¬¦
+            //Êä³ö²»Í¬×ÖÌåºÍÑÕÉ«µÄÑéÖ¤Âë×Ö·û
             for (int i = 0; i < checkCode.Length; i++)
             {
                 int cindex = rand.Next(c.Length);
@@ -593,7 +595,7 @@ namespace Song.ViewData.Methods
 
                 System.Drawing.Font f = new System.Drawing.Font(font[findex], 12, System.Drawing.FontStyle.Bold);
                 Brush b = new System.Drawing.SolidBrush(c[cindex]);
-                //å­—ç¬¦ä¸Šä¸‹ä½ç½®ä¸åŒ
+                //×Ö·ûÉÏÏÂÎ»ÖÃ²»Í¬
                 int ii = 0;
                 if ((i + 1) % 2 == 0)
                 {
@@ -601,10 +603,10 @@ namespace Song.ViewData.Methods
                 }
                 g.DrawString(checkCode.Substring(i, 1), f, b, 1 + (i * 13), ii);
             }
-            //ç”»ä¸€ä¸ªè¾¹æ¡†
+            //»­Ò»¸ö±ß¿ò
             //g.DrawRectangle(new Pen(Color.Black,0),0,0,image.Width-1,image.Height-1);
 
-            //è¾“å‡ºåˆ°æµè§ˆå™¨
+            //Êä³öµ½ä¯ÀÀÆ÷
             System.IO.MemoryStream ms = new System.IO.MemoryStream();
             image.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
             g.Dispose();
@@ -613,17 +615,17 @@ namespace Song.ViewData.Methods
         }
         #endregion
 
-        #region è·å–åœ°ç†ä¿¡æ¯
+        #region »ñÈ¡µØÀíĞÅÏ¢
 
         /// <summary>
-        /// é€šè¿‡ç»çº¬åº¦ï¼Œè·å–åœ°ç†ä¿¡æ¯
+        /// Í¨¹ı¾­Î³¶È£¬»ñÈ¡µØÀíĞÅÏ¢
         /// </summary>
-        /// <param name="lng">ç»åº¦</param>
-        /// <param name="lat">çº¬åº¦</param>
-        /// <returns>Provinceçœä»½ï¼ŒCityåŸå¸‚ï¼ŒDistrictå¿åŒºï¼ŒStreetè¡—é“</returns>
+        /// <param name="lng">¾­¶È</param>
+        /// <param name="lat">Î³¶È</param>
+        /// <returns>ProvinceÊ¡·İ£¬City³ÇÊĞ£¬DistrictÏØÇø£¬Street½ÖµÀ</returns>
         public JObject Position(string lng, string lat)
         {
-            //è§£æåœ°å€
+            //½âÎöµØÖ·
             WeiSha.Core.Param.Method.Position posi = WeiSha.Core.Request.Position(lng, lat);
             JObject jo = new JObject();
             jo.Add("Province", posi.Province);

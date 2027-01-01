@@ -1,4 +1,4 @@
-О╩©<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\SourceGear.sqlite3.3.55.0\build\net471\SourceGear.sqlite3.props" Condition="Exists('..\packages\SourceGear.sqlite3.3.55.0\build\net471\SourceGear.sqlite3.props')" />
   <Import Project="..\packages\System.Data.SQLite.2.0.5\build\net471\System.Data.SQLite.props" Condition="Exists('..\packages\System.Data.SQLite.2.0.5\build\net471\System.Data.SQLite.props')" />
@@ -218,6 +218,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\ApiExceptionHandler.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\API\V2Controller.cs" />
     <Compile Include="Controllers\API\V1Controller.cs" />
@@ -940,9 +941,9 @@
     <Content Include="Templates\OrgAdmin\Default\Exam\Styles\Sharp.css" />
     <Content Include="Templates\OrgAdmin\Default\Exam\Styles\_ExamItems.css" />
     <Content Include="Templates\OrgAdmin\Default\Exam\_ExamItems.html" />
-    <Content Include="Templates\OrgAdmin\Default\Images\Е╜╕Е▒≤Д╦╜Е©┐-mobi.png" />
-    <Content Include="Templates\OrgAdmin\Default\Images\Е╜╕Е▒≤Д╦╜Е©┐-web.png" />
-    <Content Include="Templates\OrgAdmin\Default\Images\Х╞∙И╒≤Г╩┐Д╧═%28mobi%29.png" />
+    <Content Include="Templates\OrgAdmin\Default\Images\я╖т╠жппд-mobi.png" />
+    <Content Include="Templates\OrgAdmin\Default\Images\я╖т╠жппд-web.png" />
+    <Content Include="Templates\OrgAdmin\Default\Images\йтлБа╥о╟%28mobi%29.png" />
     <Content Include="Templates\OrgAdmin\Default\Logs\Exam.html" />
     <Content Include="Templates\OrgAdmin\Default\Logs\Login.html" />
     <Content Include="Templates\OrgAdmin\Default\Logs\LoginDetail.html" />
@@ -2122,31 +2123,31 @@
     <Content Include="Utilities\Database\SQLite_to_csharp.txt" />
     <Content Include="Utilities\Database\Postgresql_to_csharp.txt" />
     <Content Include="Utilities\Database\SQLServer_to_csharp.txt" />
-    <Content Include="Utilities\DataTemplate\Config\Е┘┘Е─╪Г═│.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е┬╓Ф√╜И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е┬╓Ф√╜И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е█∙И─┴И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е█∙И─┴И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е▒≤Е╥╔Д©║Ф│╞.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е÷╧Х╝╜Х╝║Е┬▓.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е║╚Г╘╨И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е║╚Г╘╨И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╓ И─┴И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╓ И─┴И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╜╕Д╧═Е█║.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╜╕Д╧═Е█║Г └Е╜╕Д╧═Х╝╟Е╫∙.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╜╕Е▒≤Г └Е╜╕Д╧═Ф┬░Ф·°.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╜╕Г■÷Д©║Ф│╞.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Е╜╕Г■÷Г╩└Е╜╕Д╧═Х╝╟Е╫∙.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Ф∙≥Е╦┬Д©║Ф│╞.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Ф╣▀Х╞∙Ф┬░Г╩╘.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Г╝─Г╜■И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Г╝─Г╜■И╒≤.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Х─┐Х╞∙Ф┬░Г╩╘.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Х╞╬Г╗▀Г └Е╜╕Д╧═Ф┬░Ф·°.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Х╞╬Г╗▀Г╚═Х┼┌.xml" />
-    <Content Include="Utilities\DataTemplate\Config\Х╣└И┤▒Ф╣│Ф╟╢.xml" />
-    <Content Include="Utilities\DataTemplate\Config\И─ Х╝╞Е╫∙.xml" />
+    <Content Include="Utilities\DataTemplate\Config\ЁДж╣бК.xml" />
+    <Content Include="Utilities\DataTemplate\Config\еп╤олБ - ©╪йтйтлБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\еп╤олБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╣╔я║лБ - ©╪йтйтлБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╣╔я║лБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\т╠╧╓пео╒.xml" />
+    <Content Include="Utilities\DataTemplate\Config\еЮя╣╪ф╩╝.xml" />
+    <Content Include="Utilities\DataTemplate\Config\лН©улБ - ©╪йтйтлБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\лН©улБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╤Юя║лБ - ©╪йтйтлБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╤Юя║лБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\я╖о╟©╗.xml" />
+    <Content Include="Utilities\DataTemplate\Config\я╖о╟©╗╣дя╖о╟╪гб╪.xml" />
+    <Content Include="Utilities\DataTemplate\Config\я╖т╠╣дя╖о╟Ёи╧Ш.xml" />
+    <Content Include="Utilities\DataTemplate\Config\я╖иЗпео╒.xml" />
+    <Content Include="Utilities\DataTemplate\Config\я╖иЗвИя╖о╟╪гб╪.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╫лй╕пео╒.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╡БйтЁи╪╗.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╪Р╢ПлБ - ©╪йтйтлБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\╪Р╢ПлБ.xml" />
+    <Content Include="Utilities\DataTemplate\Config\©╪йтЁи╪╗.xml" />
+    <Content Include="Utilities\DataTemplate\Config\©нЁл╣дя╖о╟Ёи╧Ш.xml" />
+    <Content Include="Utilities\DataTemplate\Config\©нЁлуб╫з.xml" />
+    <Content Include="Utilities\DataTemplate\Config\вй╫ПаВк╝.xml" />
+    <Content Include="Utilities\DataTemplate\Config\м╗я╤б╪.xml" />
     <Content Include="Utilities\driver\driver.css" />
     <Content Include="Utilities\driver\driver.js.iife.js" />
     <Content Include="Utilities\echarts\echarts.min.js" />
@@ -2171,12 +2172,12 @@
     <Content Include="Utilities\Images\head\head1.jpg" />
     <Content Include="Utilities\Images\head\head2.jpg" />
     <Content Include="Utilities\Images\live-icon.gif" />
-    <Content Include="Utilities\Images\Pay\Е╬╝Д©║Html5Ф■╞Д╩≤.png" />
-    <Content Include="Utilities\Images\Pay\Е╬╝Д©║Е┘╛Д╪≈Е▐╥Ф■╞Д╩≤.png" />
-    <Content Include="Utilities\Images\Pay\Е╬╝Д©║Е╟▐Г╗▀Е╨▐Ф■╞Д╩≤.png" />
-    <Content Include="Utilities\Images\Pay\Е╬╝Д©║Ф┴╚Г═│Ф■╞Д╩≤.png" />
-    <Content Include="Utilities\Images\Pay\Ф■╞Д╩≤Е╝²Ф┴▀Ф°╨Ф■╞Д╩≤.png" />
-    <Content Include="Utilities\Images\Pay\Ф■╞Д╩≤Е╝²Г╫▒И║╣Г⌡╢Д╩≤.png" />
+    <Content Include="Utilities\Images\Pay\н╒пеHtml5ж╖╦╤.png" />
+    <Content Include="Utilities\Images\Pay\н╒пе╧╚жз╨еж╖╦╤.png" />
+    <Content Include="Utilities\Images\Pay\н╒пеп║ЁлпРж╖╦╤.png" />
+    <Content Include="Utilities\Images\Pay\н╒пеи╗бКж╖╦╤.png" />
+    <Content Include="Utilities\Images\Pay\ж╖╦╤╠╕йж╩Зж╖╦╤.png" />
+    <Content Include="Utilities\Images\Pay\ж╖╦╤╠╕мЬрЁж╠╦╤.png" />
     <Content Include="Utilities\Images\testpaper.jpg" />
     <Content Include="Utilities\Images\weishakeji.png" />
     <Content Include="Utilities\jsontreejs\jsontree.css" />
@@ -3903,22 +3904,22 @@
     <Content Include="Templates\OrgAdmin\Default\Panel\Skins\Admin2025\intro.json" />
     <Content Include="Templates\OrgAdmin\Default\Panel\Datas\usermenu.json" />
     <Content Include="Templates\OrgAdmin\Default\Panel\Datas\vbar.json" />
-    <Content Include="Utilities\DataTemplate\Е┬╓Ф√╜И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е┬╓Ф√╜И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е█∙И─┴И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е█∙И─┴И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е▒≤Е╥╔Д©║Ф│╞.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е÷╧Х╝╜Х╝║Е┬▓.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е║╚Г╘╨И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е║╚Г╘╨И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е╓ И─┴И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е╓ И─┴И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Е╜╕Г■÷Д©║Ф│╞.xlsx" />
-    <Content Include="Utilities\DataTemplate\Ф∙≥Е╦┬Д©║Ф│╞.xlsx" />
-    <Content Include="Utilities\DataTemplate\Г╝─Г╜■И╒≤ - Х─┐Х╞∙Х╞∙И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Г╝─Г╜■И╒≤.xlsx" />
-    <Content Include="Utilities\DataTemplate\Х╞╬Г╗▀Г╚═Х┼┌.xlsx" />
-    <Content Include="Utilities\DataTemplate\И─ Х╝╞Е╫∙Ф╗║Ф²©.xlsx" />
+    <Content Include="Utilities\DataTemplate\еп╤олБ - ©╪йтйтлБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\еп╤олБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\╣╔я║лБ - ©╪йтйтлБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\╣╔я║лБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\т╠╧╓пео╒.xlsx" />
+    <Content Include="Utilities\DataTemplate\еЮя╣╪ф╩╝.xlsx" />
+    <Content Include="Utilities\DataTemplate\лН©улБ - ©╪йтйтлБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\лН©улБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\╤Юя║лБ - ©╪йтйтлБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\╤Юя║лБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\я╖иЗпео╒.xlsx" />
+    <Content Include="Utilities\DataTemplate\╫лй╕пео╒.xlsx" />
+    <Content Include="Utilities\DataTemplate\╪Р╢ПлБ - ©╪йтйтлБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\╪Р╢ПлБ.xlsx" />
+    <Content Include="Utilities\DataTemplate\©нЁлуб╫з.xlsx" />
+    <Content Include="Utilities\DataTemplate\м╗я╤б╪дё╟Е.xlsx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -3957,7 +3958,7 @@
   </Target>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
-      <ErrorText>Х©≥Е▐╟Х╝║Г╝≈Ф°╨Д╦┼Г╪╨Е╟▒Ф╜╓И║╧Г⌡╝Е╪∙Г■╗Г └ NuGet Г╗▀Е╨▐Е▄┘Ц─┌Д╫©Г■╗Б─°NuGet Г╗▀Е╨▐Е▄┘Х©≤Е▌÷Б─²Е▐╞Д╦▀Х╫╫Х©≥Д╨⌡Г╗▀Е╨▐Е▄┘Ц─┌Ф°┴Е┘ЁФ⌡╢Е╓ Д©║Ф│╞О╪▄Х╞╥Е▐┌Х╖│ http://go.microsoft.com/fwlink/?LinkID=322105Ц─┌Г╪╨Е╟▒Г └Ф√┤Д╩╤Ф≤╞ {0}Ц─┌</ErrorText>
+      <ErrorText>уБл╗╪фкЦ╩Зиох╠иы╢коНд©рЩсц╣д NuGet ЁлпР╟Э║ёй╧сц║╟NuGet ЁлпР╟Э╩╧т╜║╠©иобтьуБп╘ЁлпР╟Э║ёсп╧ь╦Э╤Юпео╒ё╛гК╡н╪Ш http://go.microsoft.com/fwlink/?LinkID=322105║ёх╠иы╣днд╪Чйг {0}║ё</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
     <Error Condition="!Exists('..\packages\System.Data.SQLite.2.0.5\build\net471\System.Data.SQLite.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.Data.SQLite.2.0.5\build\net471\System.Data.SQLite.props'))" />

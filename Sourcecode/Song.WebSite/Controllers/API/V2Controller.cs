@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -13,13 +13,13 @@ using System.Text;
 namespace Song.WebSite.Controllers
 {
     /// <summary>
-    /// apiæ¥å£è°ƒç”¨ï¼Œ2.0ç‰ˆæœ¬
+    /// api½Ó¿Úµ÷ÓÃ£¬2.0°æ±¾
     /// </summary>
     public class V2Controller : ApiController
     {
         //public IHttpActionResult Get()
         //{
-        //    //ç»™å½“å‰è¿›åº¦ä¸€ä¸ªID
+        //    //¸øµ±Ç°½ø¶ÈÒ»¸öID
         //    long sessionid = WeiSha.Core.Request.SnowID();
         //    this.Request.Properties["SessionID"] = sessionid;
         //    System.Web.HttpContext.Current.Items["SessionID"] = sessionid;
@@ -86,41 +86,33 @@ namespace Song.WebSite.Controllers
                 StatusCode = System.Net.HttpStatusCode.OK,
                 Version = new Version("2.0")
             };
-            ////ç»™å½“å‰è¿›åº¦ä¸€ä¸ªID
-            //long sessionid = WeiSha.Core.Request.SnowID();
-            //this.Request.Properties["SessionID"] = sessionid;
-            //System.Web.HttpContext.Current.Items["SessionID"] = sessionid;
-
-            //Song.ViewData.Letter letter = new Song.ViewData.Letter_v2(this.Request);
-            //LetterBox.Insert(sessionid, letter);
-
-            //DataResult result = Song.ViewData.ExecuteMethod.ExecToResult(letter);
-            //string resultdata = letter.ReturnType == "xml" ? result.ToXml() : result.ToJson();
-            //if (!letter.Encrypt) resultdata = WeiSha.Core.DataConvert.EncryptForBase64(resultdata);
-
-            //System.Net.Http.HttpResponseMessage httmsg = new HttpResponseMessage();
-            //httmsg.Version = new Version("2.0");
-            //httmsg.Content = new System.Net.Http.StringContent(resultdata);
-            //if (result.Success) httmsg.StatusCode = System.Net.HttpStatusCode.OK;
-            //else
-            //    httmsg.StatusCode = System.Net.HttpStatusCode.NoContent;
-            //return httmsg;
         }
         private string GetInfo(string id)
         {
-            //ç»™å½“å‰è¿›åº¦ä¸€ä¸ªID
-            long sessionid= WeiSha.Core.Request.SnowID();
-            this.Request.Properties["SessionID"] = sessionid;
-            System.Web.HttpContext.Current.Items["SessionID"] = sessionid;
+            Song.ViewData.Letter letter = null;
+            try
+            {
+                //¸øµ±Ç°½ø¶ÈÒ»¸öID
+                long sessionid = WeiSha.Core.Request.SnowID();
+                this.Request.Properties["SessionID"] = sessionid;
+                System.Web.HttpContext.Current.Items["SessionID"] = sessionid;
 
-            Song.ViewData.Letter letter = new Song.ViewData.Letter_v2(this.Request);
-            //letter.SessionID = this.Request.Properties["SessionID"].ToString();
-            LetterBox.Insert(sessionid, letter);
+                letter = new Song.ViewData.Letter_v2(this.Request);
+                //letter.SessionID = this.Request.Properties["SessionID"].ToString();
+                LetterBox.Insert(sessionid, letter);
 
-            DataResult result = Song.ViewData.ExecuteMethod.ExecToResult(letter);
-            string data = letter.ReturnType == "xml" ? result.ToXml() : result.ToJson();
-            if (!letter.Encrypt) return data;
-            return WeiSha.Core.DataConvert.EncryptForBase64(data);
+                DataResult result = Song.ViewData.ExecuteMethod.ExecToResult(letter);
+                string data = letter.ReturnType == "xml" ? result.ToXml() : result.ToJson();
+                if (!letter.Encrypt) return data;
+                return WeiSha.Core.DataConvert.EncryptForBase64(data);
+            }
+            catch (Exception ex)
+            {
+                //½Ó¿ÚÄÚ²¿Òì³£Ò»ÂÉ×ª³ÉJSON·µ»Ø£¨º¬Òì³£ĞÅÏ¢Óë¶ÑÕ»£©£¬²»ÔÙÏòÍâÅ×³ÉIISµÄ500´íÎóÒ³Ãæ
+                //¼ÇÂ¼ÈÕÖ¾£¬Ê§°Ü²»Ó°ÏìÒì³£ĞÅÏ¢µÄ·µ»Ø
+                try { Song.ViewData.Helper.Logs.Error(letter, ex); } catch { }
+                return ApiExceptionHandler.ToData(this.Request, ex);
+            }
         }
     }
 }

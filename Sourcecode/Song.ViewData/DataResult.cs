@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,62 +11,62 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Data;
-using System.Web;
+using WeiSha.Core;
 
 namespace Song.ViewData
 {
     /// <summary>
-    /// å½“å®¢æˆ·ç«¯è¯·æ±‚Song.ViewDataæ–¹æ³•æ—¶ï¼Œè¿”å›å€¼å…¨éƒ¨ç”¨è¯¥æ–¹æ³•â€œåŒ…è£…â€ï¼Œæ–¹ä¾¿è¿”å›jsonæˆ–xmlæ ¼å¼æ•°æ®
-    /// å¦‚æœæ˜¯æœåŠ¡å™¨ç«¯æ–¹æ³•ï¼Œåˆ™æ— é¡»â€œåŒ…è£…â€
+    /// µ±¿Í»§¶ËÇëÇóSong.ViewData·½·¨Ê±£¬·µ»ØÖµÈ«²¿ÓÃ¸Ã·½·¨¡°°ü×°¡±£¬·½±ã·µ»Øjson»òxml¸ñÊ½Êı¾İ
+    /// Èç¹ûÊÇ·şÎñÆ÷¶Ë·½·¨£¬ÔòÎŞĞë¡°°ü×°¡±
     /// </summary>
     public class DataResult
     {
         /// <summary>
-        /// æ˜¯å¦æˆåŠŸ
+        /// ÊÇ·ñ³É¹¦
         /// </summary>
         public bool Success { get; set; }
         /// <summary>
-        /// æ¶ˆæ¯
+        /// ÏûÏ¢
         /// </summary>
         public string Message { get; set; }
         /// <summary>
-        /// çŠ¶æ€ç 
+        /// ×´Ì¬Âë
         /// </summary>
         public int State { get; set; }
         /// <summary>
-        /// æ‰§è¡Œæ—¶é—´
+        /// Ö´ĞĞÊ±¼ä
         /// </summary>
         public DateTime DateTime { get; set; }
         /// <summary>
-        /// æ‰§è¡Œè€—æ—¶ï¼ˆå•ä½ï¼šæ¯«ç§’ï¼‰
+        /// Ö´ĞĞºÄÊ±£¨µ¥Î»£ººÁÃë£©
         /// </summary>
         public double ExecSpan { get; set; }
         /// <summary>
-        /// webç«¯æ‰§è¡Œè€—æ—¶ï¼ˆå•ä½ï¼šæ¯«ç§’ï¼‰
+        /// web¶ËÖ´ĞĞºÄÊ±£¨µ¥Î»£ººÁÃë£©
         /// </summary>
         public double WebSpan { get; set; }
         /// <summary>
-        /// æ‰§è¡Œæ—¶é—´çš„æ—¶é—´æˆ³
+        /// Ö´ĞĞÊ±¼äµÄÊ±¼ä´Á
         /// </summary>
         public long Timestamp { get; set; }
         /// <summary>
-        /// å½“å‰ç³»ç»Ÿæ‰€é‡‡ç”¨çš„æ•°æ®åº“çš„ç±»å‹ï¼Œä¾‹å¦‚SQLiteæˆ–PostgreSQL
+        /// µ±Ç°ÏµÍ³Ëù²ÉÓÃµÄÊı¾İ¿âµÄÀàĞÍ£¬ÀıÈçSQLite»òPostgreSQL
         /// </summary>
         public string DataBase { get; set; }
         /// <summary>
-        /// ç‰ˆæœ¬ä¿¡æ¯
+        /// °æ±¾ĞÅÏ¢
         /// </summary>
         public string Edition { get; set; }
         /// <summary>
-        /// è¯¦ç»†çš„å¼‚å¸¸ä¿¡æ¯
+        /// ÏêÏ¸µÄÒì³£ĞÅÏ¢
         /// </summary>
         public Exception Exception { get; set; }
         /// <summary>
-        /// å½“å‰æ•°æ®çš„æ•°æ®ç±»å‹
+        /// µ±Ç°Êı¾İµÄÊı¾İÀàĞÍ
         /// </summary>
         public object DataType { get; set; }       
         /// <summary>
-        /// å®é™…è¿”å›çš„æ•°æ®
+        /// Êµ¼Ê·µ»ØµÄÊı¾İ
         /// </summary>
         public object Result { get; set; }      
         /// <summary>
@@ -74,35 +74,35 @@ namespace Song.ViewData
         /// </summary>
         public DataResult() { }
         /// <summary>
-        /// æ„é€ æ–¹æ³•
+        /// ¹¹Ôì·½·¨
         /// </summary>
         /// <param name="obj"></param>
-        /// <param name="success">æ˜¯å¦æ‰§è¡ŒæˆåŠŸ</param>
+        /// <param name="success">ÊÇ·ñÖ´ĞĞ³É¹¦</param>
         public DataResult(object obj, bool success)
         {
             this.Result = obj;
             if (obj != null)
                 this.DataType = obj.GetType().SimpleName();
 
-            //æ•°æ®åº“ç±»å‹
-            DataBase = WeiSha.Core.Database.DbType;
-            Edition = WeiSha.Core.License.Value.EditionName;
+            //Êı¾İ¿âÀàĞÍ
+            DataBase = SafeDataBase();
+            Edition = SafeEdition();
 
             Success = success;
             State = 1;
             DateTime = DateTime.Now;
-            Timestamp = (long)(DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1))).TotalMilliseconds;
-            Message = success && obj != null ? "" : "æœªæŸ¥è¯¢åˆ°æ•°æ®";
+            Timestamp = DateTime.Now.TimeStamp();
+            Message = success && obj != null ? "" : "Î´²éÑ¯µ½Êı¾İ";
             if (!string.IsNullOrWhiteSpace(Message))
             {
-                if (WeiSha.Core.License.Value.EdtionLevel <= 0)
-                    Message = string.Format("{0} ({1} - {2})", Message, Edition, WeiSha.Core.Database.DbType);
+                if (SafeEdtionLevel() <= 0)
+                    Message = string.Format("{0} ({1} - {2})", Message, Edition, SafeDataBase());
                 //else
-                //    Message = string.Format("{0} ({1} - {2})", Message, "DataBase", WeiSha.Core.Database.DbType);
+                //    Message = string.Format("{0} ({1} - {2})", Message, "DataBase", SafeDataBase());
             }
         }
         /// <summary>
-        /// æ„é€ æ–¹æ³•
+        /// ¹¹Ôì·½·¨
         /// </summary>
         /// <param name="obj"></param>
         /// <param name="success"></param>
@@ -117,28 +117,28 @@ namespace Song.ViewData
         /// <param name="time"></param>
         public DataResult(Exception exc, DateTime time)
         {
-            //æ•°æ®åº“ç±»å‹
-            DataBase = WeiSha.Core.Database.DbType;
-            //ç‰ˆæœ¬ä¿¡æ¯
-            Edition = WeiSha.Core.License.Value.EditionName;
+            //Êı¾İ¿âÀàĞÍ
+            DataBase = SafeDataBase();
+            //°æ±¾ĞÅÏ¢
+            Edition = SafeEdition();
 
             Success = false;
             DateTime = DateTime.Now;
-            Timestamp = (long)(DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1))).TotalMilliseconds;
+            Timestamp = DateTime.Now.TimeStamp();
             Exception = exc;
-            //å¼‚å¸¸æœ€æ·±å¤„çš„æ¶ˆæ¯
+            //Òì³£×îÉî´¦µÄÏûÏ¢
             Exception exception = exc;            
             while (exception.InnerException != null)           
                 exception = exception.InnerException;
             if (!string.IsNullOrWhiteSpace(exception.Message)) Message = exception.Message;
             if (!string.IsNullOrWhiteSpace(Message))
             {
-                if (WeiSha.Core.License.Value.EdtionLevel <= 0)
-                    Message = string.Format("{0} ({1} - {2})", exception.Message, Edition, WeiSha.Core.Database.DbType);
+                if (SafeEdtionLevel() <= 0)
+                    Message = string.Format("{0} ({1} - {2})", exception.Message, Edition, SafeDataBase());
                 //else
-                //    Message = string.Format("{0} ({1} - {2})", exception.Message, "DataBase", WeiSha.Core.Database.DbType);
+                //    Message = string.Format("{0} ({1} - {2})", exception.Message, "DataBase", SafeDataBase());
             }
-            //æ‰§è¡Œæ—¶é—´
+            //Ö´ĞĞÊ±¼ä
             ExecSpan = ((TimeSpan)(DateTime.Now - time)).TotalMilliseconds;
            
 
@@ -147,8 +147,8 @@ namespace Song.ViewData
             {
                 System.Data.SqlClient.SqlException sqlexc = (System.Data.SqlClient.SqlException)exception;
                 //sqlexc.
-                //æ•°æ®åº“æ“ä½œå¼‚å¸¸
-                //4060ä¸ºé“¾æ¥å¼‚å¸¸
+                //Êı¾İ¿â²Ù×÷Òì³£
+                //4060ÎªÁ´½ÓÒì³£
                 State = 90000 + sqlexc.Number;
             }
             else if (exc is VExcept)
@@ -172,7 +172,7 @@ namespace Song.ViewData
             this.Result = obj;
             Success = false;
             DateTime = DateTime.Now;
-            Timestamp = (long)(DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1))).TotalMilliseconds; 
+            Timestamp = DateTime.Now.TimeStamp();
             Exception = exc;
             if (exc.InnerException != null)
             {
@@ -194,10 +194,73 @@ namespace Song.ViewData
         }
 
 
+        #region °æ±¾ÓëÊı¾İ¿âĞÅÏ¢µÄ°²È«È¡Öµ
+        //ËµÃ÷£ºWeiSha.Core ²»Í¬°æ±¾ÖĞ License.Edition µÄÀàĞÍ²»Í¬£¨¾É°æÎª string£¬ĞÂ°æÎªÃ¶¾Ù£©£¬
+        //ÈôÒÔÇ¿ÀàĞÍ·½Ê½Ö±½Ó·ÃÎÊ£¬ÔÚ³ÌĞò¼¯°æ±¾´íÅäÊ±»áÅ× MissingMethodException£»
+        //¶øÒì³£°ü×°£¨±¾ÎÄµÄÒì³£¹¹Ôì·½·¨£©Ç¡ºÃÒªÓÃµ½¸ÃÊôĞÔ£¬¶ş´ÎÅ×Òì³£»áÈÃ½Ó¿ÚÖ±½Ó±ä³É500´íÎóÒ³Ãæ£¬
+        //Òò´ËÕâÀïÍ³Ò»¸ÄÎª·´ÉäÈ¡Öµ£¬²¢×öÍêÕû¶µµ×¡£
+        /// <summary>
+        /// °²È«»ñÈ¡°æ±¾Ãû³Æ£¬È¡²»µ½Ê±·µ»Ø¿Õ×Ö·û´®
+        /// </summary>
+        private static string SafeEdition()
+        {
+            try
+            {
+                object license = WeiSha.Core.License.Value;
+                if (license == null) return string.Empty;
+                Type type = license.GetType();
+                string[] names = new string[] { "EditionName", "Edition" };
+                foreach (string name in names)
+                {
+                    try
+                    {
+                        PropertyInfo pi = type.GetProperty(name);
+                        if (pi == null) continue;
+                        object val = pi.GetValue(license, null);
+                        if (val == null) continue;
+                        string str = val.ToString();
+                        if (!string.IsNullOrWhiteSpace(str)) return str;
+                    }
+                    catch { }
+                }
+                return string.Empty;
+            }
+            catch
+            {
+                return string.Empty;
+            }
+        }
+        /// <summary>
+        /// °²È«»ñÈ¡°æ±¾¼¶±ğ£¬È¡²»µ½Ê±·µ»Ø1£¨°´ÒÑÊÚÈ¨´¦Àí£¬²»×·¼Ó°æ±¾ÌáÊ¾£©
+        /// </summary>
+        private static int SafeEdtionLevel()
+        {
+            try
+            {
+                object license = WeiSha.Core.License.Value;
+                if (license == null) return 1;
+                PropertyInfo pi = license.GetType().GetProperty("EdtionLevel");
+                if (pi == null) return 1;
+                object val = pi.GetValue(license, null);
+                if (val == null) return 1;
+                return Convert.ToInt32(val);
+            }
+            catch { return 1; }
+        }
+        /// <summary>
+        /// °²È«»ñÈ¡Êı¾İ¿âÀàĞÍ£¬È¡²»µ½Ê±·µ»Ø¿Õ×Ö·û´®
+        /// </summary>
+        private static string SafeDataBase()
+        {
+            try { return WeiSha.Core.Database.DbType; }
+            catch { return string.Empty; }
+        }
+        #endregion
+
         #region json
         private static int max_level = 12;
         /// <summary>
-        /// å½“æ‰§è¡Œç»“æœè½¬ä¸ºJsonå­—ç¬¦ä¸²
+        /// µ±Ö´ĞĞ½á¹û×ªÎªJson×Ö·û´®
         /// </summary>
         /// <returns></returns>
         public virtual string ToJson()
@@ -205,7 +268,7 @@ namespace Song.ViewData
            return ObjectToJson(this);
         }
         /// <summary>
-        /// å°†å¯¹è±¡è½¬ä¸ºjson
+        /// ½«¶ÔÏó×ªÎªjson
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
@@ -214,27 +277,27 @@ namespace Song.ViewData
             return ObjectToJson(obj,null, true, 0);
         }
         /// <summary>
-        /// å°†å¯¹è±¡è½¬ä¸ºjson
+        /// ½«¶ÔÏó×ªÎªjson
         /// </summary>
-        /// <param name="obj">æ•°æ®å¯¹è±¡</param>
-        /// <param name="type">æ•°æ®å¯¹è±¡çš„ç±»å‹</param>
-        /// <param name="islower">jsonçš„å±æ€§åæ˜¯å¦è½¬å°å†™</param>
-        /// <param name="level">è¾“å‡ºçš„å±‚æ·±</param>
+        /// <param name="obj">Êı¾İ¶ÔÏó</param>
+        /// <param name="type">Êı¾İ¶ÔÏóµÄÀàĞÍ</param>
+        /// <param name="islower">jsonµÄÊôĞÔÃûÊÇ·ñ×ªĞ¡Ğ´</param>
+        /// <param name="level">Êä³öµÄ²ãÉî</param>
         /// <returns></returns>
         public static string ObjectToJson(object obj,Type type, bool islower, int level)
         {
-            //å½“å¤§äºæœ€å¤§å±‚æ·±ï¼Œåˆ™ä¸å†è¾“å‡º
+            //µ±´óÓÚ×î´ó²ãÉî£¬Ôò²»ÔÙÊä³ö
             if (level >= max_level) return "\"\"";
 
             if (obj == null) return level <= 1 ? "null" : "\"\"";
 
             if (type == null) type = obj.GetType();
-            //å¦‚æœæ˜¯æšä¸¾ç±»å‹ï¼Œåˆ™è½¬æ¢ä¸ºæ•°å­—
+            //Èç¹ûÊÇÃ¶¾ÙÀàĞÍ£¬Ôò×ª»»ÎªÊı×Ö
             if (type.IsEnum) return Convert.ToInt32(obj).ToString();
-            //ç±»å‹åï¼ˆåŒ…æ‹¬æ³›å‹åç§°ï¼‰
+            //ÀàĞÍÃû£¨°üÀ¨·ºĞÍÃû³Æ£©
             string typename = type.SimpleName();
             if (typename == "DBNull") return "\"\"";          
-            //é•¿æ•´å‹ä½œä¸ºå­—ç¬¦ä¸²å¤„ç†ï¼Œå¦åˆ™åœ¨å®¢æˆ·ç«¯çš„jsè§£ææ—¶ä¼šä¸¢å¤±ç²¾åº¦
+            //³¤ÕûĞÍ×÷Îª×Ö·û´®´¦Àí£¬·ñÔòÔÚ¿Í»§¶ËµÄjs½âÎöÊ±»á¶ªÊ§¾«¶È
             if (typename == "Int64" || typename == "UInt64")
                 return string.Format("\"{0}\"", obj.ToString());
             if (typename == "Decimal")
@@ -243,10 +306,10 @@ namespace Song.ViewData
                 dec = Math.Round(dec * 100) / 100;
                 return string.Format("\"{0}\"", dec.ToString());
             }
-            //å¦‚æœæ˜¯æ•°å€¼å‹æˆ–é€»è¾‘å‹
+            //Èç¹ûÊÇÊıÖµĞÍ»òÂß¼­ĞÍ
             if (type.IsNumeric() || typename == "Boolean")
                 return obj.ToString().ToLower();                
-            //å­—ç¬¦ä¸²ä½œä¸ºurlç¼–ç å¤„ç†
+            //×Ö·û´®×÷Îªurl±àÂë´¦Àí
             if (typename == "String")
             {
                 string str = obj.ToString();
@@ -255,7 +318,7 @@ namespace Song.ViewData
                 str = Microsoft.JScript.GlobalObject.escape(str);
                 return string.Format("\"{0}\"", str);
             }
-            //æ—¥æœŸç±»å‹è½¬æˆjsæ‰€éœ€çš„æ ¼å¼
+            //ÈÕÆÚÀàĞÍ×ª³ÉjsËùĞèµÄ¸ñÊ½
             if (typename == "DateTime")
             {
                 System.DateTime time = System.DateTime.Now;
@@ -267,11 +330,8 @@ namespace Song.ViewData
                 {
                     return "\"\"";
                 }
-                System.DateTime startTime = TimeZone.CurrentTimeZone.ToLocalTime(new System.DateTime(1970, 1, 1)); // å½“åœ°æ—¶åŒº
-                long timeStamp = (long)(time - startTime).TotalMilliseconds; // ç›¸å·®æ¯«ç§’æ•°
-                //if (timeStamp < 0) timeStamp = 0;
-                //å°†C#æ—¶é—´è½¬æ¢æˆJSæ—¶é—´å­—ç¬¦ä¸²    
-                return  string.Format("\"/Date({0})/\"", timeStamp);             
+                //½«C#Ê±¼ä×ª»»³ÉJSÊ±¼ä×Ö·û´®    
+                return  string.Format("\"/Date({0})/\"", time.TimeStamp());             
             }
 
             if (obj is System.Exception)
@@ -279,7 +339,7 @@ namespace Song.ViewData
                 return JsonConvert.SerializeObject(obj);
             }
             StringBuilder sb = new StringBuilder();
-            //å¦‚æœæ˜¯Newtonsoft.Json çš„å¯¹è±¡
+            //Èç¹ûÊÇNewtonsoft.Json µÄ¶ÔÏó
             if (obj is JContainer)
             {
                 string jstr = obj.ToString();
@@ -287,7 +347,7 @@ namespace Song.ViewData
                 sb.Append(jstr);
                 return string.Format("\"{0}\"", jstr);
             }
-            //å¦‚æœæ˜¯æ•°ç»„
+            //Èç¹ûÊÇÊı×é
             else if (type.IsArray)
             {
                 Array array = (Array)obj;
@@ -301,7 +361,7 @@ namespace Song.ViewData
                 }
                 sb.Append("]");
             }
-            //å¦‚æœæ˜¯List
+            //Èç¹ûÊÇList
             else if (obj is System.Collections.IList)
             {
                 System.Collections.IList list = (System.Collections.IList)obj;
@@ -314,7 +374,7 @@ namespace Song.ViewData
                 }
                 sb.Append("]");
             }
-            //å¦‚æœæ˜¯DataTable
+            //Èç¹ûÊÇDataTable
             else if (obj is DataTable)
             {
                 sb.Append(DataTableToJson((DataTable)obj));
@@ -328,19 +388,19 @@ namespace Song.ViewData
             else
             {
                 PropertyInfo[] properties = type.GetProperties();
-                //å®ä½“å¯¹è±¡çš„å±ä¿æŒåŸæ ·ï¼Œå…¶ä½™å°å†™
+                //ÊµÌå¶ÔÏóµÄÊô±£³ÖÔ­Ñù£¬ÆäÓàĞ¡Ğ´
                 bool isLower = !(obj is WeiSha.Data.Entity) && islower;
                 int lv = ++level;
                 sb.Append("{");
                 for (int j = 0; j < properties.Length; j++)
                 {
                     PropertyInfo pi = properties[j];
-                    //å½“å‰å±æ€§çš„å€¼
+                    //µ±Ç°ÊôĞÔµÄÖµ
                     object value = type.GetProperty(pi.Name).GetValue(obj, null);
-                    //æœ‰JsonIgnoreç‰¹æ€§çš„ï¼Œç›´æ¥è·³è¿‡ï¼Œä¸ç”Ÿæˆjson
+                    //ÓĞJsonIgnoreÌØĞÔµÄ£¬Ö±½ÓÌø¹ı£¬²»Éú³Éjson
                     object[] objAttrs = pi.GetCustomAttributes(typeof(JsonIgnoreAttribute), true);
                     if (objAttrs.Length > 0) continue;
-                    //jsonå±æ€§å
+                    //jsonÊôĞÔÃû
                     string attrname = isLower ? pi.Name.ToLower() : pi.Name;
                     sb.Append(string.Format("\"{0}\":{1}", attrname, ObjectToJson(value, null, false, lv)));
                     if (j < properties.Length - 1) sb.Append(",");
@@ -350,7 +410,7 @@ namespace Song.ViewData
             return sb.ToString();
         }
         /// <summary>
-        /// DataTableè½¬jsonå­—ç¬¦
+        /// DataTable×ªjson×Ö·û
         /// </summary>
         /// <param name="dt"></param>
         /// <returns></returns>
@@ -382,9 +442,9 @@ namespace Song.ViewData
         #endregion
 
 
-        #region è¾“å‡ºxml
+        #region Êä³öxml
         /// <summary>
-        /// è¾“å‡ºXMLå­—ç¬¦ä¸²
+        /// Êä³öXML×Ö·û´®
         /// </summary>
         /// <returns></returns>
         public string ToXml()
@@ -396,9 +456,9 @@ namespace Song.ViewData
             {
                 PropertyInfo pi = properties[j];
                 if (pi.Name.Equals("DataType", StringComparison.CurrentCultureIgnoreCase)) continue;
-                //å½“å‰å±æ€§çš„å€¼
+                //µ±Ç°ÊôĞÔµÄÖµ
                 object value = info.GetProperty(pi.Name).GetValue(this, null);
-                //å±æ€§åï¼ˆåŒ…æ‹¬æ³›å‹åç§°ï¼‰
+                //ÊôĞÔÃû£¨°üÀ¨·ºĞÍÃû³Æ£©
                 string typename = pi.PropertyType.SimpleName();
                 try
                 {
@@ -413,17 +473,17 @@ namespace Song.ViewData
             return str;
         }
         /// <summary>
-        /// ä¸ºxmlè¾“å‡ºå­—æ®µ
+        /// ÎªxmlÊä³ö×Ö¶Î
         /// </summary>
-        /// <param name="typename">å­—æ®µçš„ç±»å‹åç§°</param>
-        /// <param name="value">å­—æ®µçš„å€¼</param>
+        /// <param name="typename">×Ö¶ÎµÄÀàĞÍÃû³Æ</param>
+        /// <param name="value">×Ö¶ÎµÄÖµ</param>
         /// <returns></returns>
         private string _xml_property(string typename, object value)
         {
             if (value == null) return string.Empty;
             if (typename.Equals("object", StringComparison.CurrentCultureIgnoreCase)) typename = value.GetType().Name;
             string str = "";
-            //æ ¹æ®ä¸åŒç±»å‹è¾“å‡º
+            //¸ù¾İ²»Í¬ÀàĞÍÊä³ö
             switch (typename)
             {
                 case "DateTime":
@@ -506,7 +566,7 @@ namespace Song.ViewData
             return str;
         }
         /// <summary>
-        /// JArrayå¯¹è±¡è½¬xml
+        /// JArray¶ÔÏó×ªxml
         /// </summary>
         /// <param name="arr"></param>
         /// <returns></returns>
@@ -550,7 +610,7 @@ namespace Song.ViewData
         private static string[] _numberec = { "Int16", "Int32", "Int64", "UInt16", "UInt32", "UInt64",
         "Single","Double","Decimal","SByte","Byte"};
         /// <summary>
-        /// åˆ¤æ–­ä¸€ä¸ªç±»å‹æ˜¯å¦ä¸ºæ•°å€¼å‹
+        /// ÅĞ¶ÏÒ»¸öÀàĞÍÊÇ·ñÎªÊıÖµĞÍ
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -562,20 +622,20 @@ namespace Song.ViewData
             return Array.IndexOf(_numberec, type.Name) >= 0;
         }
         /// <summary>
-        /// ç®€è¦åç§°ï¼Œä¾‹å¦‚æ³›å‹åç§°ä¸è¦å¸¦`
+        /// ¼òÒªÃû³Æ£¬ÀıÈç·ºĞÍÃû³Æ²»Òª´ø`
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
         public static string SimpleName(this Type type)
         {
-            //å±æ€§åï¼ˆåŒ…æ‹¬æ³›å‹åç§°ï¼‰
+            //ÊôĞÔÃû£¨°üÀ¨·ºĞÍÃû³Æ£©
             var nullableType = Nullable.GetUnderlyingType(type);
             string typename = nullableType != null ? nullableType.Name : type.Name;
             if (typename.IndexOf("`") > -1) typename = typename.Substring(0, typename.IndexOf("`"));
             return typename;
         }
         /// <summary>
-        /// å±æ€§åç§°æ˜¯å¦è½¬å°å†™
+        /// ÊôĞÔÃû³ÆÊÇ·ñ×ªĞ¡Ğ´
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>

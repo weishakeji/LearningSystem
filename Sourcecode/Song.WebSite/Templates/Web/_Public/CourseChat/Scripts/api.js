@@ -88,6 +88,13 @@
             var host = window.location.hostname.toLowerCase();
             return host == 'localhost' || host == '127.0.0.1';
         },
+        //判断文本是否为合法的 Base64 编码报文（仅含 Base64 字符集且长度为 4 的倍数）
+        isBase64Text: function (text) {
+            if (typeof text !== 'string') return false;
+            var s = text.replace(/\s/g, '');
+            if (s === '' || s.length % 4 !== 0) return false;
+            return /^[A-Za-z0-9+/=]+$/.test(s);
+        },
         //将数据url解码
         unescape: function (data) {
             var typeName = methods.getType(data);
@@ -464,7 +471,23 @@
             instance.interceptors.response.use(function (response) {
                 //是否加密
                 var encrypt = response.config.headers.Encrypt;
-                if (encrypt) response.data = $api.Base64.decode(response.data);
+                if (encrypt) {
+                    var raw = response.data;
+                    var contentType = (response.headers && response.headers['content-type']) || '';
+                    // 500/404 等错误页是 HTML 页面，不是加密报文；若按 Base64 解码会把页面内容解成乱码，这里跳过解码并包装成标准错误结果
+                    var isHtml = /text\/html/i.test(contentType) || (typeof raw === 'string' && /^\s*</.test(raw));
+                    if (isHtml || !methods.isBase64Text(raw)) {
+                        response.data = {
+                            success: false,
+                            result: null,
+                            datatype: 'String',
+                            message: '服务器返回了非 JSON 的错误页面（HTTP ' + response.status + '）',
+                            detail: (typeof raw === 'string' ? raw.substring(0, 500) : raw)
+                        };
+                    } else {
+                        response.data = $api.Base64.decode(raw);
+                    }
+                }
                 //保留未解析为json之前的数据
                 //response.text = response.data;
                 //如果返回的数据是字符串，这里转为json
