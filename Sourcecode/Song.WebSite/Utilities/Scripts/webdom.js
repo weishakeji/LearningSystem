@@ -895,7 +895,7 @@
         window.$start_platinfo_refresh = function (intervalMs = 5) {
             // 防止重复启动多个定时器
             if (window.__platinfo_timer) clearInterval(window.__platinfo_timer);
-            const refresh = async () => {              
+            const refresh = async () => {
                 try {
                     const platinfo = await $api.cache('Platform/PlatInfo:60');
                     window.platinfo = platinfo.data.result;
@@ -903,7 +903,7 @@
                     console.error('[platinfo_refresh] 刷新失败:', err);
                 }
             };
-            window.__platinfo_timer = setInterval(refresh, intervalMs * 1000);            
+            window.__platinfo_timer = setInterval(refresh, intervalMs * 1000);
         };
         //获取当前机构以及一些基础信息
         webdom.load.js(arr, function () {
@@ -922,7 +922,7 @@
             }).catch(err => console.error(err))
                 .finally(() => {
                     if (func != null) func();
-                    window.$start_platinfo_refresh(10);
+                    window.$start_platinfo_refresh(50 * 60);
                 });
 
         });
