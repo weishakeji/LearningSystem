@@ -1,13 +1,13 @@
 
 $ready(['../Components/page_header.js'], function (org, cfg, plat, qtype) {
-window.vapp = new Vue({
+    window.vapp = new Vue({
         el: '#vapp',
         data: {
             platinfo: {},
             organ: {},
-            config: {},      //当前机构配置项        
+            config: {},      //当前机构配置项 
 
-            loading_init: true,
+         
             //输入的学员账号
             acc: {
                 input: '',   //输入信息
@@ -52,18 +52,11 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current')
-            ).then(([platinfo, organ]) => {
-                //获取结果             
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.getvcode();
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.organ = org;
+            //机构配置信息
+            th.config = cfg;
+            th.platinfo = plat;
+            th.getvcode();          
         },
         created: function () {
 

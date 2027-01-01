@@ -23,21 +23,18 @@ $ready(["Components/largebutton.js",        //购买课程的按钮
                 selected_price: {},          //选中的价格         
 
                 loading: false,       //加载状态
-                loading_init: true,
                 loading_buy: false      //购买中的状态
             },
             mounted: function () {
                 var th = this;
-                this.loading_init = true;
+                th.organ = org;
+                //机构配置信息
+                th.config = cfg;
                 //当前的机构、登录学员、课程
                 $api.bat(
-                    $api.post('Organization/Current'),
                     $api.get('Course/ForID', { 'id': th.couid }),
                     $api.cache('Course/Datainfo', { 'couid': th.couid }),
-                ).then(([organ, course, info]) => {
-                    //机构配置信息
-                    th.organ = organ.data.result;
-                    th.config = $api.organ(th.organ).config;
+                ).then(([course, info]) => {
                     th.couinfo = info.data.result;
                     //获取专业
                     $api.cache('Subject/TreeFront', { 'orgid': th.organ.Org_ID }).then(function (req) {

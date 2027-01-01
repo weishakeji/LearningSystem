@@ -114,17 +114,9 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    th.org = req.data.result;
-                    th.form.orgid = th.org.Org_ID;
-                    th.createmap();
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => { });
+            th.org = org;
+            th.form.orgid = th.org.Org_ID;
+            th.createmap();
         },
         created: function () {
 

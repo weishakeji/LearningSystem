@@ -44,17 +44,13 @@ $ready(["/Utilities/Components/education.js"], function (org, cfg, plat, qtype) 
         mounted: function () { },
         created: function () {
             var th = this;
-            $api.bat(
-                $api.get('Account/ForID', { 'id': th.acid }),
-                $api.cache('Platform/PlatInfo'),
-                $api.get('Organization/Current')
-            ).then(([account, platinfo, organ]) => {
+            th.platinfo = plat;
+            th.organ = org;
+            //机构配置信息
+            th.config = cfg;
+            $api.get('Account/ForID', { 'id': th.acid }).then(account => {
                 //获取结果
                 th.account = account.data.result;
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
             }).catch(err => console.error(err));
         },
         computed: {

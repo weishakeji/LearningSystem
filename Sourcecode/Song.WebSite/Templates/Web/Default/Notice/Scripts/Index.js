@@ -6,8 +6,8 @@ $ready(function (org, cfg, plat, qtype) {
             platinfo: {},
             org: {},
             config: {},      //当前机构配置项
-        
-            form: { 'orgid': 0, 'search': '', 'size': 10,  'index': 1 },
+
+            form: { 'orgid': 0, 'search': '', 'size': 10, 'index': 1 },
             datas: [],
             total: 1, //总记录数
             totalpages: 1, //总页数
@@ -16,20 +16,11 @@ $ready(function (org, cfg, plat, qtype) {
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.cache('Platform/PlatInfo'),
-                $api.get('Organization/Current')
-            ).then(([platinfo, org]) => {
-                //获取结果             
-                th.platinfo = platinfo.data.result;
-                th.org = org.data.result;
-                th.config = $api.organ(th.org).config;
-                th.form.orgid = th.org.Org_ID;
-                th.handleCurrentChange(1);
-            }).catch(function (err) {
-                alert(err);
-                console.error(err);
-            });
+            th.org = org;
+            th.config = cfg;
+            th.form.orgid = th.org.Org_ID;
+            th.platinfo = plat;
+            th.handleCurrentChange(1);
         },
         created: function () {
         },
