@@ -1653,33 +1653,18 @@ $api.effect(function () {
 //示例： <span copyright="powerby"></span> html属性增加copyright，其值为copyrigth.weisha中的节点；
 //示例： <a copyright="url"></a>，超链接的href属性将显示copyright中的url
 window.copyright = function () {
-    $api.get('Copyright/Info').then(function (req) {
-        if (req.data.success) {
-            let copyright = req.data.result;
-            //$api.copyright = copyright;
-            let nodes = document.querySelectorAll("*[copyright]");
-            for (let i = 0; i < nodes.length; i++) {
-                let node = nodes[i];
-                let name = node.tagName.toLowerCase();
-                let val = $api.trim(node.getAttribute("copyright"));
-                for (let attr in copyright) {
-                    if (attr == val) {
-                        let txt = copyright[attr];
-                        switch (name) {
-                            case "a":
-                                node.setAttribute("href", txt);
-                                break;
-                            case "img":
-                                node.setAttribute("src", txt);
-                                break;
-                            default:
-                                node.innerText = txt;
-                        }
-                    }
-                }
-            }
-        }
-    }).catch(err => { });
+    $api.get('Copyright/Info').then(req => {
+        if (!req?.data?.success) return;
+        const copyright = req.data.result;
+        document.querySelectorAll('[copyright]').forEach(node => {
+            const txt = copyright[($api.trim(node.getAttribute('copyright')))];
+            if (txt == null) return;
+            const tag = node.tagName.toLowerCase();
+            tag === 'a' ? node.setAttribute('href', txt)
+                : tag === 'img' ? node.setAttribute('src', txt)
+                    : (node.textContent = txt);
+        });
+    }).catch(() => { });
 };
 document.addEventListener("DOMContentLoaded", window.copyright);
 window.setTimeout(window.copyright, 1000);

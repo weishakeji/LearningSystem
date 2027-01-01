@@ -13,6 +13,7 @@ namespace Song.ViewData.Methods
     /// 自定义版权信息
     /// </summary>
     [HttpGet,HttpPut]
+    [SignVerify]
     public class Copyright : IViewAPI
     {
         private string xmlPath = WeiSha.Core.Copyright.File;

@@ -65,7 +65,7 @@
             $dom.corejs(function () {
                 let jsfilearr = window.$customize_componentjs(jsfile);
                 window.$components(jsfilearr, function () {
-                    window.$init_load(func);
+                   if(func)func();
                     window.$init_func();
                 });
             });
@@ -127,45 +127,5 @@
                 'referrer': encodeURIComponent(location.href)
             });
         };
-    };
-    // 初始加载
-    window.$init_load = async function (func) {
-        try {
-            const [platinfo, org, questypes] = await $api.bat(
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current'),
-                $api.cache('Question/Types:99999')      // 试题类型
-            );
-            // 平台信息
-            window.platinfo = platinfo.data.result;
-            // 机构信息与机构配置
-            window.org = org.data.result;
-            window.config = $api.organ(window.org).config;
-            document.title += ' - ' + window.org.Org_PlatformName;
-            // 试题类型
-            window.questypes = questypes.data.result;
-        } catch (err) {
-            console.error('[init_load] 初始化失败:', err);
-        } finally {
-            if (func != null) func(window.org, window.platinfo, window.config, window.questypes);
-            //
-            window.$start_platinfo_refresh(50);
-        }
-    };
-    // 每 5 分钟刷新一次平台信息
-    window.$start_platinfo_refresh = function (intervalMs = 5) {
-        // 防止重复启动多个定时器
-        if (window.__platinfo_timer) clearInterval(window.__platinfo_timer);
-        const refresh = async () => {
-            try {
-                const platinfo = await $api.cache('Platform/PlatInfo:60');
-                window.platinfo = platinfo.data.result;
-
-            } catch (err) {
-                console.error('[platinfo_refresh] 刷新失败:', err);
-            }
-        };
-        window.__platinfo_timer = setInterval(refresh, intervalMs * 60 * 1000);
-        return window.__platinfo_timer;
     };
 })();

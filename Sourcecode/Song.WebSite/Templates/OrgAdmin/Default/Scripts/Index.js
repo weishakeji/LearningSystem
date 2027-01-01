@@ -19,7 +19,7 @@ $ctrljs(function () {
             doc.setAttribute('oncontextmenu', "javascript:return false;");
         });
     });
-    window.$init_load(function (org, platinfo) {
+    (function (org, platinfo) {
         //皮肤设置,默认取第一个：'Admin2025', 'Education', 'win10', 'win7'
         window.$skins.setup('', function (skin) {
             if (skin == null) return;
@@ -29,7 +29,7 @@ $ctrljs(function () {
         });
         //获取结果    
         window.$loyout(platinfo, org);
-    });
+    })(window.org, window.platinfo);
     /*
     //
     $api.bat(
