@@ -8,7 +8,7 @@
             $dom.path() + 'styles/dropmenu.css',
             '/Utilities/Fonts/icon.css',
             '/Utilities/Fonts/SvgIcons/svg.css',
-        ], $dom.selfresource)
+        ], $dom.selfresource);
     }, 0);
     //加载相关组件
     window.$components = function (jsfile, f) {

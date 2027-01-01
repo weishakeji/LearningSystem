@@ -135,7 +135,7 @@ Vue.component('methods', {
     //api:接口类
     //search:搜索关键字
     //index:接口索引
-    props: ['api', 'search','index'],
+    props: ['api', 'search', 'index'],
     data: function () {
         return {
             methods: [], //方法列表
@@ -144,7 +144,9 @@ Vue.component('methods', {
         }
     },
     computed: {},
-    mounted: function () {
+    mounted: async function () {
+        const platinfo = await $api.cache('Platform/PlatInfo:60');
+        window.platinfo = platinfo.data.result;
         this.getmethods();
     },
     methods: {
