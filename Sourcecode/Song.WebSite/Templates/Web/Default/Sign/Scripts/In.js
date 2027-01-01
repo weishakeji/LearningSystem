@@ -4,7 +4,7 @@ $ready(['/Utilities/Components/avatar.js',
     '/Utilities/Components/Sign/Login.js',
     "../Components/subject_rec.js",
     '../scripts/pagebox.js',
-], function () {
+], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

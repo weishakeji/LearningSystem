@@ -1,7 +1,7 @@
 
 $ready(["Components/video_list.js",
     "/Utilities/Components/upload-chunked.js",
-    '/Utilities/Qiniuyun/qiniu-web-player-1.2.3.js'], function () {
+    '/Utilities/Qiniuyun/qiniu-web-player-1.2.3.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

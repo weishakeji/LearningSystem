@@ -11,7 +11,7 @@ $ready(['/Utilities/Components/question/function.js',
     'Components/ques_ansitem.js',
     'Components/ques_ansedit.js',
     'Components/enter_button.js'],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

@@ -1,5 +1,5 @@
 
-$ready(['Components/links_count.js'], function () {
+$ready(['Components/links_count.js'], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

@@ -3,7 +3,7 @@ $ready([
     '/Utilities/Components/question/function.js',
     '../Question/Components/ques_type.js',
     '../TestPaper/Components/group.js'
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

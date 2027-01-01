@@ -6,7 +6,7 @@
     '/Utilities/prism/prism.css',        //高亮显示
     '/Utilities/jsontreejs/jsonTree.css',
     '/Utilities/jsontreejs/themes/light/jsontree.js.light.theme.css'
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

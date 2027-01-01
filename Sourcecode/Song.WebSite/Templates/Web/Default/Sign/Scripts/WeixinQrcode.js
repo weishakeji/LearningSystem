@@ -1,5 +1,5 @@
 
-$ready(['https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js'], function () {
+$ready(['https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

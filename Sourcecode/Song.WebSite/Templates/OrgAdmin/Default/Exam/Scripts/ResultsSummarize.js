@@ -1,5 +1,5 @@
 ﻿
-$ready(['../Components/score.js'],function () {
+$ready(['../Components/score.js'],function (org, cfg, plat, qtype) {
 
     window.vapp = new Vue({
         el: '#app',

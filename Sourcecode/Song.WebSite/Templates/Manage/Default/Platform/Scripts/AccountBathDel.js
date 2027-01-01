@@ -1,5 +1,5 @@
 
-$ready(['/Utilities/Components/student_batch.js'], function () {
+$ready(['/Utilities/Components/student_batch.js'], function (org, cfg, plat, qtype) {
 window.vue = new Vue({
         el: '#vapp',
         data: {

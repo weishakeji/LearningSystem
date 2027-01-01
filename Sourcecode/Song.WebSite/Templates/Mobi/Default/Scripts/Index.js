@@ -1,6 +1,6 @@
 
 $ready(['Components/courses.js',
-    "/Utilities/Components/popup-notice.js"], function () {
+    "/Utilities/Components/popup-notice.js"], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

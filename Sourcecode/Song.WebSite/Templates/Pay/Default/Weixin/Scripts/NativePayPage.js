@@ -1,6 +1,6 @@
 
 $ready(['/Utilities/Components/avatar.js',
-    '/Utilities/Scripts/qrcode.js'], function () {
+    '/Utilities/Scripts/qrcode.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

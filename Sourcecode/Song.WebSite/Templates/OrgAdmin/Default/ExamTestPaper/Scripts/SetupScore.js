@@ -1,7 +1,7 @@
 $ready(['../Question/Components/ques_type.js',
     'Components/quesscores.js'   //试题的分数
 ],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

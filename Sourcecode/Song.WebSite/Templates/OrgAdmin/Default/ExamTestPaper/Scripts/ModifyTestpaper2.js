@@ -1,6 +1,6 @@
 $ready(['../Question/Components/ques_type.js',
     'Components/papertype.js'],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

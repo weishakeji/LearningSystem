@@ -1,5 +1,5 @@
 
-$ready(['/Utilities/Components/question/function.js'], function () {
+$ready(['/Utilities/Components/question/function.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

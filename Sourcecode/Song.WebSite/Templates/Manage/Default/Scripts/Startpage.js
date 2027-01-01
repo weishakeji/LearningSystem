@@ -1,5 +1,5 @@
 
-$ready(["/Utilities/Viewport/datav.min.vue.js"], function () {
+$ready(["/Utilities/Viewport/datav.min.vue.js"], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

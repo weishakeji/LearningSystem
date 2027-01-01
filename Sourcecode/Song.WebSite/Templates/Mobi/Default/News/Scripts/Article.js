@@ -1,5 +1,5 @@
 
-$ready(['Components/SearchInput.js'], function () {
+$ready(['Components/SearchInput.js'], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

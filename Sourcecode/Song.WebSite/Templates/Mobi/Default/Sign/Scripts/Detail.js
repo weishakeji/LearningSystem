@@ -1,6 +1,6 @@
 
 $ready(['/Utilities/ElementUi/index.js',
-    '/Utilities/Components/education.js'], function () {
+    '/Utilities/Components/education.js'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

@@ -2,7 +2,7 @@
 $ready(['Components/setscore.js',
     '../Components/score.js',
 ],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#app',
             data: {

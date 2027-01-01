@@ -1,7 +1,7 @@
 
 $ready(['/Utilities/OtherLogin/config.js',      //第三方登录的配置项
     '/Utilities/Components/Sign/Login.js'
-], function () {
+], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

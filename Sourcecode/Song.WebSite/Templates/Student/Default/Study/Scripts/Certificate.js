@@ -1,5 +1,5 @@
 
-$ready(['Components/progress_value.js'], function () {
+$ready(['Components/progress_value.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

@@ -1,6 +1,6 @@
 
 $ready([
-    '/Utilities/baiduMap/map_show.js'], function () {
+    '/Utilities/baiduMap/map_show.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

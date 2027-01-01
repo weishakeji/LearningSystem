@@ -1,6 +1,6 @@
 
 $ready(['Components/page_header.js',
-    '/Utilities/Scripts/mobile-detect.min.js'], function () {
+    '/Utilities/Scripts/mobile-detect.min.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

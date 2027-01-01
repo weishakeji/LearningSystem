@@ -1,5 +1,5 @@
 
-$ready(["/Utilities/Components/upload-chunked.js"], function () {
+$ready(["/Utilities/Components/upload-chunked.js"], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

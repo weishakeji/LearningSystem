@@ -7,7 +7,7 @@ $ready(['/Utilities/Qiniuyun/qiniu-web-player-1.2.3.js',
     'Components/accessory.js',
     'Components/study_video.js',
     'Components/study_live.js',
-    'Components/study_float.js'], function () {
+    'Components/study_float.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

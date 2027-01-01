@@ -1,5 +1,5 @@
 
-$ready(['/Utilities/Components/avatar.js'], function () {
+$ready(['/Utilities/Components/avatar.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

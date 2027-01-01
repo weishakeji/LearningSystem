@@ -6,7 +6,7 @@ $ready(['../scripts/pagebox.js',
     'Components/progress_video.js',
     '../Components/courses.js',
     '/Utilities/Scripts/qrcode.js',
-    $dom.path() + 'styles/pagebox.css'], function () {
+    $dom.path() + 'styles/pagebox.css'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

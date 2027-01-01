@@ -1,7 +1,7 @@
 
 $ready(['Components/Articles.js',
     "../Components/subject_rec.js",
-    'Components/SearchInput.js'], function () {
+    'Components/SearchInput.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

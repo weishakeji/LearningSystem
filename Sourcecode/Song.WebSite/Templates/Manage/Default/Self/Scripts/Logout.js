@@ -1,5 +1,5 @@
 ﻿
-$ready(function () {
+$ready(function (org, cfg, plat, qtype) {
     var vue = new Vue({
         el: '#vapp',
         data: {

@@ -1,6 +1,6 @@
 
 $ready(['Components/ExerciseState.js',
-    'Components/OutlineList.js'], function () {
+    'Components/OutlineList.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

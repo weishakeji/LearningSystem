@@ -2,7 +2,7 @@ document.oncontextmenu = function () {
     return false;
 }
 $ready(['../scripts/pagebox.js',
-    '/Utilities/Components/upload-img.js'], function () {
+    '/Utilities/Components/upload-img.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

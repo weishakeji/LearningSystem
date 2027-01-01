@@ -1,6 +1,6 @@
 $ready(['Components/createscore.js',
     'Components/createbatchscore.js'],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

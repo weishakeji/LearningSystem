@@ -1,6 +1,6 @@
 
 $ready(['Components/progress_value.js',
-    '/Utilities/Scripts/qrcode.js'], function () {
+    '/Utilities/Scripts/qrcode.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

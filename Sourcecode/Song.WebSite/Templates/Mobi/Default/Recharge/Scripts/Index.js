@@ -1,6 +1,6 @@
 
 $ready(['../Components/page_header.js',
-    '/Utilities/Scripts/reqrcode.js'], function () {
+    '/Utilities/Scripts/reqrcode.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

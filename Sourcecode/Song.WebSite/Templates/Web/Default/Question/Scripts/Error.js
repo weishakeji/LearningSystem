@@ -9,7 +9,7 @@ $ready(['/Utilities/Components/question/function.js',
     //'Components/PromptPanel.js',        //刚打开时的提示面板，手式操作的指引
     'Components/Quesbuttons.js',        //试题右上角的按钮，报错、笔记、收藏
     'Components/ExerciseState.js'       //记录学习状态
-], function () {
+], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

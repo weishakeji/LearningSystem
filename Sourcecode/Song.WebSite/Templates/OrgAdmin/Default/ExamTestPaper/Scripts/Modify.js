@@ -1,4 +1,4 @@
-$ready(['Components/papertype.js',], function () {
+$ready(['Components/papertype.js',], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

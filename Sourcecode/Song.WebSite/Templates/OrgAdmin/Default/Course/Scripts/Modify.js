@@ -1,4 +1,4 @@
-﻿$ready(function () {
+﻿$ready(function (org, cfg, plat, qtype) {
     /*
         //加载窗体组件
         $ctrljs(function () {

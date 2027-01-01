@@ -3,7 +3,7 @@ $ready(['Components/Question.js',
     'Components/Quesbuttons.js',
     'Components/AnswerCard.js',
     '/Utilities/Components/question/function.js',
-    'Components/ExercisesState.js'], function () {
+    'Components/ExercisesState.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

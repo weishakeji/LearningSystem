@@ -2,7 +2,7 @@ $ready(['/Utilities/Components/upload-excel.js',
     '../Question/Components/ques_type.js',
     'Components/selectpart.js',
     'Components/selectknl.js',],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

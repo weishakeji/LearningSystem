@@ -3,7 +3,7 @@ $ready(['/Utilities/Components/question/review.js',
     '/Utilities/Components/question/function.js',
     '/Utilities/panel/scripts/ctrls.js',
     '/Utilities/panel/scripts/pagebox.js',
-    'Components/group.js'], function () {
+    'Components/group.js'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

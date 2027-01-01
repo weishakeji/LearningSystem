@@ -6,7 +6,7 @@ $ready(['/Utilities/Components/question/function.js',
     'Components/QuesArea.js',           //试题区域    
     'Components/AnswerCard.js',
     '../scripts/pagebox.js',
-    'Components/result.js'], function () {
+    'Components/result.js'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

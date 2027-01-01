@@ -5,7 +5,7 @@ $ready([
     '../Student/Components/ques_progress.js',
     'Components/exam_test.js',       //结课考试
     'Components/courimg.js'         //课程图片
-], function () {
+], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

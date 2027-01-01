@@ -1,4 +1,4 @@
-﻿$ready(function () {
+﻿$ready(function (org, cfg, plat, qtype) {
     window.vm = new Vue({
         el: '#vapp',
         data: {

@@ -5,7 +5,7 @@ $ready([
     'Components/papertype.js',  //试卷类型
     'Components/quesrow.js',     //试题在试卷中的显示
     'Components/quesscores.js'   //试题的分数
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

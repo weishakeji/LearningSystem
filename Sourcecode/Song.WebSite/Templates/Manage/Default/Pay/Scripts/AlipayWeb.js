@@ -1,6 +1,6 @@
 
 $ready(['Components/interface_type.js',
-    'Components/modifybox.js'], function () {
+    'Components/modifybox.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: function () {

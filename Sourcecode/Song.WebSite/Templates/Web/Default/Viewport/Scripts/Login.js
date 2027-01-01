@@ -1,7 +1,7 @@
 
 $ready(['/Utilities/echarts/echarts.min.js',
     '/Utilities/baiduMap/map_show.js',
-    '/Utilities/Components/date_range.js',], function () {
+    '/Utilities/Components/date_range.js',], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

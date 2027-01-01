@@ -1,5 +1,5 @@
 
-$ready(['../Components/page_header.js'], function () {
+$ready(['../Components/page_header.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

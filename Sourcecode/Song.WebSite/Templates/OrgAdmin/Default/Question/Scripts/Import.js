@@ -1,6 +1,6 @@
 
 $ready(["/Utilities/Components/upload-excel.js",
-    'Components/ques_type.js'], function () {
+    'Components/ques_type.js'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

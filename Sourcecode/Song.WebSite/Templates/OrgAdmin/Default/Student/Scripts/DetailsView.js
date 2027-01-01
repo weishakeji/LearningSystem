@@ -1,5 +1,5 @@
 
-$ready(['Components/outline_progress.js'], function () {
+$ready(['Components/outline_progress.js'], function (org, cfg, plat, qtype) {
 //禁用鼠标右键
     document.addEventListener('contextmenu', function (e) {
         //设置章节学习进度为完成

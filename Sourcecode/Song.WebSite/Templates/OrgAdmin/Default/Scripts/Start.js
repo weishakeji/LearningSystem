@@ -7,7 +7,7 @@ $ready(['Viewport/Components/piece.js',
 
     '/Utilities/echarts/echarts.min.js',
     'Viewport/Components/map_display.js',
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

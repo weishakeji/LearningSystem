@@ -2,7 +2,7 @@
 $ready(["/Utilities/Viewport/datav.min.vue.js",
     "Components/number.js",
     "Components/studylog.js",
-    "Components/map_henan.js"], function () {
+    "Components/map_henan.js"], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

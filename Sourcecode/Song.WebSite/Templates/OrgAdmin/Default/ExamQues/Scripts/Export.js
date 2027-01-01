@@ -3,7 +3,7 @@ $ready(['../Question/Components/ques_type.js',
     'Components/selectpart.js',
     'Components/selectknl.js',
     'Components/selecttag.js',],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

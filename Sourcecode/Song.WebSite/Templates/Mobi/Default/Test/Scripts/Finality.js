@@ -1,6 +1,6 @@
 
 $ready(['../Course/Components/topbar.js',
-    'Components/final_condition.js'], function () {
+    'Components/final_condition.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

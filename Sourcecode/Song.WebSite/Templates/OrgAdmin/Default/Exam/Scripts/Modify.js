@@ -3,7 +3,7 @@ $ready(["Components/group_select.js",
     "Components/accountselect.js",
     "Components/student_select.js",
     "../ExamTestPaper/Components/papertype.js"  //试卷类型
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

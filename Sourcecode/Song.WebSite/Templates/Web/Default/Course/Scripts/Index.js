@@ -1,7 +1,7 @@
 
 $ready(["../Components/page_header.js",
     "../Components/page_footer.js",
-    "../Components/subject_show.js"], function () {
+    "../Components/subject_show.js"], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

@@ -9,7 +9,7 @@ $ready(['/Utilities/Qiniuyun/qiniu-web-player-1.2.3.js',
     'Components/study_chat.js',         //交流咨询
     'Components/progress_video.js',     //章节视频的学习进度
     'Components/accessory.js',      //课程附件
-    '../scripts/pagebox.js'], function () {
+    '../scripts/pagebox.js'], function (org, cfg, plat, qtype) {
         //var couid = $api.querystring("couid");
         window.vapp = new Vue({
             el: '#vapp',

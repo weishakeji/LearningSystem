@@ -1,6 +1,6 @@
 
 $ready(['/Utilities/Components/question/review.js',
-    '/Utilities/Components/question/function.js'], function () {
+    '/Utilities/Components/question/function.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

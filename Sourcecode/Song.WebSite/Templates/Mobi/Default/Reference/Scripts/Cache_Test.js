@@ -1,4 +1,4 @@
-$ready(function () {
+$ready(function (org, cfg, plat, qtype) {
     function cache(version) {
         var db_version = version ? version : Number($api.storage('cache_db_version'));
         db_version = isNaN(db_version) ? 1 : db_version;

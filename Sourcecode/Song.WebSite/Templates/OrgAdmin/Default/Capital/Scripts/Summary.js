@@ -1,6 +1,6 @@
 
 $ready(['/Utilities/echarts/echarts.min.js',
-    'Components/monthlychart.js',], function () {
+    'Components/monthlychart.js',], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

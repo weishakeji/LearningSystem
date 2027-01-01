@@ -1,6 +1,6 @@
 
 $ready(['Components/account_header.js',
-    '/Utilities/OtherLogin/config.js'], function () {
+    '/Utilities/OtherLogin/config.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

@@ -2,7 +2,7 @@ $ready(
     ['../Components/courses.js',
         '../Components/course.js',
         '/Utilities/baiduMap/map_show.js'],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

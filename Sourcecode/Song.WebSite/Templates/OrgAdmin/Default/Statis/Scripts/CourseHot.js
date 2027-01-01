@@ -1,7 +1,7 @@
 
 $ready(['../Course/Components/course_data.js',
     '../Course/Components/course_income.js',
-    '../Course/Components/course_prices.js'], function () {
+    '../Course/Components/course_prices.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

@@ -2,7 +2,7 @@
 $ready(['Components/ques_count.js',
     'Components/fromtype0.js',
     'Components/fromtype1.js',
-    '../Question/Components/ques_type.js'], function () {
+    '../Question/Components/ques_type.js'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

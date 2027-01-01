@@ -3,7 +3,7 @@ $ready([
     '../Question/Components/ques_type.js',
     'Components/ques_diff.js',
     'Components/ques_collect.js'
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

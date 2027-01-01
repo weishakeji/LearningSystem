@@ -1,6 +1,6 @@
 
 $ready(["Components/course_menus.js",
-    "Components/progress_video.js"], function () {
+    "Components/progress_video.js"], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

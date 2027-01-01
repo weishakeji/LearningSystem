@@ -3,7 +3,7 @@ $ready(['../Components/courses.js',
     'Components/purchase_data.js',
     'Components/video_progress.js',
     'Components/ques_progress.js',
-    'Components/exam_test.js'], function () {
+    'Components/exam_test.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

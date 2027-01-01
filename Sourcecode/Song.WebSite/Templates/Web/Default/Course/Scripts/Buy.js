@@ -2,7 +2,7 @@
 $ready(["Components/largebutton.js",        //购买课程的按钮
     "Components/breadcrumb.js",         //顶部面包屑    
     "../Components/courses.js",
-    '/Utilities/Scripts/qrcode.js'], function () {
+    '/Utilities/Scripts/qrcode.js'], function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

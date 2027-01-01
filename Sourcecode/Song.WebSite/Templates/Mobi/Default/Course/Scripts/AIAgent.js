@@ -1,7 +1,7 @@
 $ready(['Components/topbar.js',
     '/Utilities/Components/avatar.js',
     '/Utilities/Scripts/marked.min.js'],
-    function () {
+    function (org, cfg, plat, qtype) {
         window.vapp = new Vue({
             el: '#vapp',
             data: {

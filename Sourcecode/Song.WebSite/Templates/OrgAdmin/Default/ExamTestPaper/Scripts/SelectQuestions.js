@@ -9,7 +9,7 @@ $ready([
     'Components/selectparts.js',        //试题分类的选择
     'Components/selectknl.js',
     'Components/selecttags.js',
-], function () {
+], function (org, cfg, plat, qtype) {
     window.vapp = new Vue({
         el: '#vapp',
         data: {

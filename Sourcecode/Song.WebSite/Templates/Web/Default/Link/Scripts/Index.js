@@ -1,5 +1,5 @@
 
-$ready(["../Components/links.js"], function () {
+$ready(["../Components/links.js"], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {

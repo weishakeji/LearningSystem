@@ -1,5 +1,5 @@
 
-$ready(['Components/outline_progress.js'], function () {
+$ready(['Components/outline_progress.js'], function (org, cfg, plat, qtype) {
 window.vapp = new Vue({
         el: '#vapp',
         data: {
