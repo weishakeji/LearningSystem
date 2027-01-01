@@ -55,10 +55,12 @@
 
     //加载组件所需的javascript文件
     window.$ctrljs = function (f) {
-        $dom.corejs(function () {
+        $dom.corejs(function (org, config, platinfo, questypes) {
             var arr = ['pagebox', 'treemenu', 'dropmenu', 'tabs', 'verticalbar', 'timer', 'skins', 'login'];
             for (var t in arr) arr[t] = $dom.path() + 'Panel/Scripts/' + arr[t] + '.js';
-            $dom.load.js(arr, f);
+            $dom.load.js(arr, () => {
+                if (f) f(org, config, platinfo, questypes)
+            });
         }, ['/Utilities/Panel/Scripts/ctrls.js']);
     };
     //加载必要的资源完成
@@ -77,11 +79,11 @@
         }
         $dom.load.css(cssfile);
         $dom.ready(function () {
-            $dom.corejs(function () {
+            $dom.corejs(function (org, config, platinfo, questypes) {
                 let jsfilearr = window.$customize_componentjs(jsfile);
-                window.$components(jsfilearr, function () {                    
+                window.$components(jsfilearr, function () {
                     window.$init_func();
-                    if (func) func();
+                    if (func) func(org, config, platinfo, questypes);
                 });
             });
         });

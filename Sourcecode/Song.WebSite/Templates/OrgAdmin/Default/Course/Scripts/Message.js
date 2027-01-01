@@ -1,6 +1,6 @@
 
 $ready(['../Components/outline_cascader.js'], function () {
-window.vapp = new Vue({
+    window.vapp = new Vue({
         el: '#vapp',
         data: {
             couid: $api.querystring('id'),

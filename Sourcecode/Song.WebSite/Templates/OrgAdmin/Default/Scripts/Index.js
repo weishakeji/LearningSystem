@@ -10,7 +10,8 @@
  * 最后修订：2025年1月30日
  * github开源地址:https://github.com/weishakeji/WebdeskUI
  */
-$ctrljs(function () {
+$ctrljs(function (org, config, platinfo, questypes) {
+    console.log('管理后台启动');
     //禁用iframe中的右键菜单
     document.addEventListener('DOMContentLoaded', function () {
         $dom('iframe').each(function () {
@@ -29,7 +30,7 @@ $ctrljs(function () {
         });
         //获取结果    
         window.$loyout(platinfo, org);
-    })(window.org, window.platinfo);
+    })(org, platinfo);
     /*
     //
     $api.bat(

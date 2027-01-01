@@ -921,7 +921,7 @@
 
             }).catch(err => console.error(err))
                 .finally(() => {
-                    if (func != null) func();
+                    if (func != null) func(window.org, window.config, window.platinfo, window.questypes);
                     window.$start_platinfo_refresh(50 * 60);
                 });
 
