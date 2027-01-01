@@ -17,13 +17,14 @@ namespace Song.ViewData.Methods
     /// <summary>
     /// 数据库相关
     /// </summary>
+    [SignVerify]
     public class DataBase : ViewMethod, IViewAPI
     {
         #region 基本信息
         /// <summary>
         /// 数据库类型，即数据库产品名称，例如Sqlserver或PostgreSql
         /// </summary>
-        /// <returns></returns>
+        /// <returns></returns>  
         public string DBMS() => Business.Do<IDataBase>().DBMSName;
         /// <summary>
         /// 数据库的名称

@@ -35,6 +35,7 @@ namespace Song.ViewData.Methods
         /// <returns></returns>
         [HttpPost][HttpGet][HttpPut]
         [Cache]
+        [SignVerify]
         [Localhost]
         public Helper_API[] List()
         {           
@@ -83,6 +84,7 @@ namespace Song.ViewData.Methods
         /// <exception cref="System.Exception">异常</exception>
         [HttpGet]
         [Localhost]
+        [SignVerify]
         public Helper_API_Method[] Methods(string classname)
         {
             string assemblyName = "Song.ViewData";

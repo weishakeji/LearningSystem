@@ -96,6 +96,7 @@ namespace Song.ViewData.Methods
         /// 授权的商业版本的详细信息
         /// </summary>
         /// <returns></returns>
+        [SignVerify]
         public WeiSha.Core.License Edition()
         {
             WeiSha.Core.License lic = WeiSha.Core.License.Value;
@@ -106,6 +107,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns></returns>
         [HttpGet]
+        [SignVerify]
         [Cache(Expires = int.MaxValue)]
         public JObject Version() => Business.Do<ISystemPara>().VersionDetail();
         /// <summary>
@@ -113,6 +115,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns></returns>
         [HttpGet]
+        [SignVerify]
         public string Domain()
         {
             return WeiSha.Core.Server.MainName;
@@ -122,6 +125,7 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns></returns>
         [HttpGet]
+        [SignVerify]
         public string ServerPort()
         {
             return WeiSha.Core.Server.Port;
@@ -131,12 +135,33 @@ namespace Song.ViewData.Methods
         /// </summary>
         /// <returns>时间戳，客户端通过eval('new ' + eval('/Date({$servertime})/').source)转为本地时间</returns>
         [HttpGet, HttpPost]
+        [SignVerify]
         public long ServerTime()
         {
             // 新版 WeiSha.Core(2.0.9862.26374) 已移除 Server.getTime()，此处按其原实现等价移植，
             // 返回 Unix 毫秒时间戳（原实现：DateTime.Now - ToLocalTime(new DateTime(1970,1,1))）
             return (long)(DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1))).TotalMilliseconds;
         }       
+        #region 异常测试（临时，测试完可整段删除）
+        /// <summary>
+        /// 测试用：主动抛出带内层异常的异常，用于验证 API 出错时返回异常信息与堆栈
+        /// 调用地址：/api/v2/Platform/TestThrow
+        /// 说明：标 [SignVerify] 是为了绕过签名校验（本特性 IsVerify 默认 false 时即豁免）
+        /// </summary>
+        [HttpGet, HttpPost]
+        [SignVerify]
+        public string TestThrow()
+        {
+            try
+            {
+                throw new InvalidOperationException("测试最内层异常：数据库连接字符串为空");
+            }
+            catch (Exception inner)
+            {
+                throw new Exception("测试外层异常：数据访问失败，详见内层异常", inner);
+            }
+        }
+        #endregion
         /// <summary>
         /// 是否支持多机构
         /// </summary>

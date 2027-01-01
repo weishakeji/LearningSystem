@@ -13,7 +13,6 @@ namespace Song.ViewData.Attri
     /// <summary>
     /// 访问签名的验证
     /// </summary>
-    [AttributeUsage(AttributeTargets.Method)]
     public class SignVerifyAttribute : WeishaAttr
     {
         /// <summary>
