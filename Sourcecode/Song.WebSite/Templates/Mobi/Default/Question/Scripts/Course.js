@@ -58,14 +58,13 @@ window.vapp = new Vue({
         created: function () {
             var th = this;
             th.loading = true;
-            //当前机构，当前登录学员,当前课程
+            th.organ = org;
+            //当前登录学员,当前课程
             $api.bat(
-                $api.get('Organization/Current'),
                 $api.get('Account/Current'),
                 $api.cache('Course/ForID', { 'id': th.couid })
-            ).then(([organ, account, course]) => {
-                //机构和当前学员
-                th.organ = organ.data.result;
+            ).then(([account, course]) => {
+                //当前学员
                 th.account = account.data.result;
                 //课程
                 th.course = course.data.result;

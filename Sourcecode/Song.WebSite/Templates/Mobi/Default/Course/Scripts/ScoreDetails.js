@@ -24,19 +24,17 @@ $ready(['Components/topbar.js'],
             mounted: function () {
                 var th = this;
                 th.loading_init = true;
+                th.platinfo = plat;
+                th.organ = org;
+                //机构配置信息
+                th.config = cfg;
                 $api.bat(
                     $api.get('Account/current'),
-                    $api.get("Course/ForID", { "id": th.couid }),
-                    $api.cache('Platform/PlatInfo'),
-                    $api.get('Organization/Current')
-                ).then(([account, cou, platinfo, organ]) => {
+                    $api.get("Course/ForID", { "id": th.couid })
+                ).then(([account, cou]) => {
                     //获取结果
                     th.account = account.data.result;
                     th.course = cou.data.result;
-                    th.platinfo = platinfo.data.result;
-                    th.organ = organ.data.result;
-                    //机构配置信息
-                    th.config = $api.organ(th.organ).config;
                     th.getpurchase();
 
                 }).catch(err => console.error(err))

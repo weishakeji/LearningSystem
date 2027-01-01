@@ -25,22 +25,20 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
+            th.platinfo = plat;
+            th.org = org;
+            //机构配置信息
+            th.config = cfg;
             $api.bat(
                 $api.get('Account/Current'),
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current'),
                 $api.get('Course/ForID', { 'id': this.couid }),
                 $api.cache('Course/Datainfo', { 'couid': this.couid }),
                 $api.get('Course/Studied', { 'couid': this.couid })
-            ).then(([account, platinfo, organ, course, info, studied]) => {
+            ).then(([account, course, info, studied]) => {
                 //获取结果
                 th.account = account.data.result;
-                th.platinfo = platinfo.data.result;
                 th.studied = studied.data.result;
                 console.log(th.studied);
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
                 th.course = course.data.result;
                 th.couinfo = info.data.result;
                 $api.get('Course/Owned', { 'couid': th.couid, 'acid': th.account.Ac_ID }).then(function (req) {

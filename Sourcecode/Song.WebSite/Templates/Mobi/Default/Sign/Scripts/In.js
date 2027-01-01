@@ -17,17 +17,13 @@ window.vapp = new Vue({
             var th = this;
             th.loading = true;
             //平台信息
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current')
-            ).then(([acc, platinfo, org]) => {
-                //获取结果   
+            th.platinfo = plat;
+            th.organ = org;
+            //机构配置信息
+            th.config = cfg;
+            $api.get('Account/Current').then(acc => {
+                //获取结果
                 th.account = acc.data.result;
-                th.platinfo = platinfo.data.result;
-                th.organ = org.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
             }).catch(err => console.error(err))
                 .finally(() => th.loading = false);
         },

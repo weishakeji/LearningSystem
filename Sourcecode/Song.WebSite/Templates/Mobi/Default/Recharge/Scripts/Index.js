@@ -24,18 +24,16 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
+            th.platinfo = plat;
+            th.organ = org;
+            //机构配置信息
+            th.config = cfg;
             $api.bat(
                 $api.get('Account/Current'),
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current'),
                 $api.get('Pay/ListEnable', { 'platform': 'mobi' })
-            ).then(([account, platinfo, organ, payi]) => {
+            ).then(([account, payi]) => {
                 //获取结果
                 th.account = account.data.result;
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
                 //支付接口
                 th.paypis = th.pay_scene(payi.data.result);
                 for (let i = 0; i < th.paypis.length; i++) {

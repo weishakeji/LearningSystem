@@ -53,25 +53,14 @@ window.vapp = new Vue({
         },
         created: function () {
             var th = this;
+            th.organ = org;
+            //机构配置信息
+            th.config = cfg;
             //当前登录学员
             $api.login.current('account', function (acc) {
                 th.account = acc;
                 th.init();
             }, () => th.account = {});
-            //获取当前机构
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    th.organ = req.data.result;
-                    //机构配置信息
-                    th.config = $api.organ(th.organ).config;
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(function (err) {
-                alert(err);
-                console.error(err);
-            });
         },
         methods: {
             //初始化
