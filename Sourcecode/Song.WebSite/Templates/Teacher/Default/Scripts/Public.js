@@ -51,10 +51,10 @@
     };
     //加载组件所需的javascript文件
     $dom.ctrljs = function (f) {
-        $dom.corejs(function () {
+        $dom.corejs(function (org, config, platinfo, questypes) {
             var arr = ['pagebox', 'treemenu', 'dropmenu', 'tabs', 'verticalbar', 'timer', 'skins', 'login'];
             for (var t in arr) arr[t] = '/Utilities/Panel/Scripts/' + arr[t] + '.js';
-            window.$dom.load.js(arr, f);
+            window.$dom.load.js(arr, () => { if (f) f(org, config, platinfo, questypes); });
         });
     };
     //加载必要的资源完成
@@ -72,11 +72,11 @@
             if (typeof arguments[i] === 'string') jsfile.push(arguments[i]);
         }
         $dom.ready(function () {
-            $dom.corejs(function () {
+            $dom.corejs(function (org, config, platinfo, questypes) {
                 let jsfilearr = window.$customize_componentjs(jsfile);
                 window.$components(jsfilearr, function () {
                     window.$init_func();
-                     if(func)func();
+                     if (func) func(org, config, platinfo, questypes);
                 });
             });
         });

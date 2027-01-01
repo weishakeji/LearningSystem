@@ -70,11 +70,11 @@
             if (typeof arguments[i] === 'string') jsfile.push(arguments[i]);
         }
         $dom.ready(function () {
-            $dom.corejs(function () {
+            $dom.corejs(function (org, config, platinfo, questypes) {
                 let jsfilearr = window.$customize_componentjs(jsfile);
                 window.$components(jsfilearr, function () {
                     window.$init_func();
-                    if (func) func();
+                    if (func) func(org, config, platinfo, questypes);
                 });
             });
         });
