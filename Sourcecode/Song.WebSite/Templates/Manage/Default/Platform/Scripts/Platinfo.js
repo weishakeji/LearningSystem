@@ -17,29 +17,24 @@ $ready(function (org, cfg, plat, qtype) {
         created: function () {
             var th = this;
             th.loading = true;
-            $api.bat(
-                $api.post('Platform/PlatInfo'),
-                $api.get("Platform/MultiOrgan")
-            ).then(([p, m]) => {
-                if (p.data.success)
-                    th.platinfo = p.data.result;
-                if (m.data.success)
-                    th.MultiOrgan = String(m.data.result);                
-            }).catch(err => console.error(err))
+            th.platinfo = plat;
+            $api.get("Platform/MultiOrgan")
+                .then(m => m.data.success && (th.MultiOrgan = String(m.data.result)))
+                .catch(console.error)
                 .finally(() => th.loading = false);
 
         },
         methods: {
             btnEnter: function (formName) {
                 if (this.loading) return;
-                var th=this;
+                var th = this;
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
                         var th = this;
                         th.loading = true;
                         $api.post('Platform/PlatInfoUpdate', this.platinfo).then(function (req) {
                             if (req.data.success) {
-                                var result = req.data.result;                              
+                                var result = req.data.result;
                                 top.window.login.onlayout();
                                 top.window.$settitle(th.platinfo);
                                 th.$message({

@@ -1,6 +1,6 @@
 
 $ready(['/Utilities/Scripts/qrcode.js'], function (org, cfg, plat, qtype) {
-window.vue = new Vue({
+    window.vue = new Vue({
         el: '#app',
         data: {
             id: $api.querystring('id'),
@@ -48,30 +48,16 @@ window.vue = new Vue({
         },
         created: function () {
             var th = this;
-            this.loading = true;
+            th.loading = true;
             $api.bat(
-                $api.get('RechargeCode/SetForID', { 'id': this.id }),
-                $api.get('RechargeCode/Codes', { 'rsid': this.id })
+                $api.get('RechargeCode/SetForID', { 'id': th.id }),
+                $api.get('RechargeCode/Codes', { 'rsid': th.id })
             ).then(([codeset, codes]) => {
                 //获取结果
                 th.codeset = codeset.data.result;
                 th.codes = codes.data.result;
                 $api.get('Organization/ForID', { 'id': th.codeset.Org_ID }).then(function (req) {
-                    if (req.data.success) {
-                        th.organ = req.data.result;
-                    } else {
-                        $api.get('Organization/Current').then(function (req) {
-                            if (req.data.success) {
-                                th.organ = req.data.result;
-                            } else {
-                                console.error(req.data.exception);
-                                throw req.data.message;
-                            }
-                        }).catch(function (err) {
-                            alert(err);
-                            console.error(err);
-                        });
-                    }
+                    th.organ = req.data.success ? req.data.result : org;
                 }).catch(function (err) {
                     alert(err);
                     console.error(err);

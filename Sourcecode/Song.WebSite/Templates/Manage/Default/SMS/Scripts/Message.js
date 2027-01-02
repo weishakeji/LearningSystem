@@ -33,18 +33,16 @@ $ready(function (org, cfg, plat, qtype) {
         mounted: function () {
             var th = this;
             this.loading = true;
+            th.platinfo = plat;
+            th.organ = org;
             $api.bat(
                 $api.get('Sms/getItem', { 'mark': th.mark }),
-                $api.get('Sms/TemplateSMS', { 'mark': th.mark }),
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current')
-            ).then(([item, template, plat, organ]) => {
+                $api.get('Sms/TemplateSMS', { 'mark': th.mark })
+            ).then(([item, template]) => {
                 //获取结果
                 th.entity = item.data.result;
                 //th.entity.text = template.data.result;
                 th.$set(th.entity, 'text', template.data.result);
-                th.platinfo = plat.data.result;
-                th.organ = organ.data.result;
             }).catch(function (err) {
                 alert(err);
                 console.error(err);

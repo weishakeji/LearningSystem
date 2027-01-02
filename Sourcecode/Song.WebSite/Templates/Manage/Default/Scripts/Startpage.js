@@ -14,19 +14,10 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current')
-            ).then(([platinfo, organ]) => {
-                th.platinfo = platinfo.data.result;
-                document.title = th.platinfo.title;
-                th.organ = organ.data.result;
-                th.config = $api.organ(th.organ).config;
-
-                th.getquantity();
-
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.platinfo = plat;
+            th.organ = org;
+            th.config = cfg;            
+            th.getquantity();  
         },
         created: function () {
 

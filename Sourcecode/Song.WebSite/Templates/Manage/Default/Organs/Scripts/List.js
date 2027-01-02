@@ -21,14 +21,13 @@
         created: function () {
             var th = this;
             th.loading = true;
+            th.current = org;
             $api.bat(
                 $api.get('Organization/LevelAll', { 'search': '', 'use': '' }),
-                $api.get('Organization/Current'),
                 $api.get('Platform/Domain')
-            ).then(([level, current, domain]) => {
+            ).then(([level, domain]) => {
                 //获取结果
                 th.levels = level.data.result;
-                th.current = current.data.result;
                 if (th.current == null) th.current = {};
                 th.handleCurrentChange(1);
                 th.domain = domain.data.result;
