@@ -26,18 +26,15 @@ $ready(function (org, cfg, plat, qtype) {
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                th.form.orgid = th.organ.Org_ID;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
+            th.organ = org;
+            th.config = cfg;
+            //获取结果             
+            th.form.orgid = th.organ.Org_ID;
+            //机构配置信息
+            
+            th.handleCurrentChange(1);
+            th.loading_init = false;
 
-                th.handleCurrentChange(1);
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
         },
         created: function () {
 
