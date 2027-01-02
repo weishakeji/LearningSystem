@@ -38,19 +38,12 @@ window.vapp = new Vue({
             }
         },
         created: function () {
-            var th = this;
-            th.loading = true;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.getTreeData();
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
-
+            var th = this;         
+            th.organ = org;
+            th.config = cfg;
+            //获取结果             
+            //机构配置信息
+            th.getTreeData();
         },
         methods: {
             getTreeData: function () {

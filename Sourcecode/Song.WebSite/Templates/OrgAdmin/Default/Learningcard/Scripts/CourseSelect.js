@@ -40,17 +40,10 @@
         },
         created: function () {
             var th = this;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    var result = req.data.result;
-                    th.form.orgid = result.Org_ID;
-                    th.searchCourse();
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => { });
+            var result = org;
+            th.form.orgid = result.Org_ID;
+            th.searchCourse();
+
             //获取已经选中的课程，来自父窗体 
             var parent = window.top.$pagebox.parent(window.name);
             var doc = parent.document();

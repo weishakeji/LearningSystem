@@ -5,22 +5,13 @@
         data: {
             organ: {},
             config: {},      //当前机构配置项        
-            datas: {},
-            loading_init: true
+            datas: {},           
         },
         mounted: function () {
-            var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-            }).catch(function (err) {
-                console.error(err);
-            }).finally(() => th.loading_init = false);
+            var th = this;           
+            th.organ = org;
+            th.config = cfg;           
+
         },
         created: function () {
 

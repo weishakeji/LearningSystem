@@ -95,35 +95,28 @@ $ready(['Components/ques_count.js',
                         }
                     ]
                 },
-                loading_init: false,
+            
                 loading: false
             },
             mounted: function () {
                 var th = this;
-                //获取当前机构
-                th.loading_init = true;
-                $api.bat(
-                    $api.get('Organization/Current'),
-                    $api.cache('Question/Types:99999')
-                ).then(([organ, types]) => {
-                    th.organ = organ.data.result;
-                    th.config = $api.organ(th.organ).config;
-                    th.types = types.data.result;
-                    //当前试卷
-                    th.loading = true;
-                    $api.put('TestPaper/ForID', { 'id': th.id }).then(function (req) {
-                        if (req.data.success) {
-                            th.entity = req.data.result;
-                            th.Tp_Diff = [];
-                            Vue.set(th.Tp_Diff, 0, th.entity.Tp_Diff);
-                            Vue.set(th.Tp_Diff, 1, th.entity.Tp_Diff2);
-                        } else {
-                            //th.entity = {};
-                            th.getCourse();
-                        }
-                    }).catch(err => console.error(err)).finally(() => th.loading = false);
-                }).catch(err => console.error(err))
-                    .finally(() => th.loading_init = false);
+                //获取当前机构           
+                th.organ = org;
+                th.config = cfg;
+                th.types = qtype;
+                //当前试卷
+                th.loading = true;
+                $api.put('TestPaper/ForID', { 'id': th.id }).then(function (req) {
+                    if (req.data.success) {
+                        th.entity = req.data.result;
+                        th.Tp_Diff = [];
+                        Vue.set(th.Tp_Diff, 0, th.entity.Tp_Diff);
+                        Vue.set(th.Tp_Diff, 1, th.entity.Tp_Diff2);
+                    } else {
+                        //th.entity = {};
+                        th.getCourse();
+                    }
+                }).catch(err => console.error(err)).finally(() => th.loading = false);
             },
             created: function () {
 

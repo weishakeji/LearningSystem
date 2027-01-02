@@ -75,7 +75,7 @@ window.vapp = new Vue({
                             $api.get('Organization/ForID', { 'id': th.entity.Org_ID }).then(function (req) {
                                 if (req.data.success) {
                                     th.organ = req.data.result;
-                                    th.config = $api.organ(th.organ).config;
+                                    th.config = cfg;
                                 } else {
                                     console.error(req.data.exception);
                                     throw req.data.message;
@@ -93,14 +93,13 @@ window.vapp = new Vue({
                         console.error(err);
                     });
                 } else {
+                    th.organ = org;
+                    th.config = cfg;
                     $api.bat(
-                        $api.put('Snowflake/Generate'),
-                        $api.get('Organization/Current')
-                    ).then(([snowid, org]) => {
+                        $api.put('Snowflake/Generate')
+                    ).then(([snowid]) => {
                         //获取结果
                         //th.entity.Th_ID = snowid.data.result;
-                        th.organ = org.data.result;
-                        th.config = $api.organ(th.organ).config;
                     }).catch(function (err) {
                         alert(err);
                         console.error(err);

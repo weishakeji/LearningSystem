@@ -34,18 +34,16 @@ $ready(['/Utilities/Components/question/review.js',
                 th.config = window.config;
 
                 th.loading = true;
+                th.platinfo = plat;
+                th.config = cfg;
+                th.types = qtype;
                 $api.bat(
-                    $api.cache('Question/Types:9999'),
-                    $api.cache('Platform/PlatInfo:60'),
                     $api.cache('Exam/ForID', { 'id': th.examid }),
                     $api.get('Exam/ResultReview', { 'id': th.exrid })
-                ).then(([types, plat, exam, result]) => {
-                    //获取结果           
-                    th.types = types.data.result;
-                    th.platinfo = plat.data.result;
-                    th.config = $api.organ(th.organ).config;
+                ).then(([exam, result]) => {
+                    //获取结果
                     th.exam = exam.data.result;
-                    if (th.exam == null) throw '考试不存在！';                    
+                    if (th.exam == null) throw '考试不存在！';
                     th.result = result.data.result;
                     th.scoreFinal = th.result.Exr_ScoreFinal;
                     //解析答题信息

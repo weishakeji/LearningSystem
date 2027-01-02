@@ -8,16 +8,10 @@ $ready(function (org, cfg, plat, qtype) {
             loading: false,
         },
         mounted: function () {
-            var th = this;
-            th.loading = true;
-            $api.bat($api.get('Organization/Current'))
-                .then(([org]) => {
-                    //获取结果             
-                    th.org = org.data.result;
-                    //机构配置信息
-                    th.config = $api.organ(th.org).config;
-                }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
+            var th = this;          
+            th.org = org;
+            th.config = cfg;           
+
         },
         created: function () {
 

@@ -34,8 +34,7 @@ $ready(function (org, cfg, plat, qtype) {
             upfile: null, //本地上传文件的对象
 
 
-            loading: false,
-            loading_init: true,
+            loading: false,      
             loading_upload: false        //附件上传的预载
         },
         computed: {
@@ -46,27 +45,18 @@ $ready(function (org, cfg, plat, qtype) {
         },
         created: function () {
             var th = this;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    th.organ = req.data.result;
-                    $api.get('News/ColumnsTree', { 'orgid': th.organ.Org_ID })
-                        .then(function (req) {
-                            if (req.data.success) {
-                                th.columns = req.data.result;
-                                th.getAtricle();
-                            } else {
-                                console.error(req.data.exception);
-                                throw req.data.message;
-                            }
-                        }).catch(err => console.error(err))
-                        .finally(() => { });
-                } else {
-                    console.error(req.data.exception);
-                    throw req.data.message;
-                }
-
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.organ = org;
+            $api.get('News/ColumnsTree', { 'orgid': th.organ.Org_ID })
+                .then(function (req) {
+                    if (req.data.success) {
+                        th.columns = req.data.result;
+                        th.getAtricle();
+                    } else {
+                        console.error(req.data.exception);
+                        throw req.data.message;
+                    }
+                }).catch(err => console.error(err))
+                .finally(() => { });      
         },
         mounted: function () {
 

@@ -8,7 +8,7 @@ $ready(function (org, cfg, plat, qtype) {
             organ: {},
             config: {},      //当前机构配置项        
             datas: {},
-            loading_init: true
+
         },
         mounted: function () {
             var th = this;
@@ -24,18 +24,9 @@ $ready(function (org, cfg, plat, qtype) {
                     //th.entity = {};                 
                     throw req.data.message;
                 }
-            }).catch(function (err) {
-                console.error(err);
-            });
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            }).catch(err => console.error(err));
+            th.organ = org;
+            th.config = cfg;
         },
         created: function () {
 

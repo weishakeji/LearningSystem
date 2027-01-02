@@ -31,7 +31,6 @@ $ready(function (org, cfg, plat, qtype) {
             upfile: null, //本地上传文件的对象              
 
             loading: false,
-            loading_init: true
         },
         computed: {
             //是否新增对象
@@ -39,31 +38,20 @@ $ready(function (org, cfg, plat, qtype) {
         },
         created: function () {
             var th = this;
-            $api.get('Organization/Current').then(function (req) {
-
-                if (req.data.success) {
-                    th.organ = req.data.result;
-                    $api.get('Link/SortCount',
-                        { 'orgid': th.organ.Org_ID, 'use': true, 'show': '', 'search': '', 'count': 0 })
-                        .then(function (req) {
-                            if (req.data.success) {
-                                th.sorts = req.data.result;
-                            } else {
-                                console.error(req.data.exception);
-                                throw req.data.message;
-                            }
-                        }).catch(function (err) {
-                            alert(err);
-                            console.error(err);
-                        }).finally(() => { });
-                } else {
-                    console.error(req.data.exception);
-                    throw req.data.message;
-                }
-
-            }).catch(function (err) {
-                console.error(err);
-            }).finally(() => th.loading_init = false);
+            th.organ = org;
+            $api.get('Link/SortCount',
+                { 'orgid': th.organ.Org_ID, 'use': true, 'show': '', 'search': '', 'count': 0 })
+                .then(function (req) {
+                    if (req.data.success) {
+                        th.sorts = req.data.result;
+                    } else {
+                        console.error(req.data.exception);
+                        throw req.data.message;
+                    }
+                }).catch(function (err) {
+                    alert(err);
+                    console.error(err);
+                }).finally(() => { });
         },
         mounted: function () {
             var th = this;

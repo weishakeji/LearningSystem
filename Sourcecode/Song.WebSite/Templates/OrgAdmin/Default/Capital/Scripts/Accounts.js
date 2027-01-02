@@ -16,19 +16,8 @@
             loadingid: 0       //当前操作中的对象id
         },
         created: function () {
-            var th = this;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    var result = req.data.result;
-                    th.form.orgid = result.Org_ID;
-                    th.handleCurrentChange(1);
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => { });
-
+            this.form.orgid = org.Org_ID;
+            this.handleCurrentChange(1);
         },
         mounted: function () {
 

@@ -11,28 +11,19 @@ window.vapp = new Vue({
             resources: {},   //课程图文资料
             question: {},       //试题资料
             news: {},          //新闻资料存储空间数据
-
-            loading_init: true,
+          
             loading_stat: true
         },
         mounted: function () {
-            var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([org]) => {
-                //获取结果             
-                th.org = org.data.result;
-                th.orgid = th.org.Org_ID;
-
-                th.getStatistics();
-                th.getVideo();
-                th.getcourseRes();
-                th.getquestion();
-                th.getnews();
-
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            var th = this;        
+            th.org = org;        
+            th.orgid = th.org.Org_ID;
+            
+            th.getStatistics();
+            th.getVideo();
+            th.getcourseRes();
+            th.getquestion();
+            th.getnews();
         },
         created: function () {
 

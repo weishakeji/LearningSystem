@@ -75,14 +75,13 @@ window.vapp = new Vue({
                 alert(err);
             });
             //当前机构，当前登录学员
+            th.organ = org;
             $api.bat(
-                $api.get('Organization/Current'),
                 $api.cache('Course/ForID', { 'id': th.couid }),
                 $api.cache('Outline/Tree', { 'couid': th.couid, 'isuse': true }),
-                $api.get('Course/Purchaselog', { 'couid': th.couid, 'stid': th.stid }),
-            ).then(([organ, course, outlines, purchase]) => {
+                $api.get('Course/Purchaselog', { 'couid': th.couid, 'stid': th.stid })
+            ).then(([course, outlines, purchase]) => {
                 //机构和当前学员
-                th.organ = organ.data.result;
                 //课程
                 th.course = course.data.result;
                 th.course.Cou_Intro = $api.trim(th.course.Cou_Intro);

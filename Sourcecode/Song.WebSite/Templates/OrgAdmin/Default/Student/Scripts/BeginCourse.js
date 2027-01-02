@@ -51,19 +51,15 @@ $ready(function (org, cfg, plat, qtype) {
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.get('Account/ForID', { 'id': th.stid }),
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current')
-            ).then(([account, platinfo, organ]) => {
-                //获取结果
-                th.account = account.data.result;
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.getSubjects(th.organ);
-            }).catch(err => console.error(err))
+            th.platinfo = plat;
+            th.organ = org;
+            th.config = cfg;
+            $api.get('Account/ForID', { 'id': th.stid })
+                .then(account => {
+                    th.account = account.data.result;
+                    th.getSubjects(th.organ);
+                })
+                .catch(err => console.error(err))
                 .finally(() => th.loading_init = false);
         },
         created: function () {
@@ -112,7 +108,7 @@ $ready(function (org, cfg, plat, qtype) {
                 var sbjid = 0;
                 if (th.sbjids.length > 0) sbjid = th.sbjids[th.sbjids.length - 1];
                 th.courses = [];
-                $api.get('Course/Pager', { 'orgid': orgid, 'sbjids': sbjid, 'thid': '', 'use': '', 'del':false,'live': '', 'free': '', 'search': '', 'order': '', 'size': -1, 'index': 1 }).then(function (req) {
+                $api.get('Course/Pager', { 'orgid': orgid, 'sbjids': sbjid, 'thid': '', 'use': '', 'del': false, 'live': '', 'free': '', 'search': '', 'order': '', 'size': -1, 'index': 1 }).then(function (req) {
                     if (req.data.success) {
                         th.courses = req.data.result;
                     } else {

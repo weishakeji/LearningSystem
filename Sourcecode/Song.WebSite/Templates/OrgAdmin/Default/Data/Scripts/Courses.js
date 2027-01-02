@@ -6,7 +6,7 @@ $ready([
     'Components/exam_test.js',       //结课考试
     'Components/courimg.js'         //课程图片
 ], function (org, cfg, plat, qtype) {
-window.vapp = new Vue({
+    window.vapp = new Vue({
         el: '#vapp',
         data: {
             id: $api.querystring('id'),      //学员id
@@ -28,30 +28,23 @@ window.vapp = new Vue({
             total: 1, //总记录数
             totalpages: 1, //总页数
 
-            loading_init: true,
             loading_id: 0,       //更新状态时的预载
             loading: false
         },
         mounted: function () {
             var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Account/ForID', { 'id': th.id }),
-                $api.cache('Platform/PlatInfo'),
-                $api.get('Organization/Current')
-            ).then(([account, platinfo, organ]) => {
-                //获取结果
-                th.account = account.data.result;
-                if (th.account && !!th.account.Ac_ID)
+            th.platinfo = plat;
+            th.organ = org;
+            th.config = cfg;
+            $api.get('Account/ForID', { 'id': th.id })
+                .then(account => {
+                    // 获取结果
+                    th.account = account.data.result;
                     th.query.acid = th.account.Ac_ID;
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.handleCurrentChange();
+                    // 机构配置信息
+                    th.handleCurrentChange(1);
+                }).catch(err => console.error(err));
 
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
         },
         created: function () {
 

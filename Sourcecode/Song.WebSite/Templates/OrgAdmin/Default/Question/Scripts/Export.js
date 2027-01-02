@@ -1,6 +1,6 @@
 
 $ready(['Components/ques_type.js'], function (org, cfg, plat, qtype) {
-window.vapp = new Vue({
+    window.vapp = new Vue({
         el: '#vapp',
         data: {
             couid: $api.querystring('couid', '0'),        //课程id
@@ -43,23 +43,14 @@ window.vapp = new Vue({
         },
         created: function () {
             var th = this;
-            th.loading = true;
-            $api.bat(
-                $api.get('Organization/Current'),
-                $api.cache('Question/Types:99999')
-            ).then(([org, types]) => {
-                th.organ = org.data.result;
-                th.config = $api.organ(th.organ).config;
-                th.form.orgid = th.organ.Org_ID;
-                th.types = types.data.result;
-                if (th.couid != '' && th.couid != '0') {
-                    th.getCourse(th.couid);
-                }
-                th.getCourses();
-            }).catch(function (err) {
-                alert(err);
-                console.error(err);
-            }).finally(() => th.loading = false);
+            th.organ = org;
+            th.config = cfg;
+            th.form.orgid = th.organ.Org_ID;
+            th.types = qtype;
+            if (th.couid != '' && th.couid != '0') {
+                th.getCourse(th.couid);
+            }
+            th.getCourses();
             //获取已经导出的文件
             this.getFiles();
         },
@@ -157,6 +148,7 @@ window.vapp = new Vue({
             //获取课程
             getCourses: function (sbjid) {
                 var th = this;
+                th.loading = true;
                 var orgid = th.organ.Org_ID;
                 th.courses = [];
                 $api.cache('Course/Pager', { 'orgid': orgid, 'sbjids': sbjid, 'thid': '', 'use': '', 'del': false, 'live': '', 'free': '', 'search': '', 'order': '', 'size': -1, 'index': 1 }).then(function (req) {
@@ -170,7 +162,7 @@ window.vapp = new Vue({
                 }).catch(function (err) {
                     alert(err);
                     console.error(err);
-                }).finally(() => { });
+                }).finally(() => th.loading = false);
             },
             //当试题的课程更改时
             changeCourse: function (couid) {

@@ -36,22 +36,9 @@ $ready(function (org, cfg, plat, qtype) {
             }
         },
         mounted: function () {
-            var th = this;
-            th.loadstate.init = true;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    let result = req.data.result;
-                    th.form.orgid = result.Org_ID;
-                    th.getFiles();
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(err => {
-                alert('获取当前机构信息错误');
-                console.error(err);
-            }).finally(() => th.loadstate.init = false);
-
+            var th = this;                 
+            th.form.orgid = org.Org_ID;
+            th.getFiles();
         },
         created: function () {
         },

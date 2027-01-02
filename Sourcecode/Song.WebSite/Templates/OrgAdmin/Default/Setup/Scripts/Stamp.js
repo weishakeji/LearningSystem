@@ -23,24 +23,17 @@ $ready(function (org, cfg, plat, qtype) {
         mounted: function () {
             var th = this;
             th.loading = true;
-            $api.get('Organization/Current').then(function (req) {
+            th.organ = org;
+            $api.get('Organization/Stamp', { 'orgid': th.organ.Org_ID }).then(function (req) {
                 if (req.data.success) {
-                    th.organ = req.data.result;
-                    $api.get('Organization/Stamp', { 'orgid': th.organ.Org_ID }).then(function (req) {
-                        if (req.data.success) {
-                            th.stamp = req.data.result;
-                        } else {
-                            console.error(req.data.exception);
-                            throw req.data.message;
-                        }
-                    }).catch(err => console.error(err))
-                        .finally(() => th.loading = false);
+                    th.stamp = req.data.result;
                 } else {
                     console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
+                    throw req.data.message;
                 }
             }).catch(err => console.error(err))
-                .finally(() => { });
+                .finally(() => th.loading = false);
+
         },
         created: function () {
         },

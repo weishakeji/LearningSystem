@@ -28,15 +28,14 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
+            th.org = org;
+            th.config = cfg;
             $api.bat(
-                $api.get('Organization/Current'),
                 $api.get('Platform/Domain'),
                 $api.get('Platform/ServerPort')
-            ).then(([org, domain, port]) => {
+            ).then(([domain, port]) => {
                 //获取结果             
-                th.org = org.data.result;
                 //机构配置信息
-                th.config = $api.organ(th.org).config;
                 //域名
                 th.domain.two = th.org.Org_TwoDomain;
                 th.domain.root = domain.data.result;

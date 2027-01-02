@@ -30,7 +30,6 @@ $ready(['../Question/Components/ques_type.js'], function (org, cfg, plat, qtype)
 
             loading: true,
             loadingid: 0,
-            loading_init: true
         },
         updated: function () {
             this.$mathjax();
@@ -38,23 +37,13 @@ $ready(['../Question/Components/ques_type.js'], function (org, cfg, plat, qtype)
         mounted: function () {
             var th = this;
             th.form.couid = this.couid;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Organization/Current'),
-                $api.cache('Question/Types:99999')
-            ).then(([organ, types]) => {
-                //获取结果
-                th.organ = organ.data.result;
-                th.form.orgid = th.organ.Org_ID;
-                th.config = $api.organ(th.organ).config;
-                th.types = types.data.result;
-                //获取章节
-                th.getOutlineTree();
-                th.handleCurrentChange(1);
-            }).catch(function (err) {
-                alert(err);
-                console.error(err);
-            }).finally(() => th.loading_init = false);
+            th.organ = org;
+            th.config = cfg;
+            th.types = qtype;
+            th.form.orgid = th.organ.Org_ID;
+            //获取章节
+            th.getOutlineTree();
+            th.handleCurrentChange(1);
         },
         created: function () { },
         computed: {},

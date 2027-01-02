@@ -28,7 +28,7 @@ $ready(function (org, cfg, plat, qtype) {
             th.organ = window.org;
             //if (th.id == "") th.entity.Org_ID = th.organ.Org_ID;
             //机构配置信息
-            th.config = $api.organ(th.organ).config;
+            th.config = cfg;
             th.form.orgid = th.organ.Org_ID;
             th.form.sortid = th.id;
             th.handleCurrentChange(1);

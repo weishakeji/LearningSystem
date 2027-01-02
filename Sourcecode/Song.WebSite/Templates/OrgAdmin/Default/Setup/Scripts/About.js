@@ -7,13 +7,11 @@ $ready(function (org, cfg, plat, qtype) {
             loading: false,
         },
         mounted: function () {
-            var th = this;
-            th.loading = true;
+            var th = this;          
             //获取结果
             th.organ = org;
             //机构配置信息
-            th.config = $api.organ(th.organ).config;
-            th.loading = false;
+            th.config = cfg;        
         },
         created: function () {
 

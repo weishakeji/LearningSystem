@@ -18,17 +18,10 @@ $ready(function (org, cfg, plat, qtype) {
         },
         created: function () {
             var th = this;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    var result = req.data.result;
-                    th.form.orgid = result.Org_ID;
-                    th.handleCurrentChange(1);
-                } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => { });
+            var result = org;
+            th.form.orgid = result.Org_ID;
+            th.handleCurrentChange(1);
+
         },
         computed: {
             //表格高度

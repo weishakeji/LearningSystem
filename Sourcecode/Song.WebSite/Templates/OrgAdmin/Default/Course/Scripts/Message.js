@@ -21,23 +21,14 @@ $ready(['../Components/outline_cascader.js'], function (org, cfg, plat, qtype) {
             },
 
             loadingid: -1,
-            loading: false,
-            loading_init: true
+            loading: false,         
         },
         mounted: function () {
-            var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.handleCurrentChange(1);
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
-
+            var th = this;         
+            th.organ = org;
+            th.config = cfg;
+            //获取结果 
+            th.handleCurrentChange(1);          
         },
         created: function () {
 

@@ -126,9 +126,14 @@ $ready(["/Utilities/Scripts/hanzi2pinyin.js",
                 //获取机构
                 getorgan: function (orgid) {
                     var th = this;
-                    (th.isexist ?
-                        $api.get('Organization/ForID', { 'id': th.account.Org_ID }) :
-                        $api.get('Organization/Current'))
+                    if (!th.isexist) {
+                        th.organ = org;
+                        th.sortquery.orgid = th.organ.Org_ID;
+                        th.sortpaper(1);
+                        th.loading = false;
+                        return;
+                    }
+                    $api.get('Organization/ForID', { 'id': th.account.Org_ID })
                         .then(function (req) {
                             if (req.data.success) {
                                 th.organ = req.data.result;

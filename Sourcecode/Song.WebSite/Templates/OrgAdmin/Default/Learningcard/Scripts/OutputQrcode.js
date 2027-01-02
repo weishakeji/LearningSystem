@@ -62,17 +62,8 @@ window.vapp = new Vue({
                     if (req.data.success) {
                         th.organ = req.data.result;
                     } else {
-                        $api.get('Organization/Current').then(function (req) {
-                            if (req.data.success) {
-                                th.organ = req.data.result;
-                            } else {
-                                console.error(req.data.exception);
-                                throw req.data.message;
-                            }
-                        }).catch(function (err) {
-                            alert(err);
-                            console.error(err);
-                        });
+                        th.organ = org;
+
                     }
                 }).catch(function (err) {
                     alert(err);

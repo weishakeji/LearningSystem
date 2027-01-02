@@ -26,18 +26,12 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //console.error(th.organ);
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.form.orgid = th.organ.Org_ID;
-                th.getColumnsTree();
-            }).catch(err => console.error(err))
-                .finally(() => { });
+            th.organ = org;
+            th.config = cfg;         
+            //机构配置信息
+            th.form.orgid = th.organ.Org_ID;
+            th.getColumnsTree();
+
 
             this.handleCurrentChange(1);
         },
@@ -58,6 +52,7 @@ window.vapp = new Vue({
             //加载栏目树
             getColumnsTree: function () {
                 var th = this;
+                th.loading_init = true;
                 $api.get('News/ColumnsTree', { 'orgid': th.organ.Org_ID }).then(function (req) {
                     if (req.data.success) {
                         th.columns = req.data.result;

@@ -26,23 +26,17 @@ window.vapp = new Vue({
 
             totalmoney: 0,       //总收入
 
-            loading: false,
-            loading_init: true
+            loading: false,       
         },
         mounted: function () {
-            var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.form.orgid = th.organ.Org_ID;
-                th.getTreeData();
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            var th = this;          
+            th.organ = org;
+            th.config = cfg;
+            //获取结果             
+            //机构配置信息
+            th.form.orgid = th.organ.Org_ID;
+            th.getTreeData();          
+
         },
         created: function () {
 

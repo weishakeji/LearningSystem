@@ -39,11 +39,10 @@ $ready(function (org, cfg, plat, qtype) {
         created: function () {
             var th = this;
             th.loading_init = true;
+            th.organ = org;
             $api.bat(
-                $api.get('Organization/Current'),
                 $api.get('Platform/UploadPath', { 'key': 'Student' })
-            ).then(([org, path]) => {
-                th.organ = org.data.result;
+            ).then(([path]) => {
                 th.photopath = path.data.result.virtual;
                 th.form.orgid = th.organ.Org_ID;
                 th.getsorts();

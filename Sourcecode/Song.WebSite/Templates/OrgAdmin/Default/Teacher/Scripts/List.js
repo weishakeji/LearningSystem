@@ -24,27 +24,18 @@ window.vapp = new Vue({
         created: function () {
             var th = this;
             th.loading = true;
-            $api.get('Organization/Current').then(function (req) {
+            th.organ = org;
+            th.form.orgid = th.organ.Org_ID;
+            $api.get('Teacher/Titles', { 'orgid': th.organ.Org_ID, 'name': '', 'use': '' }).then(function (req) {           
                 if (req.data.success) {
-                    th.organ = req.data.result;
-                    th.form.orgid = th.organ.Org_ID;
-                    $api.get('Teacher/Titles', { 'orgid': th.organ.Org_ID, 'name': '', 'use': '' }).then(function (req) {
-                        th.loading = false;
-                        if (req.data.success) {
-                            th.titles = req.data.result;
-                            th.handleCurrentChange(1);
-                        } else {
-                            console.error(req.data.exception);
-                            throw req.data.message;
-                        }
-                    }).catch(err => console.error(err))
-                        .finally(() => th.loading = false);
+                    th.titles = req.data.result;
+                    th.handleCurrentChange(1);
                 } else {
                     console.error(req.data.exception);
                     throw req.data.message;
                 }
-            }).catch(err => console.error(err));
-
+            }).catch(err => console.error(err))
+                .finally(() => th.loading = false);
         },
         computed: {
 

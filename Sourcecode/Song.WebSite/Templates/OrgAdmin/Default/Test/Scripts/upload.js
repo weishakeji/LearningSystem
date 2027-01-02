@@ -13,20 +13,13 @@ window.vapp = new Vue({
                     name: 'food2.jpeg',
                     url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
                 }],
-            loading_init: true
+       
         },
 
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(vapp.organ).config;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.organ = org;
+            th.config = cfg;      
         },
         created: function () {
 

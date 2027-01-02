@@ -10,25 +10,18 @@ $ready(function (org, cfg, plat, qtype) {
             datas: [],          //数据源
 
             edit_id: -1,     //当前编辑的id
-            loading: false,
-            loading_init: true,
+            loading: false,          
             loading_id: -1       //当前更改行的id
         },
         mounted: function () {
-            var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current')
-            ).then(([platinfo, organ]) => {
-                //获取结果
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                th.getShowpic();
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            var th = this;         
+            th.platinfo = plat;
+            th.organ = org;
+            th.config = cfg;
+            //获取结果
+            //机构配置信息
+            th.getShowpic();        
+
         },
         created: function () {
 

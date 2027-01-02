@@ -28,21 +28,11 @@ $ready(function (org, cfg, plat, qtype) {
             filepanel: false      //显示文件列表的面板
         },
         created: function () {
-            var th = this;
-            th.loading = true;
-            $api.get('Organization/Current').then(function (req) {
-                if (req.data.success) {
-                    th.organ = req.data.result;
-                    th.config = $api.organ(th.organ).config;
-                    th.form.orgid = th.organ.Org_ID;
-                    th.getSorts();
-                } else {
-                    console.error(req.data.exception);
-                    throw req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
-
+            var th = this;           
+            th.organ = org;
+            th.config = cfg;
+            th.form.orgid = th.organ.Org_ID;
+            th.getSorts();         
             this.getFiles(false);
         },
         watch: {

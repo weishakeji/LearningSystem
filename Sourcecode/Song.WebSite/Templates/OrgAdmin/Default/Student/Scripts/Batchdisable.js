@@ -11,20 +11,12 @@ $ready(function (org, cfg, plat, qtype) {
             activeName: 'first',     //选项卡的标识
 
             search_type: 'card',      //检索类型，账号acc,身份证card，手机mobi
-            loading: false,
-            loading_init: true
+            loading: false,         
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.get('Organization/Current')
-            ).then(([organ]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(vapp.organ).config;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.organ = org;
+            th.config = cfg;      
         },
         created: function () {
 

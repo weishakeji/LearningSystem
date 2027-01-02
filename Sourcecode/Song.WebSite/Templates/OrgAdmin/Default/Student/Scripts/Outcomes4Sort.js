@@ -23,20 +23,15 @@ $ready(function (org, cfg, plat, qtype) {
         created: function () {
             var th = this;
             th.loading_init = true;
-            $api.bat(
-                $api.get('Organization/Current'),
-                $api.get('Account/SortForID', { 'id': th.id })
-            ).then(([organ, sort]) => {
-                //获取结果             
-                th.organ = organ.data.result;
-                th.sort = sort.data.result;
-                //机构配置信息
-                th.config = $api.organ(vapp.organ).config;
-                this.getFiles(false);
-            }).catch(function (err) {
-                console.error(err);
-            }).finally(() => th.loading_init = false);
-
+            th.organ = org;
+            th.config = cfg;
+            $api.get('Account/SortForID', { 'id': th.id })
+                .then(sort => {
+                    th.sort = sort.data.result;
+                    this.getFiles(false);
+                })
+                .catch(err => console.error(err))
+                .finally(() => th.loading_init = false);
         },
         methods: {
             //顶部下拉菜单的事件
@@ -48,7 +43,7 @@ $ready(function (org, cfg, plat, qtype) {
                             confirmButtonText: '确定', cancelButtonText: '取消',
                             type: 'info', dangerouslyUseHTMLString: true
                         }).then(() => {
-                            this.toexcel(false,false);
+                            this.toexcel(false, false);
                         }).catch(() => { });
                         break;
                     case 'output_full':
@@ -56,7 +51,7 @@ $ready(function (org, cfg, plat, qtype) {
                             confirmButtonText: '确定', cancelButtonText: '取消',
                             type: 'info', dangerouslyUseHTMLString: true
                         }).then(() => {
-                            this.toexcel(true,false);
+                            this.toexcel(true, false);
                         }).catch(() => { });
                         break;
                     case 'output_all':
@@ -64,7 +59,7 @@ $ready(function (org, cfg, plat, qtype) {
                             confirmButtonText: '确定', cancelButtonText: '取消',
                             type: 'info', dangerouslyUseHTMLString: true
                         }).then(() => {
-                            this.toexcel(false,true);
+                            this.toexcel(false, true);
                         }).catch(() => { });
                         break;
                 }
