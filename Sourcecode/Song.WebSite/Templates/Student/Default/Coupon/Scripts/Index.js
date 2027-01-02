@@ -82,17 +82,20 @@ $ready(function (org, cfg, plat, qtype) {
         mounted: function () {
             var th = this;
             th.loading_init = true;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.get('Point/Param')
-            ).then(([account, param]) => {
-                //获取结果
-                th.account = account.data.result;
-                th.form.acid = th.account.Ac_ID;
-                th.handleCurrentChange();
-                th.param = param.data.result;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.get('Point/Param').then((param) => {
+                    //获取结果
+                    th.form.acid = th.account.Ac_ID;
+                    th.handleCurrentChange();
+                    th.param = param.data.result;
+                }).catch(err => console.error(err))
+                    .finally(() => th.loading_init = false);
+            }, err => {
+                console.error(err);
+                th.loading_init = false;
+            });
         },
         created: function () {
 
@@ -107,14 +110,10 @@ $ready(function (org, cfg, plat, qtype) {
             //获取当前登录账号
             getAccount: function () {
                 var th = this;
-                $api.post('Account/Current').then(function (req) {
-                    if (req.data.success) {
-                        th.account = req.data.result;
-                    } else {
-                        console.error(req.data.exception);
-                        throw req.config.way + ' ' + req.data.message;
-                    }
-                }).catch(function (err) {
+                //当前登录学员
+                $api.login.current('account', acc => {
+                    th.account = acc;
+                }, err => {
                     console.error(err);
                     th.$toast.success(err);
                 });

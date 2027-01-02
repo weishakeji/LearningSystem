@@ -45,9 +45,7 @@
             th.organ = window.org;
             th.config = window.config;
             th.form.orgid = th.organ.Org_ID;
-            $api.bat(
-                $api.get('Teacher/ForID', { 'id': th.thid })
-            ).then(([teach]) => {
+            $api.get('Teacher/ForID', { 'id': th.thid }).then((teach) => {
                 th.getTreeData();
                 th.teacher = teach.data.result;
                 if (th.teacher) th.form.thid = th.teacher.Th_ID;

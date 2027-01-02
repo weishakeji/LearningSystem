@@ -47,24 +47,26 @@ window.vapp = new Vue({
         mounted: function () {
             var th = this;
             th.loading_init = true;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.cache('Question/Types:9999'),
-                $api.cache('Course/ForID', { 'id': th.couid })
-            ).then(([acc, type, cou]) => {
-                th.account = acc.data.result;
-                th.types = type.data.result;
-                th.course = cou.data.result;
-                if (th.iscourse) document.title += th.course.Cou_Name;
-                //如果登录状态，则加载试题
-                if (th.islogin && th.iscourse) {
-                    //创建试题练习状态的记录的操作对象
-                    th.state = $state.create(th.account.Ac_ID, th.couid, 0);
-                    //加载试题的id列表
-                    th.getQuesSimplify(false);
-                }
-            }).catch(err => alert(err))
-                .finally(() => th.loading_init = false);
+            th.types = qtype;
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.cache('Course/ForID', { 'id': th.couid }).then((cou) => {
+                    th.course = cou.data.result;
+                    if (th.iscourse) document.title += th.course.Cou_Name;
+                    //如果登录状态，则加载试题
+                    if (th.islogin && th.iscourse) {
+                        //创建试题练习状态的记录的操作对象
+                        th.state = $state.create(th.account.Ac_ID, th.couid, 0);
+                        //加载试题的id列表
+                        th.getQuesSimplify(false);
+                    }
+                }).catch(err => alert(err))
+                    .finally(() => th.loading_init = false);
+            }, err => {
+                alert(err);
+                th.loading_init = false;
+            });
         },
         created: function () {
             //每隔3分钟保存一次到服务器，以前是退出页面时保存

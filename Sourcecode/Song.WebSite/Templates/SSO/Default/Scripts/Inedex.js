@@ -24,20 +24,19 @@ window.vapp = new Vue({
             th.checked = th.checkcode(); //校验传递过来的参数
             if (!th.checked) return;
             th.loading = true;
-            $api.get('Account/Current').then(function (req) {
-                if (req.data.success) {
-                    th.account = req.data.result;
-                    if (th.islogin) {
-                        th.getPayinterface();
-                    } else {
-                        th.loading = false;
-                    }
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                if (th.islogin) {
+                    th.getPayinterface();
                 } else {
-                    console.error(req.data.exception);
-                    throw req.config.way + ' ' + req.data.message;
+                    th.loading = false;
                 }
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
+                th.loading = false;
+            }, err => {
+                console.error(err);
+                th.loading = false;
+            });
 
         },
         created: function () {

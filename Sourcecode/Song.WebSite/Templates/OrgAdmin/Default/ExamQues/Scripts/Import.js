@@ -22,7 +22,8 @@ $ready(['/Utilities/Components/upload-excel.js',
                 var th = this;
                 this.org = window.org;
                 this.config = window.config;
-                $api.cache('Question/Types:99999').then(req => th.types = req.data.result);
+                th.types = qtype;
+
             },
             created: function () {
 

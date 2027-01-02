@@ -45,7 +45,8 @@ $ready(['../Question/Components/ques_type.js',
                 th.org = window.org;
                 th.config = window.config;
                 th.form.orgid = th.org.Org_ID;
-                $api.cache('Question/Types:99999').then(types => th.types = types.data.result);
+                th.types = qtype;
+
                 //获取已经导出的文件
                 this.getFiles();
             },

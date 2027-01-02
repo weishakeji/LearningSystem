@@ -35,8 +35,7 @@ Vue.component('modify_main', {
             activeName: 'question',
 
             loading: false,
-            loading_ai: false,   //是否正在加载AI
-            loading_init: true
+            loading_ai: false,   //是否正在加载AI         
         }
     },
     watch: {
@@ -75,18 +74,9 @@ Vue.component('modify_main', {
         var th = this;
         th.org = window.org;
         th.config = window.config;
-        $api.cache('Question/Types:99999').then(req => {
-            if (req.data.success) {
-                th.types = req.data.result;
-                th.$emit('init', th.org, th.config, th.types);
-            } else {
-                console.error(req.data.exception);
-                throw req.config.way + ' ' + req.data.message;
-            }
-        }).catch(err => console.error(err))
-            .finally(() => th.loading_init = false);
-
-
+        //试题类型由统一初始化提供
+        th.types = window.questypes;
+        th.$emit('init', th.org, th.config, th.types);     
         th.getEntity();
     },
     methods: {
@@ -217,8 +207,7 @@ Vue.component('modify_main', {
         <el-tabs type="border-card" v-model="activeName">
             <el-tab-pane name="question" v-if="question && types">
                 <template slot="label">
-                    <span v-if="loading_init && typename">...</span>
-                    <ques_type v-else :type="quesType" :types="types" :showname="true" :showicon="true"></ques_type>
+                    <ques_type :type="quesType" :types="types" :showname="true" :showicon="true"></ques_type>
                 </template>
             </el-tab-pane>   
             <el-tab-pane v-for="(item,index) in tabs" :name="item.name" v-if="tabshow(item)">

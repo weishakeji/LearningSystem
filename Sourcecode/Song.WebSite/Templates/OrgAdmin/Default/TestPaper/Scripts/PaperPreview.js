@@ -51,12 +51,8 @@ $ready([
                 var th = this;
                 th.loadstate.init = true;
                 var th = this;
-                $api.bat(
-                    $api.cache('Question/Types:9999'),
-                    $api.get('TestPaper/ForID', { 'id': th.tpid })
-                ).then(([type, paper]) => {
-                    //试题类型
-                    th.types = type.data.result;
+                th.types = qtype;        //试题类型
+                $api.get('TestPaper/ForID', { 'id': th.tpid }).then((paper) => {               
                     //试卷
                     th.paper = paper.data.result;
                     th.getcourse(th.paper.Cou_ID);

@@ -41,17 +41,9 @@ $ready([
             }]);
 
             var th = this;
-            th.form.orgid = window.org.Org_ID;
-            th.loadstate.init = true;
-            $api.cache('Question/Types:99999').then(req => {
-                if (req.data.success) {
-                    th.types = req.data.result;
-                    th.handleCurrentChange(1);
-                } else {
-                    throw req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => th.loadstate.init = false);
+            th.form.orgid = window.org.Org_ID;          
+            th.types = qtype;
+            th.handleCurrentChange(1);     
 
             //当前登录的管理员
             $api.login.current('admin', function (d) {

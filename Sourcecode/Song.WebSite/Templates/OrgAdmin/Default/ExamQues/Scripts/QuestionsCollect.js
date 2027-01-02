@@ -40,17 +40,8 @@ $ready([
                 icon: 'e747'
             }]);
 
-            var th = this;
-            th.loadstate.init = true;
-            $api.cache('Question/Types:99999').then(req => {
-                if (req.data.success) {
-                    th.types = req.data.result;
-                } else {
-                    throw req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => th.loadstate.init = false);
-
+            var th = this;          
+            th.types = qtype;
             //当前登录的管理员
             $api.login.current('admin', d => {
                 th.admin = d;

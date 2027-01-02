@@ -29,30 +29,35 @@ window.vapp = new Vue({
             th.org = org;
             //机构配置信息
             th.config = cfg;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.get('Course/ForID', { 'id': this.couid }),
-                $api.cache('Course/Datainfo', { 'couid': this.couid }),
-                $api.get('Course/Studied', { 'couid': this.couid })
-            ).then(([account, course, info, studied]) => {
-                //获取结果
-                th.account = account.data.result;
-                th.studied = studied.data.result;
-                console.log(th.studied);
-                th.course = course.data.result;
-                th.couinfo = info.data.result;
-                $api.get('Course/Owned', { 'couid': th.couid, 'acid': th.account.Ac_ID }).then(function (req) {
-                    if (req.data.success) {
-                        th.owned = req.data.result;
-                    } else {
-                        console.error(req.data.exception);
-                        throw req.config.way + ' ' + req.data.message;
-                    }
-                }).catch(err => console.error(err));
-                //获取价格
-                th.getPrices(th.course);//获取价格      
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.bat(
+                    $api.get('Course/ForID', { 'id': this.couid }),
+                    $api.cache('Course/Datainfo', { 'couid': this.couid }),
+                    $api.get('Course/Studied', { 'couid': this.couid })
+                ).then(([course, info, studied]) => {
+                    //获取结果
+                    th.studied = studied.data.result;
+                    console.log(th.studied);
+                    th.course = course.data.result;
+                    th.couinfo = info.data.result;
+                    $api.get('Course/Owned', { 'couid': th.couid, 'acid': th.account.Ac_ID }).then(function (req) {
+                        if (req.data.success) {
+                            th.owned = req.data.result;
+                        } else {
+                            console.error(req.data.exception);
+                            throw req.config.way + ' ' + req.data.message;
+                        }
+                    }).catch(err => console.error(err));
+                    //获取价格
+                    th.getPrices(th.course);//获取价格      
+                }).catch(err => console.error(err))
+                    .finally(() => th.loading_init = false);
+            }, err => {
+                console.error(err);
+                th.loading_init = false;
+            });
         },
         created: function () {
             this.couid = $api.querystring("couid") == "" ? $api.dot() : $api.querystring("couid");

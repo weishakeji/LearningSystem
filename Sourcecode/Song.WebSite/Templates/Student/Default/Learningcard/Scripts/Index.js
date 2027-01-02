@@ -52,20 +52,18 @@ $ready(function (org, cfg, plat, qtype) {
         mounted: function () {
             var th = this;
             th.loading_init = true;
-            $api.get('Account/Current').then(function (req) {
-                if (req.data.success) {
-                    th.account = req.data.result;
-                    th.form.acid = th.account.Ac_ID;
-                    th.getTatolCardCount();
-                    th.handleCurrentChange(1);
-                } else {
-                    console.error(req.data.exception);
-                    throw req.data.message;
-                }
-            }).catch(function (err) {
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                th.form.acid = th.account.Ac_ID;
+                th.getTatolCardCount();
+                th.handleCurrentChange(1);
+                th.loading_init = false;
+            }, err => {
                 alert(err);
                 console.error(err);
-            }).finally(() => th.loading_init = false);
+                th.loading_init = false;
+            });
         },
         created: function () {
 

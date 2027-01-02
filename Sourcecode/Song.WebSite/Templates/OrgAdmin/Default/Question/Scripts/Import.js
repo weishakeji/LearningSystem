@@ -19,30 +19,16 @@ $ready(["/Utilities/Components/upload-excel.js",
                 },
 
                 step: 0,         //步数
-                qtype: 0,       //当前题型       
+                qtype: 0,       //当前题型 
 
-                loading_init: true,
                 loading: true
             },
             mounted: function () {
                 var th = this;
-                th.org = window.org;
-                th.config = window.config;
-
-                th.loading_init = true;
-                $api.cache("Question/Types:99999")
-                    .then(req => {
-                        if (req.data.success) {
-                            let result = req.data.result;
-                            th.types = result;
-                            th.sbjChange();
-                        } else {
-                            console.error(req.data.exception);
-                            throw req.config.way + ' ' + req.data.message;
-                        }
-                    }).catch(err => console.error(err))
-                    .finally(() => th.loading_init = false);
-
+                th.org = org;
+                th.config = cfg;
+                th.types = qtype;
+                th.sbjChange();            
             },
             created: function () {
 

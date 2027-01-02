@@ -36,7 +36,6 @@ Vue.component('modify_main', {
 
             loading: false,
             loading_ai: false,   //是否正在加载AI
-            loading_init: true
         }
     },
     watch: {
@@ -49,7 +48,7 @@ Vue.component('modify_main', {
         'question': {
             handler: function (nv, ov) {
                 //如果试题类型不明确（例如新增试题），类型从路径中取
-                if (!nv.Qus_Type || nv.Qus_Type <= 0) {                  
+                if (!nv.Qus_Type || nv.Qus_Type <= 0) {
                     nv['Qus_Type'] = this.getquestype();
                 }
             }, immediate: true, deep: true
@@ -75,22 +74,16 @@ Vue.component('modify_main', {
     },
     mounted: function () {
         var th = this;
-        $api.bat(
-            $api.get('Organization/Current'),
-            $api.cache('Question/Types:99999')
-        ).then(([organ, types]) => {
-            //获取结果
-            th.organ = organ.data.result;
-            th.config = $api.organ(th.organ).config;
-            th.types = types.data.result;
-            th.$emit('init', th.organ, th.config, th.types);
-        }).catch((err) => console.error(err))
-            .finally(() => th.loading_init = false);
+        th.organ = window.org;
+        th.config = window.config;
+        //试题类型由统一初始化提供
+        th.types = window.questypes;
+        th.$emit('init', th.organ, th.config, th.types);
         th.getEntity();
     },
     methods: {
         //获取试题的初始类型
-        getquestype:function(){
+        getquestype: function () {
             let name = window.location.pathname;
             if (name.indexOf('.') > -1) name = name.substring(0, name.indexOf('.'));
             let type = name.substring(name.length - 1);
@@ -230,9 +223,8 @@ Vue.component('modify_main', {
         </div>
         <el-tabs type="border-card" v-model="activeName">
             <el-tab-pane name="question" v-if="question && types">
-                <template slot="label">
-                    <span v-if="loading_init && typename">...</span>
-                    <ques_type v-else :type="quesType" :types="types" :showname="true" :showicon="true"></ques_type>
+                <template slot="label">                  
+                    <ques_type :type="quesType" :types="types" :showname="true" :showicon="true"></ques_type>
                 </template>
             </el-tab-pane>   
             <el-tab-pane v-for="(item,index) in tabs" :name="item.name" v-if="tabshow(item)">

@@ -95,9 +95,7 @@ window.vapp = new Vue({
                 } else {
                     th.organ = org;
                     th.config = cfg;
-                    $api.bat(
-                        $api.put('Snowflake/Generate')
-                    ).then(([snowid]) => {
+                    $api.put('Snowflake/Generate').then((snowid) => {
                         //获取结果
                         //th.entity.Th_ID = snowid.data.result;
                     }).catch(function (err) {

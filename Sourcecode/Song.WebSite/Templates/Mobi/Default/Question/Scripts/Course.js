@@ -59,38 +59,37 @@ window.vapp = new Vue({
             var th = this;
             th.loading = true;
             th.organ = org;
-            //当前登录学员,当前课程
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.cache('Course/ForID', { 'id': th.couid })
-            ).then(([account, course]) => {
-                //当前学员
-                th.account = account.data.result;
-                //课程
-                th.course = course.data.result;
-                //vapp.course.Cou_Target = vapp.clearTag(vapp.course.Cou_Target);
-                th.course.Cou_Intro = $api.trim(th.course.Cou_Intro);
-                document.title = th.course.Cou_Name;
-                if (!th.islogin) return;
-                var couid = th.course.Cou_ID;
-                //课程章节，价格，购买人数,通知，教师，是否购买,课程访问数
-                $api.bat(
-                    $api.get('Outline/Tree', { 'couid': couid, 'isuse': true }),
-                    $api.get('Course/Owned', { 'couid': couid, 'acid': th.account.Ac_ID }),
-                    $api.get('Course/Purchaselog', { 'couid': couid, 'stid': th.account.Ac_ID }),
-                ).then(([tree, owned, purchase]) => {
-                    //章节       
-                    let outlines = tree.data.result;
-                    outlines = th.calcSerial(outlines, '');                   
-                    th.outlines = outlines;                 
-                    th.owned = owned.data.result;
-                    //购买记录
-                    th.purchase = purchase.data.result;
-                    //
-                    th.$nextTick(() => th.loading = false);
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.cache('Course/ForID', { 'id': th.couid }).then((course) => {
+                    //课程
+                    th.course = course.data.result;
+                    //vapp.course.Cou_Target = vapp.clearTag(vapp.course.Cou_Target);
+                    th.course.Cou_Intro = $api.trim(th.course.Cou_Intro);
+                    document.title = th.course.Cou_Name;
+                    if (!th.islogin) return;
+                    var couid = th.course.Cou_ID;
+                    //课程章节，价格，购买人数,通知，教师，是否购买,课程访问数
+                    $api.bat(
+                        $api.get('Outline/Tree', { 'couid': couid, 'isuse': true }),
+                        $api.get('Course/Owned', { 'couid': couid, 'acid': th.account.Ac_ID }),
+                        $api.get('Course/Purchaselog', { 'couid': couid, 'stid': th.account.Ac_ID }),
+                    ).then(([tree, owned, purchase]) => {
+                        //章节       
+                        let outlines = tree.data.result;
+                        outlines = th.calcSerial(outlines, '');                   
+                        th.outlines = outlines;                 
+                        th.owned = owned.data.result;
+                        //购买记录
+                        th.purchase = purchase.data.result;
+                        //
+                        th.$nextTick(() => th.loading = false);
+                    }).catch(err => console.error(err));
                 }).catch(err => console.error(err));
-
-            }).catch(err => console.error(err));
+            }, err => {
+                console.error(err);
+            });
         },
         methods: {
             //将每个章节的状态都记录下来

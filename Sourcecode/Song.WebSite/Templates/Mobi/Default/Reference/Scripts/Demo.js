@@ -20,13 +20,17 @@ window.vapp = new Vue({
             th.organ = org;
             //机构配置信息
             th.config = cfg;
-            $api.get('Account/Current').then(account => {
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
                 //获取结果
-                th.account = account.data.result;
 
                 console.log(th.organ);
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+                th.loading_init = false;
+            }, err => {
+                console.error(err);
+                th.loading_init = false;
+            });
 
             ///*
             window.setTimeout(function () {

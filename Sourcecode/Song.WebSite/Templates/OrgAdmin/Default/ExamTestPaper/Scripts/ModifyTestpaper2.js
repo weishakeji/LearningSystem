@@ -131,28 +131,22 @@ $ready(['../Question/Components/ques_type.js',
                 var th = this;
                 th.org = window.org;
                 th.config = window.config;
-                //获取题型
-                th.loadstate.init = true;
-                $api.bat(
-                    $api.cache('Question/Types:99999')
-                ).then(([types]) => {
-                    th.types = types.data.result;
-                    //各题型的题量分数的配置
-                    th.qtypeitems = th.types.map((t, i) => {
-                        return {
-                            type: i + 1,  //题型，数字表示
-                            name: t,    //题型名称
-                            byname: '',    //题型的别名
-                            total: 0,       //可供选择的题量
-                            count: 0,        //题量
-                            number: 0,       //题型的分数
-                            percent: 0,   //分数占比
-                        }
-                    });
-                    th.getquestotal();
-                    if (!th.isadd) th.getentity();
-                }).catch(err => console.error(err))
-                    .finally(() => th.loadstate.init = false);
+                //获取题型          
+                th.types = qtype;
+                //各题型的题量分数的配置
+                th.qtypeitems = th.types.map((t, i) => {
+                    return {
+                        type: i + 1,  //题型，数字表示
+                        name: t,    //题型名称
+                        byname: '',    //题型的别名
+                        total: 0,       //可供选择的题量
+                        count: 0,        //题量
+                        number: 0,       //题型的分数
+                        percent: 0,   //分数占比
+                    }
+                });
+                th.getquestotal();
+                if (!th.isadd) th.getentity();       
             },
             created: function () {
                 //更改当前窗体的标题

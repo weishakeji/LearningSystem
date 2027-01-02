@@ -13,26 +13,21 @@ $ready(function (org, cfg, plat, qtype) {
             datas: [],      //数据集，此处是学员列表
             total: 1, //总记录数
             totalpages: 1, //总页数
-
-            loading_init: true,
+       
             lading_count: true,     //获取数量的预载
             loading: false
         },
         mounted: function () {
             var th = this;
-            th.loading_init = true;
-            $api.get('Account/Current').then(function (req) {
-                if (req.data.success) {
-                    th.account = req.data.result;
-                    th.getCount();
-                    th.form.acid = th.account.Ac_ID;
-                    th.handleCurrentChange();
-                } else {
-                    console.error(req.data.exception);
-                    throw req.data.message;
-                }
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                th.getCount();
+                th.form.acid = th.account.Ac_ID;
+                th.handleCurrentChange();
+            }, err => {
+                console.error(err);              
+            });
         },
         created: function () {
 

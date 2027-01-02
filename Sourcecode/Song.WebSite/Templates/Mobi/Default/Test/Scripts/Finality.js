@@ -27,9 +27,7 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.get('Course/ForID', { 'id': th.couid })
-            ).then(([course]) => {
+            $api.get('Course/ForID', { 'id': th.couid }).then((course) => {
                 th.course = course.data.result;
                 if (JSON.stringify(th.course) != '{}' && th.course != null) {
                     $api.get('TestPaper/FinalPaper', { 'couid': th.course.Cou_ID, 'use': true }).then(function (req) {

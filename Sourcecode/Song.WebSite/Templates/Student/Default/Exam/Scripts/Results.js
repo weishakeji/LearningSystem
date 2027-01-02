@@ -143,9 +143,7 @@ $ready(function (org, cfg, plat, qtype) {
                 var th = this;
                 th.loading = true;
                 //获取“试卷详情”
-                $api.bat(
-                    $api.cache('ExamTestPaper/ForID', { 'id': this.result.Tp_Id }),
-                ).then(([paper]) => {
+                $api.cache('ExamTestPaper/ForID', { 'id': this.result.Tp_Id }).then((paper) => {
                     th.paper = paper.data.result;
                 }).catch(err => console.error(err))
                     .finally(() => th.loading = false);

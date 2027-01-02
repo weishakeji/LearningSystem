@@ -93,15 +93,18 @@ $ready(function (org, cfg, plat, qtype) {
             getuser: function (openid) {
                 var th = this;
                 th.loading = true;
-                $api.bat(
-                    $api.get('Account/Current'),
-                    $api.get('Account/User4Openid', { 'openid': openid, 'field': th.tag })
-                ).then(([user, bound]) => {
-                    //获取结果
-                    th.onlineuser = user.data.result;
-                    th.binduser = bound.data.result;
-                }).catch(function (err) { console.error(err); })
-                    .finally(function () { th.loading = false; });
+                //当前登录学员
+                $api.login.current('account', acc => {
+                    th.onlineuser = acc;
+                    $api.get('Account/User4Openid', { 'openid': openid, 'field': th.tag }).then((bound) => {
+                        //获取结果
+                        th.binduser = bound.data.result;
+                    }).catch(function (err) { console.error(err); })
+                        .finally(function () { th.loading = false; });
+                }, err => {
+                    console.error(err);
+                    th.loading = false;
+                });
             },
             //绑定
             bindhandler: function () {

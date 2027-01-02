@@ -51,16 +51,19 @@ $ready(function (org, cfg, plat, qtype) {
             var th = this;
             th.loading = true;
             th.organ = org;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.get('Sms/Available')      //短信接口是否可用
-            ).then(([acc, able]) => {
-                //获取结果
-                th.account = acc.data.result;
-                if (th.account) th.form.phone = th.account.Ac_MobiTel1;
-                th.available = able.data.result;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.get('Sms/Available').then((able) => {    //短信接口是否可用
+                    //获取结果
+                    if (th.account) th.form.phone = th.account.Ac_MobiTel1;
+                    th.available = able.data.result;
+                }).catch(err => console.error(err))
+                    .finally(() => th.loading = false);
+            }, err => {
+                console.error(err);
+                th.loading = false;
+            });
         },
         created: function () {
 

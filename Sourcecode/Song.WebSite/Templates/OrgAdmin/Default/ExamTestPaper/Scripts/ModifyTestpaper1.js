@@ -86,51 +86,45 @@ $ready([
             th.org = window.org;
             th.config = window.config;
             //获取题型
-            th.loadstate.init = true;
-            $api.bat(
-                $api.cache('Question/Types:99999')
-            ).then(([types]) => {
-                th.types = types.data.result;
-                //各题型的题量分数的配置
-                th.qtypeitems = th.types.map((t, i) => {
-                    return {
-                        type: i + 1,  //题型，数字表示
-                        name: t,    //题型名称
-                        byname: '',    //题型的别名
-                        total: 0,       //可供选择的题量
-                        count: 0,        //题量
-                        number: 0,       //分数
-                        percent: 0,   //分数占比
-                        ques: []     //题型下的试题
-                    }
-                });
-                //添加题型录入的验证方法
-                for (var i = 0; i < th.qtypeitems.length; i++) {
-                    const item = th.qtypeitems[i];
-                    //题型分数点比的验证
-                    let rulepercent = [{
-                        validator: function (rule, value, callback) {
-                            let field = rule.field;
-                            let type = Number(field.substring(field.length - 1));   //题型
-                            let item = vapp.qtypeitems.find(i => i.type == type);
-                            if (item.percent < 0) return callback(new Error('请输入大于零的整数'));
-                            //分数占比大于零，试题不得为零
-                            if (item.percent == 0 && item.ques.length > 0) return callback(new Error("不可为零"));
-                            //分数占比大于零，试题不得为零
-                            if (item.percent > 0 && item.ques.length <= 0) return callback(new Error("不可大于零"));
-                            //
-                            let total = th.qtypeitems.reduce((a, b) => a + b.percent, 0);
-                            if (total != 100) return callback(new Error("分数占比之和必须为100"));
-
-                            callback();
-
-                        }, trigger: 'blur'
-                    }];
-                    th.$set(th.rules3, 'percent' + item.type, rulepercent);
+            th.types = qtype;
+            //各题型的题量分数的配置
+            th.qtypeitems = th.types.map((t, i) => {
+                return {
+                    type: i + 1,  //题型，数字表示
+                    name: t,    //题型名称
+                    byname: '',    //题型的别名
+                    total: 0,       //可供选择的题量
+                    count: 0,        //题量
+                    number: 0,       //分数
+                    percent: 0,   //分数占比
+                    ques: []     //题型下的试题
                 }
-                if (!th.isadd) th.getentity();
-            }).catch(err => console.error(err))
-                .finally(() => th.loadstate.init = false);
+            });
+            //添加题型录入的验证方法
+            for (var i = 0; i < th.qtypeitems.length; i++) {
+                const item = th.qtypeitems[i];
+                //题型分数点比的验证
+                let rulepercent = [{
+                    validator: function (rule, value, callback) {
+                        let field = rule.field;
+                        let type = Number(field.substring(field.length - 1));   //题型
+                        let item = vapp.qtypeitems.find(i => i.type == type);
+                        if (item.percent < 0) return callback(new Error('请输入大于零的整数'));
+                        //分数占比大于零，试题不得为零
+                        if (item.percent == 0 && item.ques.length > 0) return callback(new Error("不可为零"));
+                        //分数占比大于零，试题不得为零
+                        if (item.percent > 0 && item.ques.length <= 0) return callback(new Error("不可大于零"));
+                        //
+                        let total = th.qtypeitems.reduce((a, b) => a + b.percent, 0);
+                        if (total != 100) return callback(new Error("分数占比之和必须为100"));
+            
+                        callback();
+            
+                    }, trigger: 'blur'
+                }];
+                th.$set(th.rules3, 'percent' + item.type, rulepercent);
+            }
+            if (!th.isadd) th.getentity();
         },
         created: function () {
             //更改当前窗体的标题

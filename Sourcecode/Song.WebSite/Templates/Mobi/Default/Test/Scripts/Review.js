@@ -26,22 +26,25 @@ window.vapp = new Vue({
             window.addEventListener('scroll', this.handleScroll, true);
             var th = this;
             th.loading = true;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.cache('Question/Types:9999'),
-                $api.cache('TestPaper/ForID', { 'id': th.tpid }),
-                $api.get('TestPaper/ResultForID', { 'id': th.trid }),
-            ).then(([account, types, paper, result]) => {
-                //获取结果
-                th.account = account.data.result;
-                th.types = types.data.result;
-                th.paper = paper.data.result;
-                th.result = result.data.result;
-                th.scoreFinal = th.result.Tr_Score;
-                th.exrxml = $api.loadxml(th.result.Tr_Results);
-
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
+            th.types = qtype;
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.bat(
+                    $api.cache('TestPaper/ForID', { 'id': th.tpid }),
+                    $api.get('TestPaper/ResultForID', { 'id': th.trid })
+                ).then(([paper, result]) => {
+                    //获取结果
+                    th.paper = paper.data.result;
+                    th.result = result.data.result;
+                    th.scoreFinal = th.result.Tr_Score;
+                    th.exrxml = $api.loadxml(th.result.Tr_Results);
+                }).catch(err => console.error(err))
+                    .finally(() => th.loading = false);
+            }, err => {
+                console.error(err);
+                th.loading = false;
+            });
         },
         created: function () {
 

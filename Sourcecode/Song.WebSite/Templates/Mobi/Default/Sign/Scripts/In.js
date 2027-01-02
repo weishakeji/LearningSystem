@@ -21,11 +21,15 @@ window.vapp = new Vue({
             th.organ = org;
             //机构配置信息
             th.config = cfg;
-            $api.get('Account/Current').then(acc => {
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
                 //获取结果
-                th.account = acc.data.result;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
+                th.loading = false;
+            }, err => {
+                console.error(err);
+                th.loading = false;
+            });
         },
         created: function () {
 

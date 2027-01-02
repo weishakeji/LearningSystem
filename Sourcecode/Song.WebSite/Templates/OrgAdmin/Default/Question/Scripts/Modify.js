@@ -17,12 +17,9 @@ $ready(['Components/ques_type.js'], function (org, cfg, plat, qtype) {
             var th = this;
             th.org = window.org;
             th.config = window.config;
-            $api.cache('Question/Types:99999').then(req => {
-                if (req.data.success) {
-                    th.types = req.data.result;
-                    th.getEntity();
-                }
-            });
+            th.types = qtype;
+            th.getEntity();
+
         },
         mounted: function () {
 

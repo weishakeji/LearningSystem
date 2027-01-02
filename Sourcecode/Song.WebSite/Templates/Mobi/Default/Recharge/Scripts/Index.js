@@ -28,21 +28,24 @@ window.vapp = new Vue({
             th.organ = org;
             //机构配置信息
             th.config = cfg;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.get('Pay/ListEnable', { 'platform': 'mobi' })
-            ).then(([account, payi]) => {
-                //获取结果
-                th.account = account.data.result;
-                //支付接口
-                th.paypis = th.pay_scene(payi.data.result);
-                for (let i = 0; i < th.paypis.length; i++) {
-                    th.paypis[i].Pai_Config = $api.xmlconfig.tojson(th.paypis[i].Pai_Config);
-                }
-                th.setCurrentpay();    //设置或获取当前支付接口，默认是第一个
-                console.log(th.paypis);
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            //当前登录学员
+            $api.login.current('account', acc => {
+                th.account = acc;
+                $api.get('Pay/ListEnable', { 'platform': 'mobi' }).then((payi) => {
+                    //获取结果
+                    //支付接口
+                    th.paypis = th.pay_scene(payi.data.result);
+                    for (let i = 0; i < th.paypis.length; i++) {
+                        th.paypis[i].Pai_Config = $api.xmlconfig.tojson(th.paypis[i].Pai_Config);
+                    }
+                    th.setCurrentpay();    //设置或获取当前支付接口，默认是第一个
+                    console.log(th.paypis);
+                }).catch(err => console.error(err))
+                    .finally(() => th.loading_init = false);
+            }, err => {
+                console.error(err);
+                th.loading_init = false;
+            });
             this.init_code();
         },
         created: function () {
@@ -82,17 +85,12 @@ window.vapp = new Vue({
             //获取当前登录账号
             getAccount: function () {
                 var th = this;
-                $api.post('Account/Current').then(function (req) {
-                    if (req.data.success) {
-                        th.account = req.data.result;
-                    } else {
-                        console.error(req.data.exception);
-                        throw req.config.way + ' ' + req.data.message;
-                    }
-                }).catch(function (err) {
+                //当前登录学员
+                $api.login.current('account', acc => {
+                    th.account = acc;
+                }, err => {
                     console.error(err);
                     th.$toast.success(err);
-
                 });
             },
             //初始化充值卡号，当扫码时，会带参数跳转到这里

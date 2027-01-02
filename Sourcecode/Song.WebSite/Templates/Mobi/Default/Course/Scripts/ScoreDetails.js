@@ -28,17 +28,19 @@ $ready(['Components/topbar.js'],
                 th.organ = org;
                 //机构配置信息
                 th.config = cfg;
-                $api.bat(
-                    $api.get('Account/current'),
-                    $api.get("Course/ForID", { "id": th.couid })
-                ).then(([account, cou]) => {
-                    //获取结果
-                    th.account = account.data.result;
-                    th.course = cou.data.result;
-                    th.getpurchase();
-
-                }).catch(err => console.error(err))
-                    .finally(() => th.loading_init = false);
+                //当前登录学员
+                $api.login.current('account', acc => {
+                    th.account = acc;
+                    $api.get("Course/ForID", { "id": th.couid }).then((cou) => {
+                        //获取结果
+                        th.course = cou.data.result;
+                        th.getpurchase();
+                    }).catch(err => console.error(err))
+                        .finally(() => th.loading_init = false);
+                }, err => {
+                    console.error(err);
+                    th.loading_init = false;
+                });
             },
             created: function () {
 

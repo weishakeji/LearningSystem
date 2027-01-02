@@ -51,12 +51,9 @@ $ready(['/Utilities/Components/question/test.js',
             },
             mounted: function () {
                 var th = this;
-                $api.bat(
-                    $api.cache('Question/Types:9999'),
-                    $api.get('TestPaper/ForID', { 'id': this.tpid })
-                ).then(([type, paper]) => {
+                th.types = qtype;
+                $api.get('TestPaper/ForID', { 'id': this.tpid }).then((paper) => {
                     //考试相关
-                    th.types = type.data.result;
                     th.paper = paper.data.result;
                     //生成试卷
                     th.generatePaper();
