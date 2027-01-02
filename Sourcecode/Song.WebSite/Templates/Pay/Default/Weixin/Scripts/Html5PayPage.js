@@ -1,6 +1,6 @@
 
 $ready(['/Utilities/Components/avatar.js'], function (org, cfg, plat, qtype) {
-window.vapp = new Vue({
+    window.vapp = new Vue({
         el: '#vapp',
         data: {
             pid: $api.querystring('pi'),    //接口id
@@ -21,16 +21,16 @@ window.vapp = new Vue({
         mounted: function () {
             var th = this;
             th.loading = true;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.get("Organization/Current")
-            ).then(([acc, org]) => {
-                //获取结果
-                th.account = acc.data.result;
-                th.orgin = org.data.result;
-                th.getPayinterface();
-            }).catch(err => console.error(err))
-                .finally(() => th.loading = false);
+            th.orgin = org;
+            //当前登录学员
+            $api.login.current('account',
+                acc => {
+                    th.account = acc;
+                    th.getPayinterface();
+                }, () => {
+                    th.account = {};
+                    th.loading = false;
+                });
         },
         created: function () {
         },
