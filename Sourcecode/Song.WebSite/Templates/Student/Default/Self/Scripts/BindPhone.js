@@ -50,15 +50,14 @@ $ready(function (org, cfg, plat, qtype) {
         mounted: function () {
             var th = this;
             th.loading = true;
+            th.organ = org;
             $api.bat(
-                $api.get('Organization/Current'),
                 $api.get('Account/Current'),
-                $api.get('Sms/Available')      //短信接口是否可用            
-            ).then(([org, acc, able]) => {
+                $api.get('Sms/Available')      //短信接口是否可用
+            ).then(([acc, able]) => {
                 //获取结果
                 th.account = acc.data.result;
                 if (th.account) th.form.phone = th.account.Ac_MobiTel1;
-                th.organ = org.data.result;
                 th.available = able.data.result;
             }).catch(err => console.error(err))
                 .finally(() => th.loading = false);

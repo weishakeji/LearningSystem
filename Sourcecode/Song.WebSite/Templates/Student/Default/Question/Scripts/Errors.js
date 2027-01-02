@@ -12,25 +12,22 @@ $ready(function (org, cfg, plat, qtype) {
             total: 1, //总记录数
             totalpages: 1, //总页数
 
-            loading_init: true,
+
             loading: false
         },
         mounted: function () {
             var th = this;
-            th.loading_init = true;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.get('Organization/Current')
-            ).then(([account, organ]) => {
-                //获取结果
-                th.account = account.data.result;
-                th.organ = organ.data.result;
-                th.form.acid = th.account.Ac_ID;
-                th.handleCurrentChange(1);
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-            }).catch(err => console.error(err))
-                .finally(() => th.loading_init = false);
+            th.organ = org;
+            th.config = cfg;
+            //当前登录学员
+            $api.login.current('account',
+                acc => {
+                    th.account = acc;
+                    th.form.acid = th.account.Ac_ID;
+                    th.handleCurrentChange(1);
+                }, () => th.account = {});
+
+
         },
         created: function () {
 

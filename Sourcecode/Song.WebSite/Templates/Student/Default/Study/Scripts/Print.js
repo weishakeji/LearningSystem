@@ -18,17 +18,16 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
+            th.org = org;
+            th.config = cfg;
             $api.bat(
                 $api.get('Account/Current'),
-                $api.cache('Platform/Uploadpath:9999', { 'key': 'Org' }),
-                $api.get('Organization/Current')
-            ).then(([account, upload, org]) => {
+                $api.cache('Platform/Uploadpath:9999', { 'key': 'Org' })
+            ).then(([account, upload]) => {
                 //获取结果
                 th.acc = account.data.result;
                 th.upload = upload.data.result;
-                th.org = org.data.result;
                 //机构配置信息
-                th.config = $api.organ(th.org).config;
                 //公章信息
                 $api.get('Organization/Stamp', { 'orgid': th.org.Org_ID }).then(function (req) {
                     if (req.data.success) {

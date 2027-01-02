@@ -34,26 +34,21 @@ $ready(['/Utilities/Components/question/review.js',
                 th.config = window.config;
 
                 th.loading = true;
-                $api.bat(
-                    $api.cache('Question/Types:9999'),
-                    $api.cache('Platform/PlatInfo:60'),
+                th.platinfo = plat;
+                th.config = cfg;
+                 th.types = qtype;
+                $api.bat(                 
                     $api.cache('Exam/ForID', { 'id': th.examid }),
                     $api.get('Exam/ResultReview', { 'id': th.exrid })
-                ).then(([types, plat, exam, result]) => {
-                    //获取结果           
-                    th.types = types.data.result;
-                    th.platinfo = plat.data.result;
-                    th.config = $api.organ(th.organ).config;
+                ).then(([exam, result]) => {
+                    //获取结果                
                     th.exam = exam.data.result;
                     if (th.exam == null) throw '考试不存在！';
                     if (!th.exam.Exam_IsAllowReview) throw '禁止查看考试成绩详情！';
                     th.result = result.data.result;
                     th.scoreFinal = th.result.Exr_ScoreFinal;
                     //解析答题信息
-                    th.exrxml = $api.loadxml(th.result.Exr_Results);
-                    //console.log('答题信息：');
-                    //console.log(th.exrxml);
-                    th.loading = true;
+                    th.exrxml = $api.loadxml(th.result.Exr_Results); 
                     let paperapi = th.exam.Exam_Purpose == 0 ? 'TestPaper/ForID' : 'ExamTestPaper/ForID';
                     $api.bat(
                         $api.cache('Account/ForID', { 'id': th.result.Ac_ID }),

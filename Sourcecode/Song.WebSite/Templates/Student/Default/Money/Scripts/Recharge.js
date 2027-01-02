@@ -43,27 +43,25 @@ $ready(function (org, cfg, plat, qtype) {
         },
         mounted: function () {
             var th = this;
+
+            th.platinfo = plat;
+            th.organ = org;
+            th.config = cfg;
+            //当前登录学员
+            $api.login.current('account',
+                acc => th.account = acc, () => th.account = {});
             th.loading_init = true;
-            $api.bat(
-                $api.get('Account/Current'),
-                $api.cache('Platform/PlatInfo:60'),
-                $api.get('Organization/Current'),
-                $api.get('Pay/ListEnable', { 'platform': 'web' })
-            ).then(([account, platinfo, organ, payi]) => {
-                //获取结果
-                th.account = account.data.result;
-                th.platinfo = platinfo.data.result;
-                th.organ = organ.data.result;
-                //机构配置信息
-                th.config = $api.organ(th.organ).config;
-                //支付接口
-                th.paypis = th.pay_scene(payi.data.result);
-                for (let i = 0; i < th.paypis.length; i++) {
-                    th.paypis[i].Pai_Config = $api.xmlconfig.tojson(th.paypis[i].Pai_Config);
-                }
-                th.setCurrentpay();    //设置或获取当前支付接口，默认是第一个
-                console.log(th.paypis);
-            }).catch(err => console.error(err))
+            $api.get('Pay/ListEnable', { 'platform': 'web' })
+                .then(payi => {
+                    // 支付接口
+                    th.paypis = th.pay_scene(payi.data.result);
+                    for (let i = 0; i < th.paypis.length; i++) {
+                        th.paypis[i].Pai_Config = $api.xmlconfig.tojson(th.paypis[i].Pai_Config);
+                    }
+                    th.setCurrentpay();    // 设置或获取当前支付接口，默认是第一个
+                    console.log(th.paypis);
+                })
+                .catch(err => console.error(err))
                 .finally(() => th.loading_init = false);
         },
         created: function () {
