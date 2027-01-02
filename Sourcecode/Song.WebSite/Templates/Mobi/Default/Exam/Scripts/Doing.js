@@ -65,13 +65,10 @@ $ready([
             },
             mounted: function () {
                 var th = this;
+                th.types = qtype;        //试题类型
                 //初始化
                 th.loading.init = true;
-                $api.bat(
-                    $api.cache('Question/Types:9999'),
-                    $api.post('Platform/ServerTime')
-                ).then(([type, time]) => {
-                    th.types = type.data.result;        //试题类型
+                $api.post('Platform/ServerTime').then((time) => {
                     //时间信息
                     th.time.server = eval('new ' + eval('/Date(' + time.data.result + ')/').source);
                     th.time.client = new Date();
@@ -428,7 +425,7 @@ $ready([
                 },
                 //切换试题
                 shiftques: function (index) {
-                     this.$refs.quesarea.setindex(index, true, 300);
+                    this.$refs.quesarea.setindex(index, true, 300);
                     this.showCard = false;
                 },
                 //生成答题信息

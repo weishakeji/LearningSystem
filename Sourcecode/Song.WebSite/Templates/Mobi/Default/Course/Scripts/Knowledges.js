@@ -25,9 +25,7 @@ window.vapp = new Vue({
         },
         mounted: function () {
             var th = this;
-            $api.bat(
-                $api.cache('Course/ForID', { 'id': $api.querystring("couid", 0) })
-            ).then(([course]) => {
+            $api.cache('Course/ForID', { 'id': $api.querystring("couid", 0) }).then((course) => {
                 th.course = course.data.result;
                 if (th.iscourse)
                     document.title = th.course.Cou_Name + ' - ' + document.title;

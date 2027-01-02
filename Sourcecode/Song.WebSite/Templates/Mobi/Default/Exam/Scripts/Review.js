@@ -28,12 +28,9 @@ $ready(['/Utilities/Components/question/review.js',
                 window.addEventListener('scroll', this.handleScroll, true);
                 var th = this;
                 th.loading = true;
-                $api.bat(
-                    $api.cache('Question/Types:9999'),
-                    $api.cache('Exam/ForID', { 'id': this.examid })
-                ).then(([types, exam]) => {
+                th.types = qtype;
+                $api.cache('Exam/ForID', { 'id': this.examid }).then((exam) => {
                     //获取结果       
-                    th.types = types.data.result;
                     th.exam = exam.data.result;
                 }).catch(function (err) {
                     console.error(err);
